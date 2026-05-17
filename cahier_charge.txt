@@ -1,0 +1,344 @@
+Cahier des Charges — Projet “Khayati”
+1. Présentation du Projet
+Nom du projet
+
+Khayati
+
+Type de projet
+
+Plateforme web marocaine de mise en relation entre clients et tailleurs (khayatin).
+
+Objectif
+
+Permettre aux clients :
+
+de découvrir des tailleurs marocains,
+consulter leurs profils,
+voir leurs créations,
+consulter leurs notes et avis,
+puis les contacter directement via WhatsApp.
+
+Permettre aux tailleurs :
+
+de présenter leur travail,
+publier des photos,
+recevoir des demandes,
+développer leur visibilité.
+2. Contexte
+
+Le marché marocain de la couture fonctionne principalement via :
+
+bouche à oreille,
+WhatsApp,
+Facebook,
+Instagram.
+
+Le projet “Khayati” vise à moderniser ce système avec une plateforme simple, claire et adaptée au marché marocain.
+
+3. Technologies Utilisées
+
+Le projet doit être développé uniquement avec les technologies étudiées en formation.
+
+Frontend
+HTML5
+CSS3
+JavaScript
+Backend
+PHP
+Base de données
+MySQL
+4. Contraintes Techniques
+
+Le projet doit :
+
+rester simple,
+être compréhensible par un étudiant débutant/intermédiaire,
+éviter les architectures complexes,
+éviter les frameworks,
+utiliser un code clair et organisé.
+5. Style de Développement
+
+Le code doit être :
+
+simple,
+lisible,
+bien commenté,
+structuré,
+pédagogique.
+Important
+
+Chaque partie importante doit contenir des commentaires :
+
+navbar,
+formulaires,
+boutons,
+cartes,
+fonctions JavaScript,
+requêtes PHP,
+conditions,
+boucles.
+
+Le but est d’avoir un projet :
+
+facile à expliquer,
+facile à présenter,
+facile à comprendre rapidement.
+6. Design System
+Style visuel
+minimal,
+moderne,
+propre,
+responsive,
+mobile-friendly.
+Couleurs
+Élément	Couleur
+Orange principal	#F9A826
+Jaune clair	#FFF4CC
+Fond blanc	#FFFFFF
+Texte foncé	#222222
+Logo
+
+Le logo doit contenir :
+
+une paire de ciseaux,
+une aiguille,
+un style moderne minimaliste,
+une palette orange/jaune.
+7. Fonctionnement Général
+
+La plateforme possède deux rôles :
+
+Client
+
+Le client peut :
+
+créer un compte,
+découvrir des tailleurs,
+rechercher des profils,
+voir les notes,
+envoyer une demande,
+contacter via WhatsApp,
+enregistrer ses mesures,
+noter un tailleur.
+Tailleur
+
+Le tailleur peut :
+
+créer un compte,
+modifier son profil,
+publier des photos,
+supprimer des photos,
+recevoir des demandes,
+voir ses notes et avis.
+8. Système de Communication
+Important
+
+La communication se fait uniquement via WhatsApp.
+
+Il n’existe PAS :
+de chat interne,
+de messagerie privée dans le site.
+
+Chaque profil tailleur contient :
+
+un bouton WhatsApp direct.
+9. Pages du Projet
+9.1 Landing Page
+Objectif
+
+Présenter la plateforme.
+
+Contenu
+Hero section,
+présentation du projet,
+section “How it works”,
+boutons Login/Register,
+aperçu de tailleurs,
+footer.
+9.2 Page Authentification
+Contenu
+Login
+email,
+mot de passe,
+remember me.
+Register
+nom,
+email,
+téléphone,
+ville,
+mot de passe,
+choix du rôle :
+client,
+tailleur.
+9.3 Home Page (Explore / For You)
+Important
+
+Même contenu pour :
+
+clients,
+tailleurs.
+Objectif
+
+Découverte et inspiration.
+
+Contenu
+
+Liste de cartes de tailleurs :
+
+photo,
+nom,
+ville,
+spécialité,
+note,
+bouton View Profile.
+Important
+
+Pas de filtres complexes ici.
+
+9.4 Search Page
+Objectif
+
+Recherche avancée.
+
+Contenu
+Barre de recherche
+
+Recherche par :
+
+nom,
+ville.
+Filtres
+ville,
+spécialité,
+note.
+Résultats
+
+Cartes de tailleurs filtrées.
+
+9.5 Tailor Profile Page
+Contenu
+photo de profil,
+description,
+ville,
+spécialité,
+galerie photos,
+bouton WhatsApp,
+bouton Edit Profile,
+bouton Add Photo,
+bouton Delete Photo.
+Avis et notes
+
+Afficher :
+
+moyenne des notes,
+nombre total d’avis,
+commentaires clients.
+9.6 Client Profile Page
+Contenu
+
+Informations personnelles :
+
+nom,
+téléphone,
+ville.
+Mesures corporelles
+
+Formulaire contenant :
+
+chest,
+waist,
+shoulders,
+hips,
+sleeve,
+neck,
+length.
+9.7 Requests Page
+Objectif
+
+Afficher les demandes reçues.
+
+Contenu
+liste des demandes,
+date,
+statut,
+bouton WhatsApp.
+9.8 Settings Page
+Contenu
+Dark mode,
+changement de langue,
+logout.
+10. Système de Notation
+Important
+
+Seuls les clients peuvent noter les tailleurs.
+
+Système
+1 à 5 étoiles,
+commentaire optionnel.
+Affichage
+
+La note doit apparaître :
+
+sur Home Page,
+sur Search Page,
+sur Tailor Profile.
+Exemple
+
+⭐ 4.8 (32 reviews)
+
+11. Responsive Design
+
+Le site doit fonctionner correctement sur :
+
+ordinateur,
+tablette,
+téléphone.
+12. Structure du Projet
+
+Le projet doit être organisé simplement :
+
+project/
+│
+├── index.html
+├── auth.html
+├── home.html
+├── search.html
+├── tailor-profile.html
+├── client-profile.html
+├── requests.html
+├── settings.html
+│
+├── css/
+├── js/
+├── php/
+├── uploads/
+└── database/
+13. Ordre de Développement
+Étape 1 — Frontend
+
+Développer :
+
+HTML,
+CSS,
+JavaScript simple.
+Important
+
+Commencer uniquement par le frontend.
+
+Étape 2 — Backend
+
+Après validation du frontend :
+
+PHP,
+MySQL.
+14. Objectif Final
+
+Créer une plateforme :
+
+propre,
+moderne,
+simple,
+éducative,
+facile à comprendre,
+facile à présenter devant un professeur,
+adaptée à un projet de fin d'annee
