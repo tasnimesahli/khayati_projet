@@ -97,53 +97,74 @@ html est strictement isolé de la logique de traitement en .php :
                                      Plaintext
 khayati_projet/
 │
-├── front_end/                 # [Dossier Front-end - Intégration Statique Pure]
-│   ├── templates/             # Éléments réutilisables des pages
-│   │   ├── header.html        # [HTML5] Barre de navigation (Navbar) contenant le Logo du site.
-│   │   └── footer.html        # [HTML5] Pied de page global et droits d'auteur.
+├── front_end/                 # Front-end (Interface utilisateur - HTML/CSS/JS)
+│   ├── templates/             
+│   │   ├── header.html        # Navbar + Logo
+│   │   └── footer.html        # Footer global
 │   │
-│   ├── public/                # Interfaces publiques accessibles aux visiteurs
-│   │   ├── home.html          # [HTML5] Page d'accueil avec présentation et boutons d'accès.
-│   │   ├── explore.html       # [HTML5] Page d'exploration des fiches et vitrines de couturières.
-│   │   └── search.html        # [HTML5] Formulaire de recherche avec filtres avancés.
+│   ├── public/                
+│   │   ├── home.html          # Page d'accueil
+│   │   ├── explore.html       # Exploration des couturières
+│   │   └── search.html        # Recherche avancée
 │   │
-│   ├── client/                # Interfaces de l'espace Cliente
-│   │   ├── profile.html       # [HTML5] Formulaire des 7 mesures corporelles (Formulaire CRUD).
-│   │   └── requests.html      # [HTML5] Tableau de suivi des demandes avec bouton WhatsApp dynamique.
+│   ├── client/                
+│   │   ├── profile.html       # Gestion profil + mesures
+│   │   └── requests.html     # Suivi des demandes
 │   │
-│   ├── tailor/                # Interfaces de l'espace Couturière
-│   │   ├── profile.html       # [HTML5] Profil public de la couturière, portfolio et avis.
-│   │   ├── requests.html      # [HTML5] Liste des requêtes reçues (Bouton Accept & Contact).
-│   │   └── client_measurements.html # [HTML5] Fiche d'affichage sécurisé des mesures de la cliente.
+│   ├── tailor/                
+│   │   ├── profile.html       # Profil artisane + portfolio
+│   │   ├── requests.html      # Gestion des demandes reçues
+│   │   └── client_measurements.html # Accès sécurisé aux mesures client
 │   │
-│   ├── shared/                # Interfaces communes
-│   │   └── settings.html      # [HTML5] Paramètres (Bouton Dark Mode, choix de langue).
+│   ├── shared/                
+│   │   └── settings.html      # Paramètres utilisateur
 │   │
-│   └── admin/                 # Interface de l'administration
-│       └── dashboard.html     # [HTML5] Tableau de bord d'administration et modération.
+│   ├── admin/                 
+│   │   └── dashboard.html     # Tableau de bord admin
+│   │
+│   └── auth/                  
+│       ├── login.html         # Connexion (UI only)
+│       └── register.html      # Inscription (UI only)
 │
-├── public_assets/             # [Fichiers de style, scripts et images du Front-end]
+├── public_assets/             
 │   ├── css/
-│   │   ├── style.css          # [CSS3] Style principal de l'application (Mode Clair).
-│   │   └── dark-mode.css      # [CSS3] Feuille de style dédiée au Mode Sombre (Dark Mode).
+│   │   ├── style.css          # Style principal
+│   │   └── dark-mode.css      # Mode sombre
 │   │
 │   ├── js/
-│   │   ├── main.js            # [JS] Gestion des interactions (ex: switch entre thèmes Clair/Sombre).
-│   │   └── validation.js      # [JS] Validation des formulaires (ex: vérifier que les mesures sont des nombres positifs).
+│   │   ├── main.js            # Interactions UI
+│   │   └── validation.js      # Validation formulaires
 │   │
 │   └── images/
-│       ├── logo.png           # Logo officiel du site affiché dans le Header.
-│       └── default.png        # Image de profil par défaut pour les utilisateurs.
+│       ├── logo.png           # Logo site
+│       └── default.png        # Image par défaut
 │
-└── back_end/                  # [Dossier Back-end - Logique et Données en PHP Natif]
-    ├── config/
-    │   └── Database.php       # [PHP] Classe de connexion à la base de données MySQL via PDO.
-    │
-    └── controllers/
-        ├── AdminController.php   # [PHP] Contrôleur gérant la modération et la suppression absolue.
-        ├── ProfileController.php # [PHP] Contrôleur gérant le CRUD des profils et des mesures.
-        ├── OrderController.php   # [PHP] Contrôleur gérant les statuts de commande et l'accès مشروط.
-        └── ReviewController.php  # [PHP] Contrôleur gérant l'ajout, l'édition et la suppression des avis.
+├── back_end/                  
+│   ├── config/
+│   │   └── Database.php       # Connexion PDO MySQL
+│   │
+│   ├── auth/
+│   │   ├── login.php          # Authentification
+│   │   ├── register.php       # Création compte
+│   │   └── logout.php         # Déconnexion
+│   │
+│   ├── profile/
+│   │   └── profile.php        # Gestion profil + CRUD mesures
+│   │
+│   ├── requests/
+│   │   └── requests.php       # Gestion des demandes + statuts
+│   │
+│   ├── reviews/
+│   │   └── reviews.php        # Gestion des avis
+│   │
+│   ├── settings/
+│   │   └── settings.php       # Modifier profil / delete account
+│   │
+│   └── admin/
+│       └── dashboard.php      # Admin panel + moderation
+│
+├── database/
+│   └── database.sql           # Structure MySQL + test data
 
                          Spécifications de Sécurité (Sécurité de Base):
 
