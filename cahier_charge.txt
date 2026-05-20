@@ -89,8 +89,8 @@ Tant que le statut est Pending ou Seen, la cliente peut annuler sa demande ou mo
 
                  Spécifications Techniques:
 Environnement Technique et ArchitectureTechnologies et Langages (Sans Framework)Front-end (Statique Pur) : 
-HTML5 (Structure), CSS3 personnalisé & Bootstrap 5 (Stylisation et Mode Clair/Sombre), JavaScript (Interactivité,
-gestion du mode sombre et validation des formulaires).Back-end (Logique Métier) : PHP 8.x (Natif, programmation orientée objet,codé de zéro).
+HTML5 (Structure), CSS3 personnalis, JavaScript (Interactivité,gestion du mode sombre et validation des formulaires).
+Back-end (Logique Métier) : PHP 8.x (Natif, programmation orientée objet,codé de zéro).
 Système de Gestion de Base de Données (SGBD) : MySQL (Géré via phpMyAdmin / XAMPP).Architecture Globale et Structure des Dossiers 
 (Plaintext)Le projet applique le motif d'architecture Modèle-Vue-Contrôleur (MVC) fait maison. Le Front-end en .
 html est strictement isolé de la logique de traitement en .php :
