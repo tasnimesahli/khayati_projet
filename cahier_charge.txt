@@ -26,7 +26,7 @@ Khayati est une plateforme web de type Marketplace dédiée à l'univers de la c
   Elle intègre un système de requêtes personnalisé où les données privées de la cliente sont protégées et où la mise 
   en relation via un bouton WhatsApp dynamique s'active après validation.
 
-  Le projet est développé selon l'architecture MVC en PHP Natif (sans framework), utilisant MySQL pour les données, 
+  Le projet est développé selon en PHP Natif (sans framework), utilisant MySQL pour les données, 
   et des interfaces Front-end pures (HTML5/CSS3/JS).
 
                                   Objectifs du projet:
