@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAYATI - Connexion Artisan Couturier</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body style="background: linear-gradient(135deg, rgba(139, 110, 78, 0.03) 0%, rgba(43, 76, 63, 0.03) 100%);">
+
+    <!-- Target conteneur pour la Navbar dynamique -->
+    <div id="khayati-navbar-root" data-page="login"></div>
+
+    <main class="container py-5 my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card card-khayati border-0 shadow-lg p-4 p-md-5">
+                    <div class="zellige-accent position-absolute top-0 start-0" style="height: 4px;"></div>
+                    
+                    <div class="text-center mb-4">
+                        <span class="brand-arabic fs-1 text-primary d-block mb-1">مرحباً بك</span>
+                        <h2 class="fw-bold text-secondary fs-4">Espace Artisan Couturier</h2>
+                        <p class="text-muted fs-7">Connectez-vous pour gérer vos clients, mensurations et commandes.</p>
+                    </div>
+
+                    <!-- FORMULAIRE DE CONNEXION -->
+                    <form id="login-form">
+                        <!-- Identifiant / Adresse Email -->
+                        <div class="mb-3">
+                            <label for="login-username" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Email ou Identifiant</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="text" id="login-username" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="Saisir votre e-mail ou pseudo..." required>
+                            </div>
+                        </div>
+
+                        <!-- Mot de Passe -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <label for="login-password" class="form-label fw-semibold text-muted fs-8 text-uppercase mb-0">Mot de Passe</label>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="login-password" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <!-- Bouton Se Connecter -->
+                        <button type="submit" class="btn btn-primary btn-khayati w-100 rounded-pill py-2.5 fw-semibold text-white mb-3 shadow">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Se Connecter
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3 fs-7">
+                        <span class="text-muted">Pas encore membre ?</span>
+                        <a href="register.html" class="text-primary fw-semibold text-decoration-none ms-1">Créer un compte atelier</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
+        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- KHAYATI Frontend Utilities -->
+    <script src="utils/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Script de soumission AJAX -->
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value.trim();
+
+            if (!usernameInput || !passwordInput) {
+                afficherToast("Veuillez remplir tous les champs obligatoires.", "warning");
+                return;
+            }
+
+            try {
+                afficherLoader();
+                const response = await apiConnexion(usernameInput, passwordInput);
+                masquerLoader();
+
+                // Notification premium et redirection fluide
+                afficherToast("Connexion réussie ! Chargement de votre console...", "success");
+                
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1200);
+
+            } catch (erreur) {
+                masquerLoader();
+                afficherToast(erreur.message || "Erreur de connexion. Veuillez vérifier vos identifiants.", "danger");
+            }
+        });
+    </script>
+</body>
+</html>

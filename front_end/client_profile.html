@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAYATI - Profil Client & Confection</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+
+    <!-- Target conteneur pour la Navbar dynamique -->
+    <div id="khayati-navbar-root" data-page="clients"></div>
+
+    <!-- --- MAIN PROFILE VIEW --- -->
+    <main class="container py-5 my-3 mb-5">
+        <div class="row g-4">
+            
+            <!-- Left Panel: Client Contact Card & Measurements -->
+            <div class="col-lg-5">
+                <!-- Client Card Info -->
+                <div class="card card-khayati border-0 p-4 mb-4 text-center">
+                    <div class="zellige-accent position-absolute top-0 start-0" style="height: 4px;"></div>
+                    <div class="my-3">
+                        <span class="fs-1 text-primary"><i class="fa-solid fa-circle-user"></i></span>
+                    </div>
+                    <h2 id="cli-profile-name" class="fw-bold text-dark fs-4 mb-1">Chargement...</h2>
+                    <p id="cli-profile-gender" class="text-muted fs-8 text-uppercase fw-semibold mb-3">...</p>
+                    
+                    <div class="border-top pt-3 text-start fs-7 d-flex flex-column gap-2 mb-3">
+                        <div><i class="fa-solid fa-phone text-primary me-2"></i> Téléphone : <strong id="cli-profile-phone">...</strong></div>
+                        <div><i class="fa-solid fa-envelope text-primary me-2"></i> Email : <span id="cli-profile-email">...</span></div>
+                        <div><i class="fa-solid fa-map-pin text-primary me-2"></i> Adresse : <span id="cli-profile-address">...</span></div>
+                    </div>
+
+                    <button class="btn btn-primary btn-khayati rounded-pill w-100 py-2 fw-semibold text-white shadow-sm" data-bs-toggle="modal" data-bs-target="#editClientModal">
+                        <i class="fa-solid fa-pen-to-square me-1"></i> Modifier le Profil / Mesures
+                    </button>
+                </div>
+
+                <!-- Client Detailed Measurements -->
+                <div class="card card-khayati border-0 p-4">
+                    <h4 class="fw-bold text-secondary mb-4 fs-5"><i class="fa-solid fa-ruler-combined text-primary me-2"></i> Mesures du Client</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-borderless fs-7 mb-0">
+                            <tbody>
+                                <tr>
+                                    <td>Épaules (shoulders)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-shoulders">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Poitrine (chest)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-chest">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Taille (waist)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-waist">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Bassin / Hanches (hips)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-hips">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Manches (sleeves)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-sleeves">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Cou (neck)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-neck">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Longueur Totale (length)</td>
+                                    <td class="fw-bold text-end text-dark" id="m-length">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Client Confection Orders History -->
+            <div class="col-lg-7">
+                <div class="card card-khayati border-0 p-4 h-100">
+                    <h4 class="fw-bold text-secondary mb-4 fs-5"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Historique des Commandes de Couture</h4>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover table-light table-borderless fs-7 mb-0">
+                            <thead>
+                                <tr class="text-muted text-uppercase fs-8 border-bottom">
+                                    <th>Code</th>
+                                    <th>Type</th>
+                                    <th>Statut</th>
+                                    <th>Prix Total</th>
+                                    <th>Livraison</th>
+                                </tr>
+                            </thead>
+                            <tbody id="client-orders-history-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">Aucune commande pour cette cliente.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================================================================
+       MODAL : MODIFIER PROFIL & MESURES
+    ================================================================ -->
+    <div class="modal fade" id="editClientModal" tabindex="-1" aria-labelledby="editClientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-dark" id="editClientModalLabel"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> Modifier Profil & Mensurations</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="edit-client-form">
+                    <div class="modal-body row g-3">
+                        
+                        <!-- Coordonnées -->
+                        <div class="col-md-6">
+                            <label for="edit-cli-name" class="form-label fw-semibold text-muted fs-8 text-uppercase">Nom et Prénom *</label>
+                            <input type="text" id="edit-cli-name" class="form-control bg-light fs-7" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="edit-cli-phone" class="form-label fw-semibold text-muted fs-8 text-uppercase">Numéro de Téléphone *</label>
+                            <input type="text" id="edit-cli-phone" class="form-control bg-light fs-7" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="edit-cli-email" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Email</label>
+                            <input type="email" id="edit-cli-email" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="edit-cli-gender" class="form-label fw-semibold text-muted fs-8 text-uppercase">Genre</label>
+                            <select id="edit-cli-gender" class="form-select bg-light fs-7">
+                                <option value="F">Femme</option>
+                                <option value="M">Homme</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <!-- Espace libre -->
+                        </div>
+
+                        <div class="col-12">
+                            <label for="edit-cli-address" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse</label>
+                            <input type="text" id="edit-cli-address" class="form-control bg-light fs-7">
+                        </div>
+
+                        <!-- Mensurations -->
+                        <div class="col-12 mt-4">
+                            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="fa-solid fa-ruler me-2 text-primary"></i> Mensurations de Couture (cm)</h5>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-shoulders" class="form-label fw-medium text-muted fs-8">Épaules</label>
+                            <input type="text" id="edit-cli-shoulders" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-chest" class="form-label fw-medium text-muted fs-8">Poitrine</label>
+                            <input type="text" id="edit-cli-chest" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-waist" class="form-label fw-medium text-muted fs-8">Taille</label>
+                            <input type="text" id="edit-cli-waist" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-hips" class="form-label fw-medium text-muted fs-8">Bassin</label>
+                            <input type="text" id="edit-cli-hips" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-sleeves" class="form-label fw-medium text-muted fs-8">Manches</label>
+                            <input type="text" id="edit-cli-sleeves" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-neck" class="form-label fw-medium text-muted fs-8">Cou</label>
+                            <input type="text" id="edit-cli-neck" class="form-control bg-light fs-7">
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+                            <label for="edit-cli-length" class="form-label fw-medium text-muted fs-8">Longueur Totale</label>
+                            <input type="text" id="edit-cli-length" class="form-control bg-light fs-7">
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Enregistrer les mesures</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
+        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- KHAYATI Frontend Utilities -->
+    <script src="utils/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Page Logic Script -->
+    <script>
+        let clientActuel = null;
+        let clientId = 0;
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const connecte = await securiserPagePrivee();
+            if (!connecte) return;
+
+            // Extraire l'ID du client depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            clientId = parseInt(urlParams.get('id') || 0);
+
+            if (clientId <= 0) {
+                afficherToast("Identifiant client manquant.", "danger");
+                setTimeout(() => { window.location.href = "clients.html"; }, 1500);
+                return;
+            }
+
+            await chargerProfilEtCommandes();
+            
+            // Écouteur formulaire de modification
+            document.getElementById('edit-client-form').addEventListener('submit', modifierClientSubmit);
+        });
+
+        async function chargerProfilEtCommandes() {
+            try {
+                afficherLoader();
+                
+                // Charger les clients et trouver celui ciblé
+                const clients = await apiClientsListe();
+                clientActuel = clients.find(c => c.id === clientId);
+
+                if (!clientActuel) {
+                    masquerLoader();
+                    afficherToast("Le client ciblé n'existe pas ou ne vous appartient pas.", "danger");
+                    setTimeout(() => { window.location.href = "clients.html"; }, 1500);
+                    return;
+                }
+
+                // Charger toutes les commandes et filtrer celles de ce client
+                const commandes = await apiCommandesListe();
+                const commandesDuClient = commandes.filter(o => o.client_id === clientId);
+
+                masquerLoader();
+
+                // 1. Injecter les informations textuelles
+                document.getElementById('cli-profile-name').textContent = clientActuel.name;
+                document.getElementById('cli-profile-gender').textContent = clientActuel.gender === 'M' ? 'Homme' : 'Femme';
+                document.getElementById('cli-profile-phone').textContent = clientActuel.phone;
+                document.getElementById('cli-profile-email').textContent = clientActuel.email || 'Non renseigné';
+                document.getElementById('cli-profile-address').textContent = clientActuel.address || 'Non renseignée';
+
+                // 2. Injecter les mensurations
+                document.getElementById('m-shoulders').textContent = clientActuel.shoulders || '-';
+                document.getElementById('m-chest').textContent = clientActuel.chest || '-';
+                document.getElementById('m-waist').textContent = clientActuel.waist || '-';
+                document.getElementById('m-hips').textContent = clientActuel.hips || '-';
+                document.getElementById('m-sleeves').textContent = clientActuel.sleeves || '-';
+                document.getElementById('m-neck').textContent = clientActuel.neck || '-';
+                document.getElementById('m-length').textContent = clientActuel.total_length || '-';
+
+                // Pre-remplir les champs du modal de modification
+                document.getElementById('edit-cli-name').value = clientActuel.name;
+                document.getElementById('edit-cli-phone').value = clientActuel.phone;
+                document.getElementById('edit-cli-email').value = clientActuel.email || '';
+                document.getElementById('edit-cli-gender').value = clientActuel.gender;
+                document.getElementById('edit-cli-address').value = clientActuel.address || '';
+                
+                document.getElementById('edit-cli-shoulders').value = clientActuel.shoulders || '';
+                document.getElementById('edit-cli-chest').value = clientActuel.chest || '';
+                document.getElementById('edit-cli-waist').value = clientActuel.waist || '';
+                document.getElementById('edit-cli-hips').value = clientActuel.hips || '';
+                document.getElementById('edit-cli-sleeves').value = clientActuel.sleeves || '';
+                document.getElementById('edit-cli-neck').value = clientActuel.neck || '';
+                document.getElementById('edit-cli-length').value = clientActuel.total_length || '';
+
+                // 3. Injecter l'historique des commandes
+                const tableHistory = document.getElementById('client-orders-history-body');
+                tableHistory.innerHTML = '';
+
+                if (commandesDuClient.length === 0) {
+                    tableHistory.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted fs-7">
+                                Aucune commande passée par cette cliente.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    commandesDuClient.forEach(o => {
+                        let badgeClass = 'bg-secondary';
+                        if (o.status === 'A faire') badgeClass = 'bg-warning text-dark';
+                        else if (o.status === 'En cours') badgeClass = 'bg-info text-white';
+                        else if (o.status === 'Termine') badgeClass = 'bg-success text-white';
+                        else if (o.status === 'Livre') badgeClass = 'bg-primary text-white';
+
+                        const dateStr = o.delivery_date ? new Date(o.delivery_date).toLocaleDateString('fr-FR') : 'Non planifiée';
+
+                        tableHistory.innerHTML += `
+                            <tr class="align-middle">
+                                <td class="fw-semibold text-primary">#${echapperTexteHtml(o.order_code)}</td>
+                                <td><span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 fs-8">${echapperTexteHtml(o.clothing_type)}</span></td>
+                                <td><span class="badge ${badgeClass} px-2.5 py-1 fs-8 text-uppercase">${echapperTexteHtml(o.status)}</span></td>
+                                <td class="fw-semibold">${parseFloat(o.price).toFixed(2)} DH</td>
+                                <td class="text-muted fs-8"><i class="fa-regular fa-calendar me-1"></i> ${dateStr}</td>
+                            </tr>
+                        `;
+                    });
+                }
+
+            } catch (erreur) {
+                masquerLoader();
+                afficherToast("Erreur de chargement de la fiche client.", "danger");
+            }
+        }
+
+        async function modifierClientSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('edit-cli-name').value.trim();
+            const phone = document.getElementById('edit-cli-phone').value.trim();
+            const email = document.getElementById('edit-cli-email').value.trim();
+            const gender = document.getElementById('edit-cli-gender').value;
+            const address = document.getElementById('edit-cli-address').value.trim();
+
+            const shoulders = document.getElementById('edit-cli-shoulders').value.trim();
+            const chest = document.getElementById('edit-cli-chest').value.trim();
+            const waist = document.getElementById('edit-cli-waist').value.trim();
+            const hips = document.getElementById('edit-cli-hips').value.trim();
+            const sleeves = document.getElementById('edit-cli-sleeves').value.trim();
+            const neck = document.getElementById('edit-cli-neck').value.trim();
+            const total_length = document.getElementById('edit-cli-length').value.trim();
+
+            if (!name || !phone) {
+                afficherToast("Le nom et le téléphone sont obligatoires.", "warning");
+                return;
+            }
+
+            try {
+                afficherLoader();
+                await apiClientModifier({
+                    id: clientId,
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    gender: gender,
+                    address: address,
+                    shoulders: shoulders,
+                    chest: chest,
+                    waist: waist,
+                    hips: hips,
+                    sleeves: sleeves,
+                    neck: neck,
+                    total_length: total_length
+                });
+                masquerLoader();
+
+                afficherToast("La fiche client et les mesures ont été mises à jour !", "success");
+
+                // Masquer la modal
+                const modalEl = document.getElementById('editClientModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                if (modalInstance) modalInstance.hide();
+
+                await chargerProfilEtCommandes();
+            } catch (erreur) {
+                masquerLoader();
+                afficherToast(erreur.message || "Erreur de mise à jour.", "danger");
+            }
+        }
+    </script>
+</body>
+</html>

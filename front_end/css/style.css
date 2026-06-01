@@ -1,0 +1,242 @@
+/*
+================================================================
+   KHAYATI - FEUILLE DE STYLE PRINCIPALE (css/style.css)
+   Conception Marocaine Moderne & Premium (PFE & Soutenance Ready)
+   Design Fluide, Glassmorphism, Mode Sombre et Alignements Rigoureux
+================================================================
+*/
+
+/* --- 1. POLICES & CONFIGURATION COMPOSANTS D'ACCENT -- */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #8b6e4e;       /* Or-bronze marocain raffiné */
+    --secondary-color: #2b4c3f;     /* Vert émeraude profond traditionnel */
+    --accent-color: #d4af37;        /* Fil d'or métallique */
+    --bg-color: #fcf9f5;            /* Beige soyeux très doux */
+    --card-bg: #ffffff;
+    --text-color: #2b2b2b;
+    --text-muted: #6c757d;
+    --border-color: #f1eae1;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    
+    --shadow-sm: 0 4px 6px -1px rgba(139, 110, 78, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(139, 110, 78, 0.08);
+    --shadow-lg: 0 20px 25px -5px rgba(139, 110, 78, 0.12);
+    
+    --badge-bg: #f6ebd8;
+}
+
+/* Enforce Global Boundaries to prevent any overflow-x scrollbar */
+html, body {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    scroll-behavior: smooth;
+}
+
+/* --- 2. CUSTOM SLICK SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6e5539;
+}
+
+/* --- 3. PREMIUM NAVBAR GLASSMORPHISM & ALIGNMENT --- */
+.navbar-khayati {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.brand-arabic {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.brand-text {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+}
+
+.navbar-khayati .nav-link {
+    font-weight: 500;
+    color: var(--text-color);
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.navbar-khayati .nav-link:hover, 
+.navbar-khayati .nav-link.active {
+    color: var(--primary-color);
+    background: rgba(139, 110, 78, 0.06);
+}
+
+/* Rigid control for navbar-tools to avoid any overflow scrollbar on desktop and mobile */
+.navbar-tools {
+    flex-wrap: nowrap !important; /* Force items to stay in one single row */
+}
+
+.btn-theme-toggle {
+    transition: transform 0.3s ease, background-color 0.3s;
+}
+.btn-theme-toggle:hover {
+    transform: rotate(45deg) scale(1.08);
+}
+
+.avatar-nav {
+    border: 2px solid var(--primary-color) !important;
+    transition: all 0.3s ease;
+    object-fit: cover;
+}
+
+.dropdown-toggle-no-caret::after {
+    display: none !important; /* Hide ugly standard caret next to circular profile avatar */
+}
+
+/* --- 4. TRADITIONAL MOROCCAN ACCENTS & DESIGN SYSTEM --- */
+.zellige-accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 50%, var(--secondary-color) 100%);
+    width: 100%;
+}
+
+.card-khayati {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-md);
+    border-radius: 16px;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-khayati:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-khayati {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #a88a68 100%) !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-khayati:hover {
+    background: linear-gradient(135deg, #70563b 0%, var(--primary-color) 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(139, 110, 78, 0.25);
+}
+
+/* --- 5. BANNER / PAGE HEADERS --- */
+.page-header {
+    background: linear-gradient(135deg, rgba(139, 110, 78, 0.05) 0%, rgba(43, 76, 63, 0.05) 100%);
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.page-header h1 {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* --- 6. SHADOW BADGES AND TIMELINES --- */
+.badge-khayati {
+    background-color: var(--badge-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- 7. RESPONSIVE CREATIONS CARDS GRID --- */
+.creation-card-img {
+    height: 280px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    transition: transform 0.5s ease;
+}
+
+.creation-card:hover .creation-card-img {
+    transform: scale(1.05);
+}
+
+/* --- 8. GLOBAL ALERTS & MODALS TRANSITIONS --- */
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- 9. MICRO-ANIMATIONS & LOADERS --- */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(139, 110, 78, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(139, 110, 78, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(139, 110, 78, 0); }
+}
+
+.node-circle {
+    cursor: pointer;
+}
+.active-step .node-circle {
+    animation: pulseGlow 2s infinite;
+}
+
+/* Dark mode specific adjustments loaded inline from dark-theme class */
+.dark-theme {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #2d2d2d;
+    --glass-bg: rgba(30, 30, 30, 0.8);
+    --text-muted: #a0a0a0;
+    --badge-bg: #33271b;
+}
+
+/* Responsive grid tuning */
+@media (max-width: 991.98px) {
+    .navbar-khayati .nav-link {
+        padding: 10px 15px !important;
+        margin: 4px 0;
+    }
+    .navbar-tools {
+        justify-content: space-between;
+        width: 100%;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+    }
+}

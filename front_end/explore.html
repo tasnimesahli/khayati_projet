@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAYATI - Découvrir les Artisans Couturiers</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+
+    <!-- Target conteneur pour la Navbar dynamique -->
+    <div id="khayati-navbar-root" data-page="explore"></div>
+
+    <!-- --- HEADER BANNER --- -->
+    <header class="page-header">
+        <div class="container">
+            <span class="badge badge-khayati px-3 py-1.5 fs-7 rounded-pill text-uppercase mb-2">ANNUAIRE PUBLIC</span>
+            <h1 class="fw-bold mb-2">Nos Artisans Couturiers</h1>
+            <p class="text-muted mb-0">Découvrez le talent des couturiers marocains et explorez leurs plus belles créations.</p>
+        </div>
+    </header>
+
+    <!-- --- FILTERS & EXPLORE LISTING --- -->
+    <main class="container mb-5 pb-5">
+        
+        <!-- Boite de Recherche Interactive -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card p-3 border-0 shadow" style="border-radius: 12px; background: var(--card-bg);">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label text-muted fs-8 fw-semibold text-uppercase">Rechercher par Nom/Atelier</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <input type="text" id="explore-search-input" class="form-control bg-light border-start-0" placeholder="Ex: Amina...">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted fs-8 fw-semibold text-uppercase">Filtrer par Ville</label>
+                            <select id="explore-city-select" class="form-select bg-light">
+                                <option value="">Toutes les villes</option>
+                                <option value="Fès">Fès</option>
+                                <option value="Marrakech">Marrakech</option>
+                                <option value="Casablanca">Casablanca</option>
+                                <option value="Rabat">Rabat</option>
+                                <option value="Tanger">Tanger</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button class="btn btn-primary btn-khayati w-100 py-2 fw-semibold text-white rounded-pill" onclick="filtrerTailleurs()">
+                                <i class="fa-solid fa-filter me-1"></i> Filtrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid des Tailleurs -->
+        <div class="row g-4 justify-content-center" id="tailors-explore-grid">
+            <!-- Injecté dynamiquement par le JS -->
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Chargement des artisans...</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
+        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- KHAYATI Frontend Utilities -->
+    <script src="utils/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Page Logic Script -->
+    <script>
+        let tousLesTailleurs = [];
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Charger les tailleurs publics via l'API
+                tousLesTailleurs = await apiListeTailleursPublic();
+                afficherTailleurs(tousLesTailleurs);
+            } catch (erreur) {
+                console.error("Erreur de chargement des tailleurs :", erreur);
+                document.getElementById('tailors-explore-grid').innerHTML = `
+                    <div class="col-12 text-center text-danger py-4">
+                        <i class="fa-solid fa-circle-exclamation fs-3 mb-2"></i>
+                        <div>Impossible de charger la liste des couturiers. Veuillez réessayer plus tard.</div>
+                    </div>
+                `;
+            }
+
+            // Écouteur sur la recherche instantanée au clavier
+            document.getElementById('explore-search-input').addEventListener('input', filtrerTailleurs);
+        });
+
+        function afficherTailleurs(liste) {
+            const grid = document.getElementById('tailors-explore-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            if (liste.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12 text-center text-muted py-5">
+                        <i class="fa-solid fa-box-open fs-2 mb-2 d-block"></i>
+                        Aucun artisan couturier ne correspond à vos critères de recherche.
+                    </div>
+                `;
+                return;
+            }
+
+            liste.forEach(t => {
+                const avatarUrl = t.avatar ? t.avatar : 'images/tailor_avatar.jpg';
+                grid.innerHTML += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-khayati h-100 border-0 p-4 d-flex flex-column text-center">
+                            <div class="zellige-accent position-absolute top-0 start-0" style="height: 4px;"></div>
+                            
+                            <!-- Avatar de l'artisan -->
+                            <div class="mb-3 mt-3 position-relative d-inline-block mx-auto">
+                                <img class="rounded-circle border border-3 border-primary shadow-sm" src="${avatarUrl}" alt="${echapperTexteHtml(t.fullname)}" width="90" height="90" style="object-fit: cover; transition: transform 0.3s ease;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">
+                            </div>
+
+                            <h3 class="fw-bold text-dark fs-5 mb-1">${echapperTexteHtml(t.fullname)}</h3>
+                            <div class="badge-khayati badge rounded-pill px-3 py-1.5 fs-8 text-uppercase mb-3 mx-auto">${echapperTexteHtml(t.specialty)}</div>
+                            
+                            <p class="text-muted fs-7 flex-grow-1 line-clamp-3 mb-3">
+                                ${echapperTexteHtml(t.description) || 'Artisan passionné par la confection de vêtements traditionnels marocains sur mesure.'}
+                            </p>
+
+                            <div class="border-top pt-3 mt-auto">
+                                <div class="d-flex justify-content-between align-items-center text-muted fs-8 mb-3">
+                                    <span><i class="fa-solid fa-map-pin text-primary me-1"></i> ${echapperTexteHtml(t.city)}</span>
+                                    <span><i class="fa-solid fa-shop text-primary me-1"></i> ${echapperTexteHtml(t.shop)}</span>
+                                </div>
+                                <a href="tailor_profile.html?id=${t.id}" class="btn btn-primary btn-khayati w-100 rounded-pill px-4 py-2 fs-7 fw-semibold text-white shadow-sm">
+                                    <i class="fa-solid fa-eye me-1"></i> Consulter le Profil
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filtrerTailleurs() {
+            const recherche = document.getElementById('explore-search-input').value.toLowerCase();
+            const ville = document.getElementById('explore-city-select').value;
+
+            const resultat = tousLesTailleurs.filter(t => {
+                const correspondNom = t.fullname.toLowerCase().includes(recherche) ||
+                                       t.shop.toLowerCase().includes(recherche) ||
+                                       t.specialty.toLowerCase().includes(recherche);
+                                       
+                const correspondVille = ville === '' || t.city === ville;
+
+                return correspondNom && correspondVille;
+            });
+
+            afficherTailleurs(resultat);
+        }
+    </script>
+</body>
+</html>

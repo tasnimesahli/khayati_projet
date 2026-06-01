@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAYATI - Console de Gestion</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+
+    <!-- Target conteneur pour la Navbar dynamique -->
+    <div id="khayati-navbar-root" data-page="dashboard"></div>
+
+    <!-- --- HEADER BANNER --- -->
+    <header class="page-header py-4" style="margin-bottom: 30px;">
+        <div class="container text-start">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h1 class="fw-bold mb-1" style="font-size: 2rem;">Bonjour, Maître <span id="dashboard-tailor-name" class="text-primary">Artisan</span> !</h1>
+                    <p class="text-muted mb-0"><i class="fa-solid fa-shop text-primary me-1"></i> Atelier : <strong id="dashboard-shop-name" class="text-dark">Chargement...</strong></p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="clients.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fs-7 fw-semibold">
+                        <i class="fa-solid fa-user-plus me-1"></i> Nouveau Client
+                    </a>
+                    <a href="commandes.html" class="btn btn-primary btn-khayati rounded-pill px-4 py-2 fs-7 fw-semibold text-white shadow-sm">
+                        <i class="fa-solid fa-scissors me-1"></i> Nouvelle Commande
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- DASHBOARD MAIN METRICS --- -->
+    <main class="container mb-5 pb-5">
+        <div class="row g-4 mb-5">
+            <!-- Metric 1: Total Clients -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-primary" style="opacity: 0.85;"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Mes Clients</div>
+                        <h2 id="stat-clients-count" class="fw-bold text-dark mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 2: Total Orders -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-primary" style="opacity: 0.85;"><i class="fa-solid fa-scissors"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Total Commandes</div>
+                        <h2 id="stat-orders-count" class="fw-bold text-dark mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 3: Active Orders -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-warning" style="opacity: 0.85;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Pièces en Confection</div>
+                        <h2 id="stat-orders-active" class="fw-bold text-dark mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 4: Total Revenue -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-success" style="opacity: 0.85;"><i class="fa-solid fa-wallet"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Chiffre d'Affaires</div>
+                        <h2 id="stat-revenue-total" class="fw-bold text-success mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 5: Advance Payments Received -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-primary" style="opacity: 0.85;"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Avances Perçues</div>
+                        <h2 id="stat-advance-paid" class="fw-bold text-primary mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 6: Remaining Balance to Collect -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card card-khayati border-0 p-4 d-flex flex-row align-items-center gap-3">
+                    <div class="fs-1 text-danger" style="opacity: 0.85;"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                    <div>
+                        <div class="text-muted fs-8 text-uppercase fw-semibold">Restes à Collecter</div>
+                        <h2 id="stat-balance-pending" class="fw-bold text-danger mb-0">...</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- RECENT ORDERS LIST TABLE --- -->
+        <div class="card card-khayati border-0 p-4">
+            <h3 class="fw-bold text-secondary mb-4 fs-5"><i class="fa-solid fa-list me-2 text-primary"></i> Activité Récente (Dernières Commandes)</h3>
+            <div class="table-responsive">
+                <table class="table table-hover table-light table-borderless fs-7 mb-0">
+                    <thead>
+                        <tr class="text-muted text-uppercase fs-8 border-bottom">
+                            <th>Code Commande</th>
+                            <th>Fiche Cliente</th>
+                            <th>Type Vêtement</th>
+                            <th>État d'Avancement</th>
+                            <th>Prix Total</th>
+                            <th>Avance Perçue</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-orders-list">
+                        <!-- Injecté en AJAX depuis js/dashboard-page.js -->
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">
+                                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                                Récupération des commandes en cours...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
+        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- KHAYATI Frontend Utilities -->
+    <script src="utils/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard-page.js"></script>
+</body>
+</html>
