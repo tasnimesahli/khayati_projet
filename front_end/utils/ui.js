@@ -1,43 +1,41 @@
 /*
 ================================================================
-   KHAYATI - SYSTEME UTILITAIRE UI (utils/ui.js)
-   Notifications Toast et Indicateurs de Chargement Centralisés
-   Premium Moroccan Design - PFE & Soutenance Ready
+   KHAYATI - UI UTILITIES LIBRARY (utils/ui.js)
+   Centralized Glassmorphic Toast Notifications and Loading Spinners
+   All comments and interface text in English
 ================================================================
 */
 
-// Déclaration de l'objet global KHAYATI_UI
 window.KHAYATI_UI = {
     /**
-     * Affiche un toast moderne de style glassmorphism
+     * Renders a premium glassmorphic toast notification on the top right
      * 
-     * @param {string} message - Le texte informatif de la notification
-     * @param {string} type - Le style visuel ('success', 'danger', 'warning', 'info')
+     * @param {string} message - Text notification to display
+     * @param {string} type - Alert visual type ('success', 'danger', 'warning', 'info')
      */
     showToast: function(message, type = 'success') {
-        let conteneur = document.getElementById('khayati-toast-container');
+        let container = document.getElementById('khayati-toast-container');
         
-        // Création dynamique du conteneur si absent
-        if (!conteneur) {
-            conteneur = document.createElement('div');
-            conteneur.id = 'khayati-toast-container';
-            conteneur.style.position = 'fixed';
-            conteneur.style.top = '30px';
-            conteneur.style.right = '30px';
-            conteneur.style.zIndex = '999999';
-            conteneur.style.display = 'flex';
-            conteneur.style.flexDirection = 'column';
-            conteneur.style.gap = '10px';
-            conteneur.style.maxWidth = '380px';
-            document.body.appendChild(conteneur);
+        // Dynamically create toast container if missing
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'khayati-toast-container';
+            container.style.position = 'fixed';
+            container.style.top = '30px';
+            container.style.right = '30px';
+            container.style.zIndex = '999999';
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.gap = '10px';
+            container.style.maxWidth = '380px';
+            document.body.appendChild(container);
         }
 
-        // Création de l'élément toast individuel
+        // Create individual toast item
         const toast = document.createElement('div');
         toast.className = `khayati-toast alert alert-${type} shadow-lg d-flex align-items-center border-0`;
         toast.style.background = 'rgba(255, 255, 255, 0.85)';
         toast.style.backdropFilter = 'blur(10px)';
-        toast.style.borderLeft = `5px solid var(--toast border color)`;
         toast.style.borderRadius = '12px';
         toast.style.padding = '12px 20px';
         toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
@@ -45,26 +43,29 @@ window.KHAYATI_UI = {
         toast.style.transform = 'translateX(50px)';
         toast.style.transition = 'all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
 
-        // Sélection de l'icône correspondante
-        let icone = 'fa-circle-check text-success';
-        let couleurBordure = '#198754';
-        if (type === 'danger' || type === 'error') {
-            icone = 'fa-circle-xmark text-danger';
-            couleurBordure = '#dc3545';
+        // Map icons and colors
+        let icon = 'fa-circle-check text-success';
+        let borderLeftColor = '#e67e22'; // default primary
+        if (type === 'success') {
+            icon = 'fa-circle-check text-success';
+            borderLeftColor = '#198754';
+        } else if (type === 'danger' || type === 'error') {
+            icon = 'fa-circle-xmark text-danger';
+            borderLeftColor = '#dc3545';
             toast.className = `khayati-toast alert alert-danger shadow-lg d-flex align-items-center border-0`;
         } else if (type === 'warning') {
-            icone = 'fa-triangle-exclamation text-warning';
-            couleurBordure = '#ffc107';
+            icon = 'fa-triangle-exclamation text-warning';
+            borderLeftColor = '#ffc107';
         } else if (type === 'info') {
-            icone = 'fa-circle-info text-info';
-            couleurBordure = '#0dcaf0';
+            icon = 'fa-circle-info text-info';
+            borderLeftColor = '#0dcaf0';
         }
 
-        toast.style.borderLeft = `5px solid ${couleurBordure}`;
+        toast.style.borderLeft = `5px solid ${borderLeftColor}`;
 
         toast.innerHTML = `
             <div class="toast-icon me-3 fs-5">
-                <i class="fa-solid ${icone}"></i>
+                <i class="fa-solid ${icon}"></i>
             </div>
             <div class="toast-body text-dark fw-medium fs-6 flex-grow-1">
                 ${message}
@@ -72,21 +73,21 @@ window.KHAYATI_UI = {
             <button type="button" class="btn-close ms-2 btn-sm" aria-label="Close" style="font-size: 10px;"></button>
         `;
 
-        conteneur.appendChild(toast);
+        container.appendChild(toast);
 
-        // Animation d'entrée
+        // Entrance animation trigger
         setTimeout(() => {
             toast.style.opacity = '1';
             toast.style.transform = 'translateX(0)';
         }, 50);
 
-        // Gestion de la fermeture par bouton close
+        // Close on button click
         const closeBtn = toast.querySelector('.btn-close');
         closeBtn.addEventListener('click', () => {
             window.KHAYATI_UI.dismissToast(toast);
         });
 
-        // Auto-destruction après 4 secondes
+        // Auto-dismiss after 4 seconds
         setTimeout(() => {
             if (toast.parentNode) {
                 window.KHAYATI_UI.dismissToast(toast);
@@ -105,7 +106,7 @@ window.KHAYATI_UI = {
     },
 
     /**
-     * Affiche un indicateur de chargement global sur la page
+     * Displays a full-screen loading spinner
      */
     showLoader: function() {
         let loader = document.getElementById('khayati-global-loader');
@@ -128,8 +129,8 @@ window.KHAYATI_UI = {
 
             loader.innerHTML = `
                 <div class="text-center">
-                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; color: #8b6e4e !important;">
-                        <span class="visually-hidden">Chargement...</span>
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; color: #e67e22 !important;">
+                        <span class="visually-hidden">Loading...</span>
                     </div>
                     <div class="mt-3 fw-semibold text-dark" style="letter-spacing: 1px;">KHAYATI</div>
                 </div>
@@ -144,7 +145,7 @@ window.KHAYATI_UI = {
     },
 
     /**
-     * Masque l'indicateur de chargement global
+     * Hides the full-screen loading spinner
      */
     hideLoader: function() {
         const loader = document.getElementById('khayati-global-loader');
@@ -157,7 +158,7 @@ window.KHAYATI_UI = {
     }
 };
 
-// --- EXPORTATIONS POUR RÉTROCOMPATIBILITÉ TOTALE (FRANÇAIS / ANGLAIS) ---
+// --- GLOBAL ATTACHMENTS FOR RETROCOMPATIBILITY ---
 window.afficherToast = function(message, type = 'success') {
     window.KHAYATI_UI.showToast(message, type);
 };

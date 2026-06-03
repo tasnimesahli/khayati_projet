@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Gestion des Clients</title>
+    <title>KHAYATI - Client Management</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 </head>
 <body>
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="clients"></div>
 
     <!-- --- HEADER BANNER --- -->
@@ -24,12 +24,12 @@
         <div class="container text-start">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
-                    <h1 class="fw-bold mb-1" style="font-size: 2rem;">Fiches Clients & Mensurations</h1>
-                    <p class="text-muted mb-0">Consignez les mensurations sur mesure de vos clientes et accédez à l'historique de confection.</p>
+                    <h1 class="fw-bold mb-1" style="font-size: 2rem;">Client Cards & Measurements</h1>
+                    <p class="text-muted mb-0">Record custom measurements for your clients and access their sewing history.</p>
                 </div>
                 <div>
                     <button class="btn btn-primary btn-khayati rounded-pill px-4 py-2 fs-7 fw-semibold text-white shadow-sm" data-bs-toggle="modal" data-bs-target="#addClientModal">
-                        <i class="fa-solid fa-user-plus me-1"></i> Nouveau Client
+                        <i class="fa-solid fa-user-plus me-1"></i> New Client
                     </button>
                 </div>
             </div>
@@ -39,115 +39,114 @@
     <!-- --- MAIN CONTENT --- -->
     <main class="container mb-5 pb-5">
         
-        <!-- Recherche Instantanée -->
+        <!-- Live Search Box -->
         <div class="card card-khayati border-0 p-3 mb-4">
             <div class="input-group">
                 <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" id="search-client-input" class="form-control bg-light border-start-0" placeholder="Rechercher un client par son nom, e-mail ou téléphone...">
+                <input type="text" id="search-client-input" class="form-control bg-light border-start-0" placeholder="Search a client by name, email, or phone number...">
             </div>
         </div>
 
-        <!-- Grid des Clients -->
+        <!-- Clients Grid -->
         <div class="row g-4 justify-content-center" id="clients-list-grid">
-            <!-- Injecté en AJAX -->
             <div class="col-12 text-center py-5">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Chargement des fiches...</span>
+                    <span class="visually-hidden">Loading client cards...</span>
                 </div>
             </div>
         </div>
     </main>
 
     <!-- ================================================================
-       MODAL : AJOUTER UN NOUVEAU CLIENT
+       MODAL: ADD NEW CLIENT
     ================================================================ -->
     <div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold text-dark" id="addClientModalLabel"><i class="fa-solid fa-user-plus text-primary me-2"></i> Ajouter une Nouvelle Fiche Cliente</h5>
+                    <h5 class="modal-title fw-bold text-dark" id="addClientModalLabel"><i class="fa-solid fa-user-plus text-primary me-2"></i> Add New Client Card</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="add-client-form">
                     <div class="modal-body row g-3">
                         
-                        <!-- Informations de contact -->
+                        <!-- Contact details -->
                         <div class="col-md-6">
-                            <label for="cli-name" class="form-label fw-semibold text-muted fs-8 text-uppercase">Nom et Prénom *</label>
+                            <label for="cli-name" class="form-label fw-semibold text-muted fs-8 text-uppercase">Full Name *</label>
                             <input type="text" id="cli-name" class="form-control bg-light fs-7" placeholder="Ex: Laila Benjelloun" required>
                         </div>
 
                         <div class="col-md-6">
-                            <label for="cli-phone" class="form-label fw-semibold text-muted fs-8 text-uppercase">Numéro de Téléphone *</label>
+                            <label for="cli-phone" class="form-label fw-semibold text-muted fs-8 text-uppercase">Phone Number *</label>
                             <input type="text" id="cli-phone" class="form-control bg-light fs-7" placeholder="Ex: +212 670-112233" required>
                         </div>
 
                         <div class="col-md-6">
-                            <label for="cli-email" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Email</label>
+                            <label for="cli-email" class="form-label fw-semibold text-muted fs-8 text-uppercase">Email Address</label>
                             <input type="email" id="cli-email" class="form-control bg-light fs-7" placeholder="Ex: laila@gmail.com">
                         </div>
 
                         <div class="col-md-3">
-                            <label for="cli-gender" class="form-label fw-semibold text-muted fs-8 text-uppercase">Genre</label>
+                            <label for="cli-gender" class="form-label fw-semibold text-muted fs-8 text-uppercase">Gender</label>
                             <select id="cli-gender" class="form-select bg-light fs-7">
-                                <option value="F">Femme</option>
-                                <option value="M">Homme</option>
+                                <option value="F">Female</option>
+                                <option value="M">Male</option>
                             </select>
                         </div>
 
                         <div class="col-md-3">
-                            <!-- Espace libre -->
+                            <!-- empty space -->
                         </div>
 
                         <div class="col-12">
-                            <label for="cli-address" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Résidentielle</label>
-                            <input type="text" id="cli-address" class="form-control bg-light fs-7" placeholder="Ex: Avenue Hassan II, Fès">
+                            <label for="cli-address" class="form-label fw-semibold text-muted fs-8 text-uppercase">Residential Address</label>
+                            <input type="text" id="cli-address" class="form-control bg-light fs-7" placeholder="Ex: Avenue Hassan II, Fez">
                         </div>
 
-                        <!-- Section Mensurations -->
+                        <!-- Sewing Measurements -->
                         <div class="col-12 mt-4">
-                            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="fa-solid fa-ruler me-2 text-primary"></i> Mensurations de Couture (cm)</h5>
+                            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="fa-solid fa-ruler me-2 text-primary"></i> Sewing Measurements (cm)</h5>
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-shoulders" class="form-label fw-medium text-muted fs-8">Épaules (shoulders)</label>
+                            <label for="cli-shoulders" class="form-label fw-medium text-muted fs-8">Shoulders</label>
                             <input type="text" id="cli-shoulders" class="form-control bg-light fs-7" placeholder="Ex: 40cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-chest" class="form-label fw-medium text-muted fs-8">Poitrine (chest)</label>
+                            <label for="cli-chest" class="form-label fw-medium text-muted fs-8">Chest</label>
                             <input type="text" id="cli-chest" class="form-control bg-light fs-7" placeholder="Ex: 92cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-waist" class="form-label fw-medium text-muted fs-8">Taille (waist)</label>
+                            <label for="cli-waist" class="form-label fw-medium text-muted fs-8">Waist</label>
                             <input type="text" id="cli-waist" class="form-control bg-light fs-7" placeholder="Ex: 76cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-hips" class="form-label fw-medium text-muted fs-8">Hanches / Bassin (hips)</label>
+                            <label for="cli-hips" class="form-label fw-medium text-muted fs-8">Hips</label>
                             <input type="text" id="cli-hips" class="form-control bg-light fs-7" placeholder="Ex: 100cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-sleeves" class="form-label fw-medium text-muted fs-8">Manches (sleeves)</label>
+                            <label for="cli-sleeves" class="form-label fw-medium text-muted fs-8">Sleeves</label>
                             <input type="text" id="cli-sleeves" class="form-control bg-light fs-7" placeholder="Ex: 60cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-neck" class="form-label fw-medium text-muted fs-8">Cou (neck)</label>
+                            <label for="cli-neck" class="form-label fw-medium text-muted fs-8">Neck</label>
                             <input type="text" id="cli-neck" class="form-control bg-light fs-7" placeholder="Ex: 36cm">
                         </div>
 
                         <div class="col-md-4 col-sm-6">
-                            <label for="cli-length" class="form-label fw-medium text-muted fs-8">Longueur Totale (length)</label>
+                            <label for="cli-length" class="form-label fw-medium text-muted fs-8">Total Length</label>
                             <input type="text" id="cli-length" class="form-control bg-light fs-7" placeholder="Ex: 145cm">
                         </div>
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Annuler</button>
-                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Créer la Fiche Client</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Create Client Card</button>
                     </div>
                 </form>
             </div>
@@ -155,7 +154,7 @@
     </div>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->
@@ -165,180 +164,6 @@
     <script src="utils/ui.js"></script>
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
-
-    <!-- Page CRUD Logic Script -->
-    <script>
-        let tousLesClients = [];
-
-        document.addEventListener('DOMContentLoaded', async function() {
-            const connecte = await securiserPagePrivee();
-            if (!connecte) return;
-
-            await chargerListeClients();
-
-            // Recherche instantanée
-            document.getElementById('search-client-input').addEventListener('input', filtrerClients);
-            
-            // Soumission formulaire ajout
-            document.getElementById('add-client-form').addEventListener('submit', ajouterClientSubmit);
-        });
-
-        async function chargerListeClients() {
-            try {
-                afficherLoader();
-                tousLesClients = await apiClientsListe();
-                masquerLoader();
-                
-                filtrerClients();
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast("Erreur lors de la récupération des clients.", "danger");
-            }
-        }
-
-        function filtrerClients() {
-            const recherche = document.getElementById('search-client-input').value.toLowerCase();
-            const grid = document.getElementById('clients-list-grid');
-            if (!grid) return;
-
-            grid.innerHTML = '';
-
-            const clientsFiltres = tousLesClients.filter(c => {
-                return c.name.toLowerCase().includes(recherche) ||
-                       c.phone.toLowerCase().includes(recherche) ||
-                       (c.email && c.email.toLowerCase().includes(recherche));
-            });
-
-            if (clientsFiltres.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-12 text-center text-muted py-5">
-                        <i class="fa-solid fa-users-slash fs-2 mb-2 d-block"></i>
-                        Aucun client ne correspond à votre recherche.
-                    </div>
-                `;
-                return;
-            }
-
-            clientsFiltres.forEach(c => {
-                const iconeGenre = c.gender === 'M' ? 'fa-mars text-info' : 'fa-venus text-danger';
-                const badgeGenre = c.gender === 'M' ? 'Homme' : 'Femme';
-                const badgeClass = c.gender === 'M' ? 'bg-info' : 'bg-danger-subtle text-danger';
-
-                grid.innerHTML += `
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card card-khayati border-0 p-4 h-100 d-flex flex-column justify-content-between">
-                            <div class="zellige-accent position-absolute top-0 start-0" style="height: 4px;"></div>
-                            
-                            <div>
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="badge ${badgeClass} rounded-pill px-2.5 py-1.5 fs-8 text-uppercase"><i class="fa-solid ${iconeGenre} me-1"></i> ${badgeGenre}</span>
-                                    <span class="text-muted fs-8">Fiche #${c.id}</span>
-                                </div>
-
-                                <h3 class="fw-bold text-dark fs-5 mb-1">${echapperTexteHtml(c.name)}</h3>
-                                <div class="text-primary fw-medium fs-7 mb-3"><i class="fa-solid fa-phone me-1"></i> ${echapperTexteHtml(c.phone)}</div>
-                                
-                                <div class="bg-light p-3 rounded mb-3 fs-8" style="font-family: monospace;">
-                                    <div class="d-flex justify-content-between mb-1">
-                                        <span>Épaules:</span> <strong class="text-dark">${c.shoulders || '-'}</strong>
-                                    </div>
-                                    <div class="d-flex justify-content-between mb-1">
-                                        <span>Poitrine:</span> <strong class="text-dark">${c.chest || '-'}</strong>
-                                    </div>
-                                    <div class="d-flex justify-content-between mb-1">
-                                        <span>Longueur:</span> <strong class="text-dark">${c.total_length || '-'}</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="border-top pt-3 mt-auto d-flex gap-2">
-                                <a href="client_profile.html?id=${c.id}" class="btn btn-outline-primary btn-sm rounded-pill flex-grow-1 py-2 fs-7 fw-semibold">
-                                    <i class="fa-solid fa-ruler-combined me-1"></i> Fiche & Mesures
-                                </a>
-                                <button class="btn btn-outline-danger btn-sm rounded-circle" style="width: 38px; height: 38px; padding:0; display:flex; align-items:center; justify-content:center;" onclick="supprimerClient(${c.id}, '${c.name.replace(/'/g, "\\'")}')">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        async function ajouterClientSubmit(e) {
-            e.preventDefault();
-
-            const name = document.getElementById('cli-name').value.trim();
-            const phone = document.getElementById('cli-phone').value.trim();
-            const email = document.getElementById('cli-email').value.trim();
-            const gender = document.getElementById('cli-gender').value;
-            const address = document.getElementById('cli-address').value.trim();
-
-            const shoulders = document.getElementById('cli-shoulders').value.trim();
-            const chest = document.getElementById('cli-chest').value.trim();
-            const waist = document.getElementById('cli-waist').value.trim();
-            const hips = document.getElementById('cli-hips').value.trim();
-            const sleeves = document.getElementById('cli-sleeves').value.trim();
-            const neck = document.getElementById('cli-neck').value.trim();
-            const total_length = document.getElementById('cli-length').value.trim();
-
-            if (!name || !phone) {
-                afficherToast("Le nom et le téléphone sont obligatoires.", "warning");
-                return;
-            }
-
-            try {
-                afficherLoader();
-                await apiClientCreer({
-                    name: name,
-                    phone: phone,
-                    email: email,
-                    gender: gender,
-                    address: address,
-                    shoulders: shoulders,
-                    chest: chest,
-                    waist: waist,
-                    hips: hips,
-                    sleeves: sleeves,
-                    neck: neck,
-                    total_length: total_length
-                });
-                masquerLoader();
-
-                afficherToast("Client créé avec succès !", "success");
-                
-                // Masquer le modal et rafraîchir
-                const modalEl = document.getElementById('addClientModal');
-                const modalInstance = bootstrap.Modal.getInstance(modalEl);
-                if (modalInstance) modalInstance.hide();
-
-                // Reset formulaire
-                document.getElementById('add-client-form').reset();
-
-                await chargerListeClients();
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast(erreur.message || "Erreur de création du client.", "danger");
-            }
-        }
-
-        async function supprimerClient(id, nom) {
-            if (!confirm(`⚠️ Confirmez-vous la suppression définitive de la fiche client de "${nom}" ?\nCette action supprimera également toutes ses commandes associées.`)) {
-                return;
-            }
-
-            try {
-                afficherLoader();
-                await apiClientSupprimer(id);
-                masquerLoader();
-
-                afficherToast("Fiche client supprimée.", "success");
-                await chargerListeClients();
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast(erreur.message || "Erreur lors de la suppression.", "danger");
-            }
-        }
-    </script>
+    <script src="js/clients-page.js"></script>
 </body>
 </html>

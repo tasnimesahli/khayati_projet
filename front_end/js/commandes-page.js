@@ -1,118 +1,126 @@
 /*
 ================================================================
-   KHAYATI - Gestion de la Page Commandes (js/commandes-page.js)
-   Filtres de statut, création interactive et édition sécurisée
+   KHAYATI - Orders Page Management (js/commandes-page.js)
+   Status filters, interactive creation, and secure editing
 ================================================================
 */
 
-let toutesLesCommandes = [];
+let allOrders = [];
 
 document.addEventListener('DOMContentLoaded', async function() {
-    // 1. Sécuriser l'accès à la page
-    const connecte = await securiserPagePrivee();
-    if (!connecte) return;
+    // 1. Secure page access
+    const connected = await securePrivatePage();
+    if (!connected) return;
 
-    // 2. Charger les listes de départ
-    await initialiserPageCommandes();
+    // 2. Initialize orders list
+    await initOrdersPage();
 });
 
-async function initialiserPageCommandes() {
+async function initOrdersPage() {
     try {
-        afficherLoader();
+        showLoader();
         
-        // Charger les clients pour les listes déroulantes de formulaire
+        // Load clients for form dropdowns
         const clients = await apiClientsListe();
-        peuplerSelectClients(clients);
+        populateClientsSelect(clients);
 
-        // Charger les commandes
-        toutesLesCommandes = await apiCommandesListe();
-        filtrerEtAfficherCommandes();
+        // Load orders
+        allOrders = await apiCommandesListe();
+        filterAndRenderOrders();
 
-        // Écouteurs d'événements pour le filtre de recherche et de statut
-        document.getElementById('search-order-input').addEventListener('input', filtrerEtAfficherCommandes);
-        document.getElementById('status-filter-select').addEventListener('change', filtrerEtAfficherCommandes);
+        // Attach filter listeners
+        document.getElementById('search-order-input').addEventListener('input', filterAndRenderOrders);
+        document.getElementById('status-filter-select').addEventListener('change', filterAndRenderOrders);
 
-        // Déclencher le chargement des prochains codes lors de l'ouverture du modal d'ajout
-        const modalAjout = document.getElementById('addOrderModal');
-        if (modalAjout) {
-            modalAjout.addEventListener('show.bs.modal', chargerProchainsCodesModaux);
+        // Trigger next code generation preview when opening the add order modal
+        const addModal = document.getElementById('addOrderModal');
+        if (addModal) {
+            addModal.addEventListener('show.bs.modal', loadNextOrderCodes);
         }
 
-        masquerLoader();
-    } catch (erreur) {
-        masquerLoader();
-        afficherToast("Erreur d'initialisation des commandes.", "danger");
+        // Check if code parameter is passed in URL to edit/highlight
+        const urlParams = new URLSearchParams(window.location.search);
+        const codeUrl = urlParams.get('code') || '';
+        if (codeUrl) {
+            document.getElementById('search-order-input').value = codeUrl;
+            filterAndRenderOrders();
+        }
+
+        hideLoader();
+    } catch (error) {
+        hideLoader();
+        showToast("Error initializing orders page.", "danger");
     }
 }
 
-function peuplerSelectClients(clients) {
+function populateClientsSelect(clients) {
     const selectAdd = document.getElementById('order-client-select');
     const selectEdit = document.getElementById('edit-order-client-select');
     
     if (selectAdd) {
-        selectAdd.innerHTML = '<option value="">-- Choisir un client --</option>';
+        selectAdd.innerHTML = '<option value="">-- Choose a client --</option>';
         clients.forEach(c => {
             selectAdd.innerHTML += `<option value="${c.id}">${echapperTexteHtml(c.name)} (${echapperTexteHtml(c.phone)})</option>`;
         });
     }
 
     if (selectEdit) {
-        selectEdit.innerHTML = '<option value="">-- Choisir un client --</option>';
+        selectEdit.innerHTML = '<option value="">-- Choose a client --</option>';
         clients.forEach(c => {
             selectEdit.innerHTML += `<option value="${c.id}">${echapperTexteHtml(c.name)}</option>`;
         });
     }
 }
 
-async function chargerProchainsCodesModaux() {
+async function loadNextOrderCodes() {
     try {
         const codes = await apiCommandeProchainsCodes();
         document.getElementById('order-code-preview').value = codes.order_code;
         document.getElementById('order-tracking-preview').value = codes.tracking_code;
     } catch (e) {
-        console.error("Erreur de pré-chargement des codes séquentiels.", e);
+        console.error("Error pre-loading sequential codes:", e);
     }
 }
 
-function filtrerEtAfficherCommandes() {
-    const recherche = document.getElementById('search-order-input').value.toLowerCase();
-    const filtreStatut = document.getElementById('status-filter-select').value;
-    const conteneurTable = document.getElementById('orders-table-body');
+function filterAndRenderOrders() {
+    const searchQuery = document.getElementById('search-order-input').value.toLowerCase();
+    const statusFilter = document.getElementById('status-filter-select').value;
+    const tableBody = document.getElementById('orders-table-body');
     
-    if (!conteneurTable) return;
-    conteneurTable.innerHTML = '';
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
 
-    const commandesFiltrees = toutesLesCommandes.filter(c => {
-        const correspondRecherche = c.order_code.toLowerCase().includes(recherche) ||
-                                     c.client_name.toLowerCase().includes(recherche) ||
-                                     c.clothing_type.toLowerCase().includes(recherche);
+    const filteredOrders = allOrders.filter(c => {
+        const matchesQuery = c.order_code.toLowerCase().includes(searchQuery) ||
+                             c.client_name.toLowerCase().includes(searchQuery) ||
+                             c.clothing_type.toLowerCase().includes(searchQuery);
                                      
-        const correspondStatut = filtreStatut === '' || c.status === filtreStatut;
+        const matchesStatus = statusFilter === '' || c.status === statusFilter;
         
-        return correspondRecherche && correspondStatut;
+        return matchesQuery && matchesStatus;
     });
 
-    if (commandesFiltrees.length === 0) {
-        conteneurTable.innerHTML = `
+    if (filteredOrders.length === 0) {
+        tableBody.innerHTML = `
             <tr>
                 <td colspan="8" class="text-center py-4 text-muted fs-7">
-                    Aucune commande ne correspond aux critères de recherche.
+                    No orders match the search criteria.
                 </td>
             </tr>
         `;
         return;
     }
 
-    commandesFiltrees.forEach(c => {
+    filteredOrders.forEach(c => {
         let badgeClass = 'bg-secondary';
-        if (c.status === 'A faire') badgeClass = 'bg-warning text-dark';
-        else if (c.status === 'En cours') badgeClass = 'bg-info text-white';
-        else if (c.status === 'Termine') badgeClass = 'bg-success text-white';
-        else if (c.status === 'Livre') badgeClass = 'bg-primary text-white';
+        if (c.status === 'Pending') badgeClass = 'bg-warning text-dark';
+        else if (c.status === 'In Progress') badgeClass = 'bg-info text-white';
+        else if (c.status === 'Completed') badgeClass = 'bg-success text-white';
+        else if (c.status === 'Delivered') badgeClass = 'bg-primary text-white';
 
-        const resteAPayer = (parseFloat(c.price) || 0) - (parseFloat(c.advance_payment) || 0);
+        const remainingBalance = (parseFloat(c.price) || 0) - (parseFloat(c.advance_payment) || 0);
 
-        conteneurTable.innerHTML += `
+        tableBody.innerHTML += `
             <tr class="align-middle">
                 <td class="fw-semibold text-primary">#${echapperTexteHtml(c.order_code)}</td>
                 <td>
@@ -126,14 +134,14 @@ function filtrerEtAfficherCommandes() {
                 </td>
                 <td><span class="badge ${badgeClass} px-3 py-1.5 fs-8 text-uppercase">${echapperTexteHtml(c.status)}</span></td>
                 <td class="fw-semibold">${parseFloat(c.price).toFixed(2)} DH</td>
-                <td class="text-success font-medium">+${parseFloat(c.advance_payment).toFixed(2)} DH</td>
-                <td class="text-danger fw-semibold">${resteAPayer.toFixed(2)} DH</td>
+                <td class="text-success fw-semibold">+${parseFloat(c.advance_payment).toFixed(2)} DH</td>
+                <td class="text-danger fw-semibold">${remainingBalance.toFixed(2)} DH</td>
                 <td>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-outline-secondary btn-sm rounded-pill fs-8" onclick="ouvrirModalEditionCommande(${c.id})">
-                            <i class="fa-solid fa-pen-to-square"></i> Modifier
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill fs-8" onclick="openEditOrderModal(${c.id})">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
                         </button>
-                        <button class="btn btn-outline-danger btn-sm rounded-circle" style="width: 30px; height: 30px; padding:0; display:flex; align-items:center; justify-content:center;" onclick="supprimerCommande(${c.id})">
+                        <button class="btn btn-outline-danger btn-sm rounded-circle" style="width: 30px; height: 30px; padding:0; display:flex; align-items:center; justify-content:center;" onclick="deleteOrder(${c.id})">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -143,8 +151,8 @@ function filtrerEtAfficherCommandes() {
     });
 }
 
-// --- SOUMISSION NOUVELLE COMMANDE ---
-async function ajouterCommandeSubmit(event) {
+// --- SUBMIT NEW ORDER ---
+async function addOrderSubmit(event) {
     event.preventDefault();
     
     const clientId = document.getElementById('order-client-select').value;
@@ -157,12 +165,12 @@ async function ajouterCommandeSubmit(event) {
     const comment = document.getElementById('order-comment').value;
 
     if (!clientId || !clothingType || !price) {
-        afficherToast("Veuillez remplir tous les champs obligatoires (Client, Type, Prix).", "warning");
+        showToast("Please fill in all required fields (Client, Clothing Type, Price).", "warning");
         return;
     }
 
     try {
-        afficherLoader();
+        showLoader();
         await apiCommandeCreer({
             client_id: clientId,
             clothing_type: clothingType,
@@ -173,56 +181,56 @@ async function ajouterCommandeSubmit(event) {
             status: status,
             comment: comment
         });
-        masquerLoader();
+        hideLoader();
 
-        afficherToast("Commande créée avec succès !", "success");
+        showToast("Order created successfully!", "success");
         
-        // Fermer le modal et rafraîchir
+        // Hide modal
         const modalEl = document.getElementById('addOrderModal');
         const modalInstance = bootstrap.Modal.getInstance(modalEl);
         if (modalInstance) modalInstance.hide();
         
-        // Réinitialiser le formulaire
+        // Reset form
         document.getElementById('add-order-form').reset();
         
-        await initialiserPageCommandes();
-    } catch (erreur) {
-        masquerLoader();
-        afficherToast(erreur.message || "Erreur de création de commande.", "danger");
+        await initOrdersPage();
+    } catch (error) {
+        hideLoader();
+        showToast(error.message || "Error creating order.", "danger");
     }
 }
 
-// --- SOUMISSION MODIFICATION COMMANDE ---
-let editCommandId = null;
+// --- SUBMIT MODIFY ORDER ---
+let editOrderId = null;
 
-function ouvrirModalEditionCommande(id) {
-    const c = toutesLesCommandes.find(o => o.id === id);
-    if (!c) return;
+function openEditOrderModal(id) {
+    const order = allOrders.find(o => o.id === id);
+    if (!order) return;
 
-    editCommandId = id;
+    editOrderId = id;
     
-    // Remplir les champs
-    document.getElementById('edit-order-client-select').value = c.client_id;
-    document.getElementById('edit-order-clothing-type').value = c.clothing_type;
-    document.getElementById('edit-order-price').value = c.price;
-    document.getElementById('edit-order-advance-payment').value = c.advance_payment;
-    document.getElementById('edit-order-delivery-date').value = c.delivery_date || '';
-    document.getElementById('edit-order-description').value = c.description || '';
-    document.getElementById('edit-order-status').value = c.status;
-    document.getElementById('edit-order-comment').value = c.comment || '';
+    // Fill fields
+    document.getElementById('edit-order-client-select').value = order.client_id;
+    document.getElementById('edit-order-clothing-type').value = order.clothing_type;
+    document.getElementById('edit-order-price').value = order.price;
+    document.getElementById('edit-order-advance-payment').value = order.advance_payment;
+    document.getElementById('edit-order-delivery-date').value = order.delivery_date || '';
+    document.getElementById('edit-order-description').value = order.description || '';
+    document.getElementById('edit-order-status').value = order.status;
+    document.getElementById('edit-order-comment').value = order.comment || '';
 
-    // Verrouiller les champs d'information statiques
-    document.getElementById('edit-order-code').value = c.order_code;
-    document.getElementById('edit-order-tracking').value = c.tracking_code;
+    // Lock non-modifiable fields
+    document.getElementById('edit-order-code').value = order.order_code;
+    document.getElementById('edit-order-tracking').value = order.tracking_code;
 
     const modal = new bootstrap.Modal(document.getElementById('editOrderModal'));
     modal.show();
 }
 
-async function modifierCommandeSubmit(event) {
+async function modifyOrderSubmit(event) {
     event.preventDefault();
     
-    if (!editCommandId) return;
+    if (!editOrderId) return;
 
     const clothingType = document.getElementById('edit-order-clothing-type').value;
     const price = document.getElementById('edit-order-price').value;
@@ -233,14 +241,14 @@ async function modifierCommandeSubmit(event) {
     const comment = document.getElementById('edit-order-comment').value;
 
     if (!clothingType || !price) {
-        afficherToast("Le type de vêtement et le prix total sont obligatoires.", "warning");
+        showToast("Clothing type and total price are required fields.", "warning");
         return;
     }
 
     try {
-        afficherLoader();
+        showLoader();
         await apiCommandeModifier({
-            id: editCommandId,
+            id: editOrderId,
             clothing_type: clothingType,
             price: price,
             advance_payment: advancePayment,
@@ -249,51 +257,55 @@ async function modifierCommandeSubmit(event) {
             status: status,
             comment: comment
         });
-        masquerLoader();
+        hideLoader();
 
-        afficherToast("La commande a été mise à jour.", "success");
+        showToast("Order updated successfully!", "success");
 
         const modalEl = document.getElementById('editOrderModal');
         const modalInstance = bootstrap.Modal.getInstance(modalEl);
         if (modalInstance) modalInstance.hide();
 
-        await initialiserPageCommandes();
-    } catch (erreur) {
-        masquerLoader();
-        afficherToast(erreur.message || "Erreur de modification de la commande.", "danger");
+        await initOrdersPage();
+    } catch (error) {
+        hideLoader();
+        showToast(error.message || "Error updating order.", "danger");
     }
 }
 
-// --- SUPPRESSION COMMANDE ---
-async function supprimerCommande(id) {
-    const c = toutesLesCommandes.find(o => o.id === id);
-    if (!c) return;
+// --- DELETE ORDER ---
+async function deleteOrder(id) {
+    const order = allOrders.find(o => o.id === id);
+    if (!order) return;
 
-    if (!confirm(`⚠️ Confirmez-vous la suppression définitive de la commande #${c.order_code} de la cliente ${c.client_name} ?\nCette action est irréversible.`)) {
+    if (!confirm(`⚠️ Do you confirm the permanent deletion of order #${order.order_code} for client ${order.client_name}?\nThis action is irreversible.`)) {
         return;
     }
 
     try {
-        afficherLoader();
+        showLoader();
         await apiCommandeSupprimer(id);
-        masquerLoader();
+        hideLoader();
 
-        afficherToast("Commande supprimée avec succès.", "success");
-        await initialiserPageCommandes();
-    } catch (erreur) {
-        masquerLoader();
-        afficherToast(erreur.message || "Erreur de suppression de la commande.", "danger");
+        showToast("Order deleted successfully.", "success");
+        await initOrdersPage();
+    } catch (error) {
+        hideLoader();
+        showToast(error.message || "Error deleting order.", "danger");
     }
 }
 
-// Rattachement des formulaires aux événements
+// Attach event listeners
 document.addEventListener('DOMContentLoaded', () => {
     const addForm = document.getElementById('add-order-form');
     if (addForm) {
-        addForm.addEventListener('submit', ajouterCommandeSubmit);
+        addForm.addEventListener('submit', addOrderSubmit);
     }
     const editForm = document.getElementById('edit-order-form');
     if (editForm) {
-        editForm.addEventListener('submit', modifierCommandeSubmit);
+        editForm.addEventListener('submit', modifyOrderSubmit);
     }
 });
+
+// Attach helper functions to window for onclick bindings
+window.openEditOrderModal = openEditOrderModal;
+window.deleteOrder = deleteOrder;

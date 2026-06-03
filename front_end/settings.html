@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Paramètres</title>
+    <title>KHAYATI - Settings</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,31 +16,31 @@
 </head>
 <body>
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="settings"></div>
 
     <!-- --- HEADER BANNER --- -->
     <header class="page-header py-4" style="margin-bottom: 30px;">
         <div class="container text-start">
-            <h1 class="fw-bold mb-1" style="font-size: 2rem;">Paramètres de l'Atelier</h1>
-            <p class="text-muted mb-0">Personnalisez vos préférences d'affichage et gérez la sécurité de votre compte.</p>
+            <h1 class="fw-bold mb-1" style="font-size: 2rem;">Workshop Settings</h1>
+            <p class="text-muted mb-0">Customize your display preferences and manage your account security.</p>
         </div>
     </header>
 
-    <!-- --- MAIN PREFERENCES CARD --- -->
+    <!-- --- MAIN PREFERENCES --- -->
     <main class="container mb-5 pb-5">
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 
-                <!-- Card 1: Préférences d'affichage (Thème) -->
+                <!-- Display preferences -->
                 <div class="card card-khayati border-0 p-4 mb-4">
-                    <h3 class="fw-bold text-secondary mb-3 fs-5"><i class="fa-solid fa-circle-half-stroke text-primary me-2"></i> Préférences Visuelles</h3>
-                    <p class="text-muted fs-7">Configurez le thème d'affichage de votre console d'artisan.</p>
+                    <h3 class="fw-bold text-secondary mb-3 fs-5"><i class="fa-solid fa-circle-half-stroke text-primary me-2"></i> Visual Preferences</h3>
+                    <p class="text-muted fs-7">Configure the display theme for your tailor workspace.</p>
                     
                     <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded" style="border-radius: 12px;">
                         <div>
-                            <div class="fw-semibold text-dark fs-6">Mode Sombre (Dark Mode)</div>
-                            <div class="text-muted fs-8">Activez une palette de couleurs foncées reposante pour les yeux.</div>
+                            <div class="fw-semibold text-dark fs-6">Dark Mode</div>
+                            <div class="text-muted fs-8">Enable a relaxing dark color palette to reduce eye strain.</div>
                         </div>
                         <div class="form-check form-switch fs-4">
                             <input class="form-check-input" type="checkbox" id="dark-mode-toggle-switch" style="cursor: pointer;">
@@ -48,18 +48,18 @@
                     </div>
                 </div>
 
-                <!-- Card 2: Clôture du Compte (Danger Zone) -->
+                <!-- Danger Zone -->
                 <div class="card card-khayati border-0 p-4 border-dashed border-danger" style="border: 2px dashed #dc3545 !important;">
-                    <h3 class="fw-bold text-danger mb-3 fs-5"><i class="fa-solid fa-triangle-exclamation me-2"></i> Zone de Danger (Sécurité)</h3>
-                    <p class="text-muted fs-7">Toutes les actions dans cette section sont irréversibles. Soyez extrêmement vigilant.</p>
+                    <h3 class="fw-bold text-danger mb-3 fs-5"><i class="fa-solid fa-triangle-exclamation me-2"></i> Danger Zone (Security)</h3>
+                    <p class="text-muted fs-7">All actions in this section are irreversible. Please proceed with extreme caution.</p>
                     
                     <div class="bg-danger-subtle p-3 rounded d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="border-radius: 12px; background: rgba(220,53,69,0.06); border: 1px solid rgba(220,53,69,0.15);">
                         <div>
-                            <div class="fw-bold text-danger fs-6">Supprimer mon Compte Definitivement</div>
-                            <div class="text-muted fs-8">Cette action effacera toutes vos fiches clients, mesures, commandes, et photos de votre disque.</div>
+                            <div class="fw-bold text-danger fs-6">Delete My Account Permanently</div>
+                            <div class="text-muted fs-8">This action will erase all your client cards, measurements, orders, and portfolio images from the system.</div>
                         </div>
                         <button class="btn btn-danger rounded-pill px-4 py-2 fs-7 fw-semibold" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
-                            <i class="fa-solid fa-user-slash me-1"></i> Fermer le Compte
+                            <i class="fa-solid fa-user-slash me-1"></i> Close Account
                         </button>
                     </div>
                 </div>
@@ -69,36 +69,36 @@
     </main>
 
     <!-- ================================================================
-       MODAL DE CONFIRMATION DE SUPPRESSION DE COMPTE (Sécurité PFE)
+       MODAL: CONFIRM ACCOUNT DELETION
     ================================================================ -->
     <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border border-danger">
                 <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title fw-bold" id="deleteAccountModalLabel"><i class="fa-solid fa-triangle-exclamation me-2"></i> Confirmation de suppression de compte</h5>
+                    <h5 class="modal-title fw-bold" id="deleteAccountModalLabel"><i class="fa-solid fa-triangle-exclamation me-2"></i> Confirm Account Deletion</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="delete-account-form">
                     <div class="modal-body text-center p-4">
                         <div class="text-danger fs-1 mb-3"><i class="fa-solid fa-trash-can-arrow-up"></i></div>
-                        <h4 class="fw-bold text-dark fs-5 mb-2">Êtes-vous absolument sûr ?</h4>
+                        <h4 class="fw-bold text-dark fs-5 mb-2">Are you absolutely sure?</h4>
                         <p class="text-muted fs-7 mb-4">
-                            Cette action détruira définitivement votre atelier de couture de la base de données MySQL <strong>khayati_db</strong>. Toutes les données associées seront supprimées en cascade.
+                            This action will permanently remove your workshop profile from the database. All associated data will be deleted.
                         </p>
 
-                        <!-- Saisie du mot de passe de confirmation -->
+                        <!-- Password input confirmation -->
                         <div class="text-start mb-3">
-                            <label for="delete-password-input" class="form-label fw-bold text-muted fs-8 text-uppercase">Saisir votre mot de passe pour valider *</label>
+                            <label for="delete-password-input" class="form-label fw-bold text-muted fs-8 text-uppercase">Enter your password to validate *</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-key"></i></span>
-                                <input type="password" id="delete-password-input" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="Saisir votre mot de passe actuel..." required>
+                                <input type="password" id="delete-password-input" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="Enter your current password..." required>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer justify-content-between">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-danger rounded-pill px-4 fs-7 fw-semibold">
-                            <i class="fa-solid fa-trash-can me-1"></i> Supprimer définitivement
+                            <i class="fa-solid fa-trash-can me-1"></i> Delete Account
                         </button>
                     </div>
                 </form>
@@ -107,7 +107,7 @@
     </div>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->
@@ -117,64 +117,6 @@
     <script src="utils/ui.js"></script>
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
-
-    <!-- Page Settings Logic Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', async function() {
-            const connecte = await securiserPagePrivee();
-            if (!connecte) return;
-
-            // 1. Initialiser l'état du switch Mode Sombre
-            const estSombre = document.documentElement.classList.contains('dark-theme');
-            document.getElementById('dark-mode-toggle-switch').checked = estSombre;
-
-            // Écouteur sur le switch de Mode Sombre
-            document.getElementById('dark-mode-toggle-switch').addEventListener('change', function() {
-                basculerTheme();
-            });
-
-            // Écouteur sur le formulaire de suppression définitive
-            document.getElementById('delete-account-form').addEventListener('submit', supprimerCompteSubmit);
-        });
-
-        async function supprimerCompteSubmit(e) {
-            e.preventDefault();
-
-            const password = document.getElementById('delete-password-input').value.trim();
-
-            if (!password) {
-                afficherToast("Veuillez renseigner votre mot de passe pour valider.", "warning");
-                return;
-            }
-
-            if (!confirm("⚠️ Cette action est IRRÉVERSIBLE. Êtes-vous absolument certain de vouloir fermer votre compte atelier ?")) {
-                return;
-            }
-
-            try {
-                afficherLoader();
-                const response = await apiSupprimerCompteTailleur(password);
-                masquerLoader();
-
-                // Nettoyer session locale
-                supprimerTailleurLocal();
-                
-                // Fermer le modal
-                const modalEl = document.getElementById('deleteAccountModal');
-                const modalInstance = bootstrap.Modal.getInstance(modalEl);
-                if (modalInstance) modalInstance.hide();
-
-                afficherToast(response.message || "Votre compte a été supprimé avec succès.", "success");
-                
-                setTimeout(() => {
-                    window.location.href = "home.html";
-                }, 1500);
-
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast(erreur.message || "Erreur lors de la suppression de votre compte.", "danger");
-            }
-        }
-    </script>
+    <script src="js/settings-page.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Gestion de Couture Traditionnelle Marocaine</title>
+    <title>KHAYATI - Moroccan Tailoring Management Platform</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,88 +16,87 @@
 </head>
 <body>
 
-    <!-- Target conteneur pour injecter la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="home"></div>
 
     <!-- --- HERO BANNER --- -->
     <section class="page-header py-5 d-flex align-items-center justify-content-center" style="min-height: 80vh; background: linear-gradient(135deg, rgba(139, 110, 78, 0.08) 0%, rgba(43, 76, 63, 0.08) 100%); margin-bottom: 0;">
         <div class="container py-5 text-center">
             <h1 class="display-3 fw-bold mb-3 text-secondary" style="letter-spacing: -1px;">
-                <span class="brand-arabic fs-1 text-primary d-block mb-2">الفخامة والأصالة</span>
-                L'Art de la Couture Marocaine
+                The Art of Moroccan Tailoring
             </h1>
             <p class="lead text-muted mx-auto mb-5" style="max-width: 700px; font-size: 1.15rem;">
-                Simplifiez la gestion de votre atelier de couture. Mesurez vos clients, planifiez vos commandes (Caftan, Takchita, Djellaba) et proposez un système de suivi en ligne en temps réel pour vos clientes.
+                Simplify your tailoring workshop management. Record custom client measurements, plan orders (Caftan, Takchita, Djellaba), and offer an online real-time garment tracking system for your clients.
             </p>
 
-            <!-- BOITE DE RECHERCHE SUIVI CLIENT (TRK-XXXX) -->
+            <!-- TRK-XXXX SEARCH FOR CLIENTS -->
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-7">
                     <div class="card p-3 border-0 shadow-lg" style="border-radius: 50px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);">
                         <form action="track_order.html" method="GET" class="d-flex align-items-center flex-column flex-md-row gap-2">
                             <div class="flex-grow-1 w-100 position-relative">
                                 <i class="fa-solid fa-qrcode text-primary position-absolute fs-5" style="top: 14px; left: 20px;"></i>
-                                <input type="text" name="code" id="home-tracking-input" class="form-control border-0 shadow-none py-2.5 fs-6" style="padding-left: 55px;" placeholder="Saisir votre Code de Suivi (ex: TRK-1001)..." required>
+                                <input type="text" name="code" id="home-tracking-input" class="form-control border-0 shadow-none py-2.5 fs-6" style="padding-left: 55px;" placeholder="Enter your Tracking Code (ex: TRK-1001)..." required>
                             </div>
                             <button type="submit" class="btn btn-primary btn-khayati w-100 w-md-auto rounded-pill px-5 py-2.5 fw-semibold text-white">
-                                <i class="fa-solid fa-magnifying-glass me-1"></i> Suivre
+                                <i class="fa-solid fa-magnifying-glass me-1"></i> Track
                             </button>
                         </form>
                     </div>
-                    <div class="mt-3 text-muted fs-8">Confectionné(e) chez un tailleur ? Saisissez votre code TRK-XXXX fourni sur votre reçu !</div>
+                    <div class="mt-3 text-muted fs-8">Garment at a tailor? Enter the TRK-XXXX tracking code provided on your receipt!</div>
                 </div>
             </div>
 
-            <!-- Liens d'accès rapides -->
+            <!-- Quick navigation links -->
             <div class="d-flex justify-content-center gap-3 flex-wrap">
                 <a href="explore.html" class="btn btn-outline-secondary rounded-pill px-4 py-2.5 fw-medium">
-                    <i class="fa-solid fa-compass me-1"></i> Découvrir les Artisans
+                    <i class="fa-solid fa-compass me-1"></i> Discover Tailors
                 </a>
                 <a href="login.html" class="btn btn-primary btn-khayati rounded-pill px-4 py-2.5 fw-medium text-white shadow">
-                    <i class="fa-solid fa-scissors me-1"></i> Gérer mon Atelier
+                    <i class="fa-solid fa-scissors me-1"></i> Manage My Workshop
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- --- FEATURE SECTION --- -->
+    <!-- --- FEATURES --- -->
     <section class="container py-5 my-5">
         <div class="text-center mb-5">
-            <span class="badge badge-khayati px-3 py-1.5 fs-7 rounded-pill text-uppercase mb-2">KHAYATI ENGINE</span>
-            <h2 class="fw-bold text-secondary">Des Fonctionnalités Uniques pour les Artisans</h2>
-            <p class="text-muted">Un outil moderne développé spécialement pour la couture traditionnelle.</p>
+            <span class="badge badge-khayati px-3 py-1.5 fs-7 rounded-pill text-uppercase mb-2">KHAYATI Engine</span>
+            <h2 class="fw-bold text-secondary">Unique Features for Master Tailors</h2>
+            <p class="text-muted">A modern tool developed specifically for custom traditional tailoring.</p>
         </div>
 
         <div class="row g-4 justify-content-center">
-            <!-- Card 1 -->
+            <!-- Feature 1 -->
             <div class="col-md-4">
                 <div class="card card-khayati p-4 border-0 text-center">
                     <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-ruler-combined"></i></div>
-                    <h4 class="fw-bold text-dark mb-2">Mensurations Précises</h4>
+                    <h4 class="fw-bold text-dark mb-2">Precise Measurements</h4>
                     <p class="text-muted fs-7">
-                        Enregistrez les épaules, la poitrine, les hanches, et les manches pour chaque client dans des fiches d'historique de couture.
+                        Record shoulders, chest, waist, hips, and sleeves measurements for each client in detailed sewing profiles.
                     </p>
                 </div>
             </div>
 
-            <!-- Card 2 -->
+            <!-- Feature 2 -->
             <div class="col-md-4">
                 <div class="card card-khayati p-4 border-0 text-center">
                     <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-route"></i></div>
-                    <h4 class="fw-bold text-dark mb-2">Suivi de Fabrication</h4>
+                    <h4 class="fw-bold text-dark mb-2">Manufacturing Tracking</h4>
                     <p class="text-muted fs-7">
-                        Gérez le statut d'avancement (A faire, En cours, Terminé) et envoyez des notes personnalisées pour tenir au courant vos clientes.
+                        Manage production status (Pending, In Progress, Completed) and send personalized status updates to keep clients informed.
                     </p>
                 </div>
             </div>
 
-            <!-- Card 3 -->
+            <!-- Feature 3 -->
             <div class="col-md-4">
                 <div class="card card-khayati p-4 border-0 text-center">
                     <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-images"></i></div>
-                    <h4 class="fw-bold text-dark mb-2">Vitrine & Portfolio</h4>
+                    <h4 class="fw-bold text-dark mb-2">Showcase & Portfolio</h4>
                     <p class="text-muted fs-7">
-                        Téléversez vos plus belles pièces (Caftans, Jabadors, Djellabas) pour attirer de nouveaux clients et valoriser votre savoir-faire marocain.
+                        Upload your finest creations (Caftans, Jabadors, Djellabas) to attract new clients and showcase your craftsmanship.
                     </p>
                 </div>
             </div>
@@ -105,7 +104,7 @@
     </section>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->

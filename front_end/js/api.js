@@ -1,64 +1,65 @@
 /*
 ================================================================
-   KHAYATI - Connexion Frontend <-> Backend PHP (js/api.js)
-   Appels fetch() asynchrones avec cookies de session inclus
+   KHAYATI - Frontend API Connector (js/api.js)
+   Asynchronous fetch() calls to the PHP backend
+   All comments and messages in English
 ================================================================
 */
 
 window.KHAYATI_API = true;
 
-const KHAYATI_API_BASE = '../backend';
+// Endpoint base pointing to our restructured back_end directory
+const KHAYATI_API_BASE = '../back_end';
 
 /**
- * Fonction générique pour effectuer un appel HTTP fetch vers le backend
+ * Generic HTTP fetch wrapper for API queries
  * 
- * @param {string} chemin - L'endpoint ciblé (ex: '/auth/login.php')
- * @param {Object} options - Les options de requête (method, body, headers...)
- * @returns {Promise<Object>} - Les données 'data' renvoyées par le backend
+ * @param {string} path - Target backend endpoint (e.g. '/auth/login.php')
+ * @param {Object} options - Request configuration (method, body, etc.)
+ * @returns {Promise<Object>} - Backend response data payload
  */
-async function appelerApi(chemin, options = {}) {
-    const methode = options.method || 'GET';
-    const parametresFetch = {
-        method: methode,
-        credentials: 'include', // Essentiel pour transmettre les cookies de session PHP
+async function appelerApi(path, options = {}) {
+    const method = options.method || 'GET';
+    const fetchParams = {
+        method: method,
+        credentials: 'include', // Transmits PHP session cookies
         headers: {}
     };
 
-    // Si le corps est du FormData (utilisé pour les chargements d'images)
+    // Handle FormData uploads or JSON body encoding
     if (options.body && options.body instanceof FormData) {
-        parametresFetch.body = options.body;
-        // Fetch configure lui-même le bon boundary multipart/form-data
+        fetchParams.body = options.body;
     } else if (options.body) {
-        parametresFetch.headers['Content-Type'] = 'application/json';
-        parametresFetch.body = JSON.stringify(options.body);
+        fetchParams.headers['Content-Type'] = 'application/json';
+        fetchParams.body = JSON.stringify(options.body);
     }
 
     try {
-        const reponse = await fetch(KHAYATI_API_BASE + chemin, parametresFetch);
-        let resultat;
+        const response = await fetch(KHAYATI_API_BASE + path, fetchParams);
+        let result;
         
         try {
-            resultat = await reponse.json();
+            result = await response.json();
         } catch (e) {
-            throw new Error("La réponse du serveur n'est pas au format JSON.");
+            throw new Error("Server response was not valid JSON.");
         }
 
-        if (!resultat.success) {
-            const erreur = new Error(resultat.message || 'Une erreur serveur est survenue.');
-            erreur.httpStatus = reponse.status;
-            erreur.data = resultat.data;
-            throw erreur;
+        if (!result.success) {
+            const error = new Error(result.message || 'A server error occurred.');
+            error.httpStatus = response.status;
+            error.data = result.data;
+            throw error;
         }
 
-        return resultat.data;
-    } catch (erreur) {
-        console.error(`[API ERROR] ${chemin}:`, erreur.message);
-        throw erreur;
+        return result.data;
+    } catch (error) {
+        console.error(`[API ERROR] ${path}:`, error.message);
+        throw error;
     }
 }
 
 // ================================================================
-// 1. SECTION AUTHENTIFICATION & COMPTE
+// 1. AUTHENTICATION & ACCOUNT ENDPOINTS
 // ================================================================
 
 async function apiConnexion(username, password) {
@@ -68,10 +69,10 @@ async function apiConnexion(username, password) {
     });
 }
 
-async function apiInscription(formulaireData) {
+async function apiInscription(formData) {
     return appelerApi('/auth/register.php', {
         method: 'POST',
-        body: formulaireData
+        body: formData
     });
 }
 
@@ -83,10 +84,10 @@ async function apiVerifierSession() {
     return appelerApi('/auth/check.php', { method: 'GET' });
 }
 
-async function apiMettreAJourProfil(donnees) {
+async function apiMettreAJourProfil(data) {
     return appelerApi('/auth/update_profile.php', {
         method: 'POST',
-        body: donnees
+        body: data
     });
 }
 
@@ -105,7 +106,7 @@ async function apiSupprimerCompteTailleur(password) {
 }
 
 // ================================================================
-// 2. SECTION GALERIE PORTFOLIO
+// 2. PORTFOLIO ENDPOINTS
 // ================================================================
 
 async function apiPortfolioTailleur(tailorId) {
@@ -135,7 +136,7 @@ async function apiSupprimerPost(postId) {
 }
 
 // ================================================================
-// 3. SECTION CLIENTS DE L'ARTISAN
+// 3. CUSTOMER MANAGEMENT ENDPOINTS
 // ================================================================
 
 async function apiClientsListe() {
@@ -143,17 +144,17 @@ async function apiClientsListe() {
     return data.clients || [];
 }
 
-async function apiClientCreer(donnees) {
+async function apiClientCreer(data) {
     return appelerApi('/clients/create.php', {
         method: 'POST',
-        body: donnees
+        body: data
     });
 }
 
-async function apiClientModifier(donnees) {
+async function apiClientModifier(data) {
     return appelerApi('/clients/update.php', {
         method: 'POST',
-        body: donnees
+        body: data
     });
 }
 
@@ -165,7 +166,7 @@ async function apiClientSupprimer(clientId) {
 }
 
 // ================================================================
-// 4. SECTION COMMANDES (SUIVI DE COUTURE)
+// 4. SEWING ORDERS ENDPOINTS
 // ================================================================
 
 async function apiCommandesListe() {
@@ -173,24 +174,24 @@ async function apiCommandesListe() {
     return data.commandes || [];
 }
 
-async function apiCommandeCreer(donnees) {
+async function apiCommandeCreer(data) {
     return appelerApi('/commandes/create.php', {
         method: 'POST',
-        body: donnees
+        body: data
     });
 }
 
-async function apiCommandeModifier(donnees) {
+async function apiCommandeModifier(data) {
     return appelerApi('/commandes/update.php', {
         method: 'POST',
-        body: donnees
+        body: data
     });
 }
 
-async function apiCommandeSupprimer(commandeId) {
+async function apiCommandeSupprimer(orderId) {
     return appelerApi('/commandes/delete.php', {
         method: 'POST',
-        body: { id: commandeId }
+        body: { id: orderId }
     });
 }
 
@@ -199,7 +200,7 @@ async function apiCommandeProchainsCodes() {
 }
 
 // ================================================================
-// 5. SECTION RECHERCHES PUBLIQUES (SUIVI DE COMMANDE CLIENT)
+// 5. PUBLIC DISCOVERY & CLIENT GARMENT TRACKING
 // ================================================================
 
 async function apiListeTailleursPublic() {
@@ -211,17 +212,17 @@ async function apiRechercherParTracking(code) {
     try {
         const data = await appelerApi('/public/track_search.php?code=' + encodeURIComponent(code), { method: 'GET' });
         return data;
-    } catch (erreur) {
-        if (erreur.httpStatus === 404) {
+    } catch (error) {
+        if (error.httpStatus === 404) {
             return { found: false };
         }
-        throw erreur;
+        throw error;
     }
 }
 
-// Fonction utilitaire XSS frontend
-function echapperTexteHtml(texte) {
+// Prevent cross-site scripting by escaping HTML inputs
+function echapperTexteHtml(text) {
     const div = document.createElement('div');
-    div.textContent = texte == null ? '' : String(texte);
+    div.textContent = text == null ? '' : String(text);
     return div.innerHTML;
 }

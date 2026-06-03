@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Connexion Artisan Couturier</title>
+    <title>KHAYATI - Tailor Log In</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 </head>
 <body style="background: linear-gradient(135deg, rgba(139, 110, 78, 0.03) 0%, rgba(43, 76, 63, 0.03) 100%);">
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="login"></div>
 
     <main class="container py-5 my-5">
@@ -27,25 +27,25 @@
                     
                     <div class="text-center mb-4">
                         <span class="brand-arabic fs-1 text-primary d-block mb-1">مرحباً بك</span>
-                        <h2 class="fw-bold text-secondary fs-4">Espace Artisan Couturier</h2>
-                        <p class="text-muted fs-7">Connectez-vous pour gérer vos clients, mensurations et commandes.</p>
+                        <h2 class="fw-bold text-secondary fs-4">Tailor Workspace</h2>
+                        <p class="text-muted fs-7">Log in to manage your clients, measurements, and orders.</p>
                     </div>
 
-                    <!-- FORMULAIRE DE CONNEXION -->
+                    <!-- LOGIN FORM -->
                     <form id="login-form">
-                        <!-- Identifiant / Adresse Email -->
+                        <!-- Username / Email Address -->
                         <div class="mb-3">
-                            <label for="login-username" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Email ou Identifiant</label>
+                            <label for="login-username" class="form-label fw-semibold text-muted fs-8 text-uppercase">Email Address or Username</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-envelope"></i></span>
-                                <input type="text" id="login-username" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="Saisir votre e-mail ou pseudo..." required>
+                                <input type="text" id="login-username" class="form-control bg-light border-start-0 py-2.5 fs-7" placeholder="Enter your email or username..." required>
                             </div>
                         </div>
 
-                        <!-- Mot de Passe -->
+                        <!-- Password -->
                         <div class="mb-4">
                             <div class="d-flex justify-content-between mb-1">
-                                <label for="login-password" class="form-label fw-semibold text-muted fs-8 text-uppercase mb-0">Mot de Passe</label>
+                                <label for="login-password" class="form-label fw-semibold text-muted fs-8 text-uppercase mb-0">Password</label>
                             </div>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-lock"></i></span>
@@ -53,15 +53,15 @@
                             </div>
                         </div>
 
-                        <!-- Bouton Se Connecter -->
+                        <!-- Log In Button -->
                         <button type="submit" class="btn btn-primary btn-khayati w-100 rounded-pill py-2.5 fw-semibold text-white mb-3 shadow">
-                            <i class="fa-solid fa-right-to-bracket me-1"></i> Se Connecter
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Log In
                         </button>
                     </form>
 
                     <div class="text-center mt-3 fs-7">
-                        <span class="text-muted">Pas encore membre ?</span>
-                        <a href="register.html" class="text-primary fw-semibold text-decoration-none ms-1">Créer un compte atelier</a>
+                        <span class="text-muted">Not a member yet?</span>
+                        <a href="register.html" class="text-primary fw-semibold text-decoration-none ms-1">Create workshop account</a>
                     </div>
 
                 </div>
@@ -70,7 +70,7 @@
     </main>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->
@@ -80,37 +80,6 @@
     <script src="utils/ui.js"></script>
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
-
-    <!-- Script de soumission AJAX -->
-    <script>
-        document.getElementById('login-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const usernameInput = document.getElementById('login-username').value.trim();
-            const passwordInput = document.getElementById('login-password').value.trim();
-
-            if (!usernameInput || !passwordInput) {
-                afficherToast("Veuillez remplir tous les champs obligatoires.", "warning");
-                return;
-            }
-
-            try {
-                afficherLoader();
-                const response = await apiConnexion(usernameInput, passwordInput);
-                masquerLoader();
-
-                // Notification premium et redirection fluide
-                afficherToast("Connexion réussie ! Chargement de votre console...", "success");
-                
-                setTimeout(() => {
-                    window.location.href = "dashboard.html";
-                }, 1200);
-
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast(erreur.message || "Erreur de connexion. Veuillez vérifier vos identifiants.", "danger");
-            }
-        });
-    </script>
+    <script src="js/login-page.js"></script>
 </body>
 </html>

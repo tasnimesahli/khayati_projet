@@ -1,30 +1,30 @@
 /*
 ================================================================
-   KHAYATI - FEUILLE DE STYLE PRINCIPALE (css/style.css)
-   Conception Marocaine Moderne & Premium (PFE & Soutenance Ready)
-   Design Fluide, Glassmorphism, Mode Sombre et Alignements Rigoureux
+   KHAYATI - MAIN STYLESHEET (css/style.css)
+   Premium Moroccan Design with Warm Orange Color Palette
+   All comments and interface cues in English
 ================================================================
 */
 
-/* --- 1. POLICES & CONFIGURATION COMPOSANTS D'ACCENT -- */
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* --- 1. DESIGN SYSTEM VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --primary-color: #8b6e4e;       /* Or-bronze marocain raffiné */
-    --secondary-color: #2b4c3f;     /* Vert émeraude profond traditionnel */
-    --accent-color: #d4af37;        /* Fil d'or métallique */
-    --bg-color: #fcf9f5;            /* Beige soyeux très doux */
+    --primary-color: #e67e22;       /* Warm Moroccan Orange */
+    --secondary-color: #2c3e50;     /* Elegant Charcoal / Slate Blue */
+    --accent-color: #f39c12;        /* Golden Amber Accent */
+    --bg-color: #fcf9f5;            /* Soft Silk Cream Background */
     --card-bg: #ffffff;
-    --text-color: #2b2b2b;
-    --text-muted: #6c757d;
-    --border-color: #f1eae1;
-    --glass-bg: rgba(255, 255, 255, 0.75);
+    --text-color: #2c3e50;
+    --text-muted: #7f8c8d;
+    --border-color: #f5ece2;
+    --glass-bg: rgba(255, 255, 255, 0.85);
     
-    --shadow-sm: 0 4px 6px -1px rgba(139, 110, 78, 0.05);
-    --shadow-md: 0 10px 15px -3px rgba(139, 110, 78, 0.08);
-    --shadow-lg: 0 20px 25px -5px rgba(139, 110, 78, 0.12);
+    --shadow-sm: 0 4px 6px -1px rgba(230, 126, 34, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(230, 126, 34, 0.08);
+    --shadow-lg: 0 20px 25px -5px rgba(230, 126, 34, 0.12);
     
-    --badge-bg: #f6ebd8;
+    --badge-bg: #fdf2e9;
 }
 
 /* Enforce Global Boundaries to prevent any overflow-x scrollbar */
@@ -41,7 +41,7 @@ html, body {
     scroll-behavior: smooth;
 }
 
-/* --- 2. CUSTOM SLICK SCROLLBAR --- */
+/* --- 2. CUSTOM SCROLLBAR --- */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -54,10 +54,10 @@ html, body {
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #6e5539;
+    background: #d35400;
 }
 
-/* --- 3. PREMIUM NAVBAR GLASSMORPHISM & ALIGNMENT --- */
+/* --- 3. PREMIUM GLASSMORPHISM NAVBAR --- */
 .navbar-khayati {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
@@ -70,8 +70,7 @@ html, body {
 }
 
 .brand-arabic {
-    font-family: 'Dancing Script', cursive;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--primary-color);
 }
@@ -93,7 +92,7 @@ html, body {
 .navbar-khayati .nav-link:hover, 
 .navbar-khayati .nav-link.active {
     color: var(--primary-color);
-    background: rgba(139, 110, 78, 0.06);
+    background: rgba(230, 126, 34, 0.06);
 }
 
 /* Rigid control for navbar-tools to avoid any overflow scrollbar on desktop and mobile */
@@ -115,7 +114,7 @@ html, body {
 }
 
 .dropdown-toggle-no-caret::after {
-    display: none !important; /* Hide ugly standard caret next to circular profile avatar */
+    display: none !important; /* Hide standard bootstrap dropdown caret next to profile avatar */
 }
 
 /* --- 4. TRADITIONAL MOROCCAN ACCENTS & DESIGN SYSTEM --- */
@@ -141,20 +140,20 @@ html, body {
 }
 
 .btn-khayati {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #a88a68 100%) !important;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #f39c12 100%) !important;
     border: none !important;
     transition: all 0.3s ease !important;
 }
 
 .btn-khayati:hover {
-    background: linear-gradient(135deg, #70563b 0%, var(--primary-color) 100%) !important;
+    background: linear-gradient(135deg, #d35400 0%, var(--primary-color) 100%) !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(139, 110, 78, 0.25);
+    box-shadow: 0 6px 15px rgba(230, 126, 34, 0.25);
 }
 
 /* --- 5. BANNER / PAGE HEADERS --- */
 .page-header {
-    background: linear-gradient(135deg, rgba(139, 110, 78, 0.05) 0%, rgba(43, 76, 63, 0.05) 100%);
+    background: linear-gradient(135deg, rgba(230, 126, 34, 0.05) 0%, rgba(44, 62, 80, 0.05) 100%);
     padding: 60px 0;
     border-bottom: 1px solid var(--border-color);
     margin-bottom: 40px;
@@ -204,9 +203,9 @@ html, body {
 
 /* --- 9. MICRO-ANIMATIONS & LOADERS --- */
 @keyframes pulseGlow {
-    0% { box-shadow: 0 0 0 0 rgba(139, 110, 78, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(139, 110, 78, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(139, 110, 78, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(230, 126, 34, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0); }
 }
 
 .node-circle {
@@ -224,7 +223,7 @@ html, body {
     --border-color: #2d2d2d;
     --glass-bg: rgba(30, 30, 30, 0.8);
     --text-muted: #a0a0a0;
-    --badge-bg: #33271b;
+    --badge-bg: #3d2510;
 }
 
 /* Responsive grid tuning */

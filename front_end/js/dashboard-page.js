@@ -1,94 +1,81 @@
 /*
 ================================================================
-   KHAYATI - Gestion de la Page Dashboard (js/dashboard-page.js)
-   Statistiques en temps réel et liste des commandes récentes
+   KHAYATI - Dashboard Page Management (js/dashboard-page.js)
+   Real-time statistics and recent orders listing
 ================================================================
 */
 
 document.addEventListener('DOMContentLoaded', async function() {
-    // 1. Sécuriser l'accès à la page
-    const connecte = await securiserPagePrivee();
-    if (!connecte) return;
+    // 1. Secure page access
+    const connected = await securePrivatePage();
+    if (!connected) return;
 
-    // 2. Charger les données du dashboard
-    await chargerDonneesDashboard();
+    // 2. Load dashboard data
+    await loadDashboardData();
 });
 
-async function chargerDonneesDashboard() {
-    const tailleur = lireTailleurLocal();
-    if (!tailleur) return;
+async function loadDashboardData() {
+    const tailor = getLocalTailor();
+    if (!tailor) return;
 
-    // Saluer l'artisan
-    const salutationEl = document.getElementById('dashboard-tailor-name');
-    if (salutationEl) {
-        salutationEl.textContent = tailleur.fullname;
+    // Greet the artisan
+    const greetingEl = document.getElementById('dashboard-tailor-name');
+    if (greetingEl) {
+        greetingEl.textContent = tailor.fullname;
     }
 
     const shopNameEl = document.getElementById('dashboard-shop-name');
     if (shopNameEl) {
-        shopNameEl.textContent = tailleur.shop || 'Mon Atelier';
+        shopNameEl.textContent = tailor.shop || 'My Workshop';
     }
 
     try {
-        afficherLoader();
-        // Récupérer commandes et clients en parallèle
-        const [commandes, clients] = await Promise.all([
+        showLoader();
+        // Retrieve orders and clients in parallel
+        const [orders, clients] = await Promise.all([
             apiCommandesListe(),
             apiClientsListe()
         ]);
-        masquerLoader();
+        hideLoader();
 
-        // 3. Calculer les statistiques clé
+        // 3. Calculate key statistics
         const totalClients = clients.length;
-        const totalCommandes = commandes.length;
+        const totalOrders = orders.length;
         
-        let commandesEnCours = 0;
-        let chiffreAffaires = 0.0;
-        let avancesRecues = 0.0;
+        let activeOrders = 0;
 
-        commandes.forEach(c => {
-            const prix = parseFloat(c.price) || 0;
-            const avance = parseFloat(c.advance_payment) || 0;
-
-            chiffreAffaires += prix;
-            avancesRecues += avance;
-
-            if (c.status === 'En cours' || c.status === 'A faire') {
-                commandesEnCours++;
+        orders.forEach(c => {
+            if (c.status === 'Pending' || c.status === 'In Progress') {
+                activeOrders++;
             }
         });
 
-        const soldeRestant = chiffreAffaires - avancesRecues;
-
-        // 4. Injecter les statistiques dans le DOM
+        // 4. Inject statistics into the DOM
         document.getElementById('stat-clients-count').textContent = totalClients;
-        document.getElementById('stat-orders-count').textContent = totalCommandes;
-        document.getElementById('stat-orders-active').textContent = commandesEnCours;
-        document.getElementById('stat-revenue-total').textContent = chiffreAffaires.toFixed(2) + ' DH';
-        document.getElementById('stat-advance-paid').textContent = avancesRecues.toFixed(2) + ' DH';
-        document.getElementById('stat-balance-pending').textContent = soldeRestant.toFixed(2) + ' DH';
+        document.getElementById('stat-orders-count').textContent = totalOrders;
+        document.getElementById('stat-orders-active').textContent = activeOrders;
 
-        // 5. Injecter le tableau des commandes récentes (max 5)
+        // 5. Inject recent orders table (max 5)
         const recentOrdersContainer = document.getElementById('recent-orders-list');
         if (recentOrdersContainer) {
             recentOrdersContainer.innerHTML = '';
             
-            const commandesRecentes = commandes.slice(0, 5);
-            if (commandesRecentes.length === 0) {
+            const recentOrders = orders.slice(0, 5);
+            if (recentOrders.length === 0) {
                 recentOrdersContainer.innerHTML = `
                     <tr>
                         <td colspan="7" class="text-center py-4 text-muted fs-7">
-                            Aucune commande enregistrée pour le moment. Cliquez sur "Nouvelle Commande" pour commencer !
+                            No orders registered yet. Click "New Order" to start!
                         </td>
                     </tr>
                 `;
             } else {
-                commandesRecentes.forEach(c => {
+                recentOrders.forEach(c => {
                     let badgeClass = 'bg-secondary';
-                    if (c.status === 'A faire') badgeClass = 'bg-warning text-dark';
-                    else if (c.status === 'En cours') badgeClass = 'bg-info text-white';
-                    else if (c.status === 'Termine') badgeClass = 'bg-success text-white';
-                    else if (c.status === 'Livre') badgeClass = 'bg-primary text-white';
+                    if (c.status === 'Pending') badgeClass = 'bg-warning text-dark';
+                    else if (c.status === 'In Progress') badgeClass = 'bg-info text-white';
+                    else if (c.status === 'Completed') badgeClass = 'bg-success text-white';
+                    else if (c.status === 'Delivered') badgeClass = 'bg-primary text-white';
 
                     recentOrdersContainer.innerHTML += `
                         <tr class="align-middle">
@@ -103,7 +90,7 @@ async function chargerDonneesDashboard() {
                             <td class="text-success fw-medium">+${parseFloat(c.advance_payment).toFixed(2)} DH</td>
                             <td>
                                 <a href="commandes.html?code=${c.order_code}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fs-8">
-                                    <i class="fa-solid fa-eye me-1"></i> Gérer
+                                    <i class="fa-solid fa-eye me-1"></i> Manage
                                 </a>
                             </td>
                         </tr>
@@ -112,8 +99,8 @@ async function chargerDonneesDashboard() {
             }
         }
 
-    } catch (erreur) {
-        masquerLoader();
-        afficherToast("Erreur lors de la récupération des statistiques.", "danger");
+    } catch (error) {
+        hideLoader();
+        showToast("Error retrieving dashboard statistics.", "danger");
     }
 }

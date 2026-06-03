@@ -1,13 +1,12 @@
 /*
 ================================================================
-   KHAYATI - Validation Formulaires Frontend (js/validation.js)
-   Règles simples et conviviales pour assister les artisans
+   KHAYATI - Frontend Form Validation Helpers (js/validation.js)
 ================================================================
 */
 
 window.KHAYATI_VALIDATION = {
     /**
-     * Valide une adresse email
+     * Validates an email address format
      * @param {string} email
      * @returns {boolean}
      */
@@ -17,7 +16,7 @@ window.KHAYATI_VALIDATION = {
     },
 
     /**
-     * Valide la longueur d'un mot de passe (min 6 carac)
+     * Validates password length (minimum 6 characters)
      * @param {string} password
      * @returns {boolean}
      */
@@ -26,27 +25,26 @@ window.KHAYATI_VALIDATION = {
     },
 
     /**
-     * Valide le format d'un numéro de téléphone marocain (+212 ou 06/07/05)
+     * Validates phone format length
      * @param {string} phone
      * @returns {boolean}
      */
     validerTelephone: function(phone) {
-        // Enlève les espaces et tirets
         const clean = phone.replace(/[\s\-_]/g, '');
         return clean.length >= 8;
     },
 
     /**
-     * Valide un champ de texte obligatoire
-     * @param {string} texte
+     * Validates a required field
+     * @param {string} text
      * @returns {boolean}
      */
-    validerRequis: function(texte) {
-        return texte && texte.trim().length > 0;
+    validerRequis: function(text) {
+        return text && text.trim().length > 0;
     }
 };
 
-// Injection globale pour compatibilité directe
+// Global bindings for validation callbacks
 window.validerEmail = window.KHAYATI_VALIDATION.validerEmail;
 window.validerMotDePasse = window.KHAYATI_VALIDATION.validerMotDePasse;
 window.validerTelephone = window.KHAYATI_VALIDATION.validerTelephone;

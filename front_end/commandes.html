@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Gestion des Commandes</title>
+    <title>KHAYATI - Order Management</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 </head>
 <body>
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="commandes"></div>
 
     <!-- --- HEADER BANNER --- -->
@@ -24,12 +24,12 @@
         <div class="container text-start">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
-                    <h1 class="fw-bold mb-1" style="font-size: 2rem;">Mes Commandes de Confection</h1>
-                    <p class="text-muted mb-0">Planifiez, conçevez et suivez l'avancement de toutes vos créations sur mesure.</p>
+                    <h1 class="fw-bold mb-1" style="font-size: 2rem;">My Sewing Orders</h1>
+                    <p class="text-muted mb-0">Plan, design, and track the progress of all your custom creations.</p>
                 </div>
                 <div>
                     <button class="btn btn-primary btn-khayati rounded-pill px-4 py-2 fs-7 fw-semibold text-white shadow-sm" data-bs-toggle="modal" data-bs-target="#addOrderModal">
-                        <i class="fa-solid fa-plus me-1"></i> Nouvelle Commande
+                        <i class="fa-solid fa-plus me-1"></i> New Order
                     </button>
                 </div>
             </div>
@@ -39,28 +39,28 @@
     <!-- --- CONTROLS & TABLE INDEX --- -->
     <main class="container mb-5 pb-5">
         
-        <!-- Filtres et Recherche -->
+        <!-- Search and Filters -->
         <div class="card card-khayati border-0 p-3 mb-4">
             <div class="row g-3">
                 <div class="col-md-7">
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
-                        <input type="text" id="search-order-input" class="form-control bg-light border-start-0" placeholder="Rechercher par code (KHY-...), client ou type de vêtement...">
+                        <input type="text" id="search-order-input" class="form-control bg-light border-start-0" placeholder="Search by order code (KHY-...), client, or garment type...">
                     </div>
                 </div>
                 <div class="col-md-5">
                     <select id="status-filter-select" class="form-select bg-light">
-                        <option value="">Tous les états d'avancement</option>
-                        <option value="A faire">À Faire</option>
-                        <option value="En cours">En Cours</option>
-                        <option value="Termine">Terminé</option>
-                        <option value="Livre">Livré</option>
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Delivered">Delivered</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <!-- Tableau des Commandes -->
+        <!-- Orders Table -->
         <div class="card card-khayati border-0 p-4">
             <div class="table-responsive">
                 <table class="table table-hover table-light table-borderless fs-7 mb-0">
@@ -68,20 +68,19 @@
                         <tr class="text-muted text-uppercase fs-8 border-bottom">
                             <th>Code</th>
                             <th>Client</th>
-                            <th>Type Vêtement</th>
-                            <th>Statut</th>
-                            <th>Prix Total</th>
-                            <th>Avance</th>
-                            <th>Reste</th>
+                            <th>Garment Type</th>
+                            <th>Status</th>
+                            <th>Price</th>
+                            <th>Advance</th>
+                            <th>Balance</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="orders-table-body">
-                        <!-- Injecté en AJAX depuis js/commandes-page.js -->
                         <tr>
                             <td colspan="8" class="text-center py-4 text-muted">
                                 <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
-                                Chargement des commandes...
+                                Loading orders...
                             </td>
                         </tr>
                     </tbody>
@@ -91,88 +90,88 @@
     </main>
 
     <!-- ================================================================
-       MODAL 1 : NOUVELLE COMMANDE
+       MODAL 1: NEW ORDER
     ================================================================ -->
     <div class="modal fade" id="addOrderModal" tabindex="-1" aria-labelledby="addOrderModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold text-dark" id="addOrderModalLabel"><i class="fa-solid fa-scissors text-primary me-2"></i> Enregistrer une Nouvelle Commande</h5>
+                    <h5 class="modal-title fw-bold text-dark" id="addOrderModalLabel"><i class="fa-solid fa-scissors text-primary me-2"></i> Record a New Order</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="add-order-form">
                     <div class="modal-body row g-3">
                         
-                        <!-- Client Rattaché -->
+                        <!-- Client Select -->
                         <div class="col-md-6">
-                            <label for="order-client-select" class="form-label fw-semibold text-muted fs-8 text-uppercase">Cliente associée *</label>
+                            <label for="order-client-select" class="form-label fw-semibold text-muted fs-8 text-uppercase">Associated Client *</label>
                             <select id="order-client-select" class="form-select bg-light fs-7" required>
-                                <!-- Peupler dynamiquement en AJAX -->
+                                <!-- Populated dynamically -->
                             </select>
                         </div>
 
-                        <!-- Type Vêtement -->
+                        <!-- Garment Type -->
                         <div class="col-md-6">
-                            <label for="order-clothing-type" class="form-label fw-semibold text-muted fs-8 text-uppercase">Type de Vêtement *</label>
-                            <input type="text" id="order-clothing-type" class="form-control bg-light fs-7" placeholder="Ex: Caftan Moderne, Takchita, Djellaba..." required>
+                            <label for="order-clothing-type" class="form-label fw-semibold text-muted fs-8 text-uppercase">Garment Type *</label>
+                            <input type="text" id="order-clothing-type" class="form-control bg-light fs-7" placeholder="Ex: Modern Caftan, Takchita, Djellaba..." required>
                         </div>
 
-                        <!-- Prix Confection -->
+                        <!-- Total Price -->
                         <div class="col-md-6">
-                            <label for="order-price" class="form-label fw-semibold text-muted fs-8 text-uppercase">Prix total de Confection (DH) *</label>
+                            <label for="order-price" class="form-label fw-semibold text-muted fs-8 text-uppercase">Total Price (DH) *</label>
                             <input type="number" id="order-price" class="form-control bg-light fs-7" placeholder="Ex: 4500" required>
                         </div>
 
-                        <!-- Avance Versée -->
+                        <!-- Advance Payment -->
                         <div class="col-md-6">
-                            <label for="order-advance-payment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Avance versée à la commande (DH)</label>
+                            <label for="order-advance-payment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Advance Paid (DH)</label>
                             <input type="number" id="order-advance-payment" class="form-control bg-light fs-7" placeholder="Ex: 1500" value="0">
                         </div>
 
-                        <!-- Date de Livraison -->
+                        <!-- Delivery Date -->
                         <div class="col-md-6">
-                            <label for="order-delivery-date" class="form-label fw-semibold text-muted fs-8 text-uppercase">Date de livraison prévue</label>
+                            <label for="order-delivery-date" class="form-label fw-semibold text-muted fs-8 text-uppercase">Expected Delivery Date</label>
                             <input type="date" id="order-delivery-date" class="form-control bg-light fs-7">
                         </div>
 
-                        <!-- Statut Initial -->
+                        <!-- Initial Status -->
                         <div class="col-md-6">
-                            <label for="order-status" class="form-label fw-semibold text-muted fs-8 text-uppercase">Statut d'Avancement *</label>
+                            <label for="order-status" class="form-label fw-semibold text-muted fs-8 text-uppercase">Sewing Status *</label>
                             <select id="order-status" class="form-select bg-light fs-7" required>
-                                <option value="A faire">À Faire</option>
-                                <option value="En cours">En Cours</option>
-                                <option value="Termine">Terminé</option>
-                                <option value="Livre">Livré</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Delivered">Delivered</option>
                             </select>
                         </div>
 
-                        <!-- Aperçu des Codes séquentiels générés en backend -->
+                        <!-- Auto Code Previews -->
                         <div class="col-md-6">
-                            <label for="order-code-preview" class="form-label fw-semibold text-muted fs-8 text-uppercase">Numéro de Commande (Automatique)</label>
+                            <label for="order-code-preview" class="form-label fw-semibold text-muted fs-8 text-uppercase">Order Number (Automatic)</label>
                             <input type="text" id="order-code-preview" class="form-control bg-light fs-7 text-primary fw-bold" readonly>
                         </div>
 
                         <div class="col-md-6">
-                            <label for="order-tracking-preview" class="form-label fw-semibold text-muted fs-8 text-uppercase">Code de Suivi Client (Automatique)</label>
+                            <label for="order-tracking-preview" class="form-label fw-semibold text-muted fs-8 text-uppercase">Client Tracking Code (Automatic)</label>
                             <input type="text" id="order-tracking-preview" class="form-control bg-light fs-7 text-primary fw-bold" readonly>
                         </div>
 
-                        <!-- Description Confection -->
+                        <!-- Description -->
                         <div class="col-12">
-                            <label for="order-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Détails, tissu et broderies demandés</label>
-                            <textarea id="order-description" class="form-control bg-light fs-7" rows="2.5" placeholder="Velours vert émeraude, broderies or, fil de soie, sfifa large..."></textarea>
+                            <label for="order-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Details, fabric, and embroidery requests</label>
+                            <textarea id="order-description" class="form-control bg-light fs-7" rows="2.5" placeholder="Emerald green velvet, gold embroidery, silk thread..."></textarea>
                         </div>
 
-                        <!-- Commentaire d'État -->
+                        <!-- Comment -->
                         <div class="col-12">
-                            <label for="order-comment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Note d'étape visible par le client</label>
-                            <textarea id="order-comment" class="form-control bg-light fs-7" rows="2" placeholder="Le tissu est coupé, la broderie Aakad va commencer..."></textarea>
+                            <label for="order-comment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Stage note visible to client</label>
+                            <textarea id="order-comment" class="form-control bg-light fs-7" rows="2" placeholder="Fabric cut, ready for embroidery..."></textarea>
                         </div>
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Annuler</button>
-                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Créer la Commande</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Create Order</button>
                     </div>
                 </form>
             </div>
@@ -180,88 +179,88 @@
     </div>
 
     <!-- ================================================================
-       MODAL 2 : MODIFIER COMMANDE
+       MODAL 2: EDIT ORDER
     ================================================================ -->
     <div class="modal fade" id="editOrderModal" tabindex="-1" aria-labelledby="editOrderModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold text-dark" id="editOrderModalLabel"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> Modifier la Commande</h5>
+                    <h5 class="modal-title fw-bold text-dark" id="editOrderModalLabel"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> Edit Order</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="edit-order-form">
                     <div class="modal-body row g-3">
                         
-                        <!-- Client Rattaché (Verrouillé) -->
+                        <!-- Client (Read-only) -->
                         <div class="col-md-6">
-                            <label for="edit-order-client-select" class="form-label fw-semibold text-muted fs-8 text-uppercase">Cliente associée</label>
+                            <label for="edit-order-client-select" class="form-label fw-semibold text-muted fs-8 text-uppercase">Associated Client</label>
                             <select id="edit-order-client-select" class="form-select bg-light fs-7" disabled>
-                                <!-- Peupler dynamiquement -->
+                                <!-- Populated dynamically -->
                             </select>
                         </div>
 
-                        <!-- Type Vêtement -->
+                        <!-- Garment Type -->
                         <div class="col-md-6">
-                            <label for="edit-order-clothing-type" class="form-label fw-semibold text-muted fs-8 text-uppercase">Type de Vêtement *</label>
+                            <label for="edit-order-clothing-type" class="form-label fw-semibold text-muted fs-8 text-uppercase">Garment Type *</label>
                             <input type="text" id="edit-order-clothing-type" class="form-control bg-light fs-7" required>
                         </div>
 
-                        <!-- Prix Confection -->
+                        <!-- Price -->
                         <div class="col-md-6">
-                            <label for="edit-order-price" class="form-label fw-semibold text-muted fs-8 text-uppercase">Prix total de Confection (DH) *</label>
+                            <label for="edit-order-price" class="form-label fw-semibold text-muted fs-8 text-uppercase">Total Price (DH) *</label>
                             <input type="number" id="edit-order-price" class="form-control bg-light fs-7" required>
                         </div>
 
-                        <!-- Avance Versée -->
+                        <!-- Advance Payment -->
                         <div class="col-md-6">
-                            <label for="edit-order-advance-payment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Avance versée (DH)</label>
+                            <label for="edit-order-advance-payment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Advance Paid (DH)</label>
                             <input type="number" id="edit-order-advance-payment" class="form-control bg-light fs-7">
                         </div>
 
-                        <!-- Date de Livraison -->
+                        <!-- Delivery Date -->
                         <div class="col-md-6">
-                            <label for="edit-order-delivery-date" class="form-label fw-semibold text-muted fs-8 text-uppercase">Date de livraison prévue</label>
+                            <label for="edit-order-delivery-date" class="form-label fw-semibold text-muted fs-8 text-uppercase">Expected Delivery Date</label>
                             <input type="date" id="edit-order-delivery-date" class="form-control bg-light fs-7">
                         </div>
 
-                        <!-- Statut Avancement -->
+                        <!-- Status -->
                         <div class="col-md-6">
-                            <label for="edit-order-status" class="form-label fw-semibold text-muted fs-8 text-uppercase">Statut d'Avancement *</label>
+                            <label for="edit-order-status" class="form-label fw-semibold text-muted fs-8 text-uppercase">Sewing Status *</label>
                             <select id="edit-order-status" class="form-select bg-light fs-7" required>
-                                <option value="A faire">À Faire</option>
-                                <option value="En cours">En Cours</option>
-                                <option value="Termine">Terminé</option>
-                                <option value="Livre">Livré</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Delivered">Delivered</option>
                             </select>
                         </div>
 
-                        <!-- Codes Générés (Lecture seule) -->
+                        <!-- Codes (Read-only) -->
                         <div class="col-md-6">
-                            <label for="edit-order-code" class="form-label fw-semibold text-muted fs-8 text-uppercase">Numéro de Commande</label>
+                            <label for="edit-order-code" class="form-label fw-semibold text-muted fs-8 text-uppercase">Order Number</label>
                             <input type="text" id="edit-order-code" class="form-control bg-light fs-7 text-primary fw-bold" readonly>
                         </div>
 
                         <div class="col-md-6">
-                            <label for="edit-order-tracking" class="form-label fw-semibold text-muted fs-8 text-uppercase">Code de Suivi Client</label>
+                            <label for="edit-order-tracking" class="form-label fw-semibold text-muted fs-8 text-uppercase">Client Tracking Code</label>
                             <input type="text" id="edit-order-tracking" class="form-control bg-light fs-7 text-primary fw-bold" readonly>
                         </div>
 
-                        <!-- Description Confection -->
+                        <!-- Description -->
                         <div class="col-12">
-                            <label for="edit-order-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Détails, tissu et broderies demandés</label>
+                            <label for="edit-order-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Details, fabric, and embroidery requests</label>
                             <textarea id="edit-order-description" class="form-control bg-light fs-7" rows="2.5"></textarea>
                         </div>
 
-                        <!-- Commentaire d'État -->
+                        <!-- Comment -->
                         <div class="col-12">
-                            <label for="edit-order-comment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Note d'étape visible par le client</label>
+                            <label for="edit-order-comment" class="form-label fw-semibold text-muted fs-8 text-uppercase">Stage note visible to client</label>
                             <textarea id="edit-order-comment" class="form-control bg-light fs-7" rows="2"></textarea>
                         </div>
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Annuler</button>
-                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Sauvegarder les modifications</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fs-7" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-khayati rounded-pill px-4 fs-7 text-white shadow-sm">Save Changes</button>
                     </div>
                 </form>
             </div>
@@ -269,7 +268,7 @@
     </div>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->

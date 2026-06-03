@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Inscription Atelier de Couture</title>
+    <title>KHAYATI - Tailor Registration</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 </head>
 <body style="background: linear-gradient(135deg, rgba(139, 110, 78, 0.03) 0%, rgba(43, 76, 63, 0.03) 100%);">
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="login"></div>
 
     <main class="container py-5 my-5">
@@ -26,49 +26,48 @@
                     <div class="zellige-accent position-absolute top-0 start-0" style="height: 4px;"></div>
                     
                     <div class="text-center mb-4">
-                        <span class="brand-arabic fs-1 text-primary d-block mb-1">انضم إلينا</span>
-                        <h2 class="fw-bold text-secondary fs-4">Rejoindre la Communauté KHAYATI</h2>
-                        <p class="text-muted fs-7">Créez votre fiche artisan, présentez votre portfolio, et gérez vos clients sur mesure.</p>
+                        <h2 class="fw-bold text-secondary fs-4">Join the KHAYATI Community</h2>
+                        <p class="text-muted fs-7">Create your tailor account, showcase your portfolio, and manage custom client measurements.</p>
                     </div>
 
-                    <!-- FORMULAIRE D'INSCRIPTION -->
+                    <!-- REGISTRATION FORM -->
                     <form id="register-form" class="row g-3">
-                        <!-- Pseudo (Username) -->
+                        <!-- Username -->
                         <div class="col-md-6">
-                            <label for="reg-username" class="form-label fw-semibold text-muted fs-8 text-uppercase">Nom d'utilisateur (Pseudo unique) *</label>
+                            <label for="reg-username" class="form-label fw-semibold text-muted fs-8 text-uppercase">Username (Unique handle) *</label>
                             <input type="text" id="reg-username" class="form-control bg-light py-2 fs-7" placeholder="Ex: fatima_couture" required>
                         </div>
 
-                        <!-- Nom complet -->
+                        <!-- Full Name -->
                         <div class="col-md-6">
-                            <label for="reg-fullname" class="form-label fw-semibold text-muted fs-8 text-uppercase">Nom et Prénom *</label>
+                            <label for="reg-fullname" class="form-label fw-semibold text-muted fs-8 text-uppercase">Full Name *</label>
                             <input type="text" id="reg-fullname" class="form-control bg-light py-2 fs-7" placeholder="Ex: Fatima Alaoui" required>
                         </div>
 
                         <!-- Email -->
                         <div class="col-md-6">
-                            <label for="reg-email" class="form-label fw-semibold text-muted fs-8 text-uppercase">Adresse Email *</label>
+                            <label for="reg-email" class="form-label fw-semibold text-muted fs-8 text-uppercase">Email Address *</label>
                             <input type="email" id="reg-email" class="form-control bg-light py-2 fs-7" placeholder="Ex: fatima@example.com" required>
                         </div>
 
-                        <!-- Téléphone -->
+                        <!-- Phone -->
                         <div class="col-md-6">
-                            <label for="reg-phone" class="form-label fw-semibold text-muted fs-8 text-uppercase">Numéro de Téléphone *</label>
+                            <label for="reg-phone" class="form-label fw-semibold text-muted fs-8 text-uppercase">Phone Number *</label>
                             <input type="text" id="reg-phone" class="form-control bg-light py-2 fs-7" placeholder="Ex: +212 661-123456" required>
                         </div>
 
-                        <!-- Nom de la Boutique/Atelier -->
+                        <!-- Shop/Workshop Name -->
                         <div class="col-md-6">
-                            <label for="reg-shop" class="form-label fw-semibold text-muted fs-8 text-uppercase">Nom de la Boutique / Atelier *</label>
-                            <input type="text" id="reg-shop" class="form-control bg-light py-2 fs-7" placeholder="Ex: Broderie Impériale" required>
+                            <label for="reg-shop" class="form-label fw-semibold text-muted fs-8 text-uppercase">Boutique / Workshop Name *</label>
+                            <input type="text" id="reg-shop" class="form-control bg-light py-2 fs-7" placeholder="Ex: Imperial Embroidery" required>
                         </div>
 
-                        <!-- Ville -->
+                        <!-- City -->
                         <div class="col-md-6">
-                            <label for="reg-city" class="form-label fw-semibold text-muted fs-8 text-uppercase">Ville *</label>
+                            <label for="reg-city" class="form-label fw-semibold text-muted fs-8 text-uppercase">City *</label>
                             <select id="reg-city" class="form-select bg-light py-2 fs-7" required>
-                                <option value="">-- Choisir une ville --</option>
-                                <option value="Fès">Fès</option>
+                                <option value="">-- Choose a city --</option>
+                                <option value="Fez">Fez</option>
                                 <option value="Marrakech">Marrakech</option>
                                 <option value="Casablanca">Casablanca</option>
                                 <option value="Rabat">Rabat</option>
@@ -78,35 +77,35 @@
                             </select>
                         </div>
 
-                        <!-- Spécialité -->
+                        <!-- Specialty -->
                         <div class="col-md-6">
-                            <label for="reg-specialty" class="form-label fw-semibold text-muted fs-8 text-uppercase">Spécialité Principale *</label>
+                            <label for="reg-specialty" class="form-label fw-semibold text-muted fs-8 text-uppercase">Primary Specialty *</label>
                             <input type="text" id="reg-specialty" class="form-control bg-light py-2 fs-7" placeholder="Ex: Caftan & Takchita" required>
                         </div>
 
-                        <!-- Mot de Passe -->
+                        <!-- Password -->
                         <div class="col-md-6">
-                            <label for="reg-password" class="form-label fw-semibold text-muted fs-8 text-uppercase">Mot de Passe (Min 6 carac) *</label>
+                            <label for="reg-password" class="form-label fw-semibold text-muted fs-8 text-uppercase">Password (Min 6 chars) *</label>
                             <input type="password" id="reg-password" class="form-control bg-light py-2 fs-7" placeholder="••••••••" required>
                         </div>
 
-                        <!-- Description / Présentation -->
+                        <!-- Description -->
                         <div class="col-12">
-                            <label for="reg-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Description & Présentation de votre savoir-faire</label>
-                            <textarea id="reg-description" class="form-control bg-light py-2 fs-7" rows="3" placeholder="Présentez brièvement vos techniques, styles favoris, broderies à la main..."></textarea>
+                            <label for="reg-description" class="form-label fw-semibold text-muted fs-8 text-uppercase">Description & Presentation of your craftsmanship</label>
+                            <textarea id="reg-description" class="form-control bg-light py-2 fs-7" rows="3" placeholder="Briefly present your techniques, favorite styles, hand embroidery..."></textarea>
                         </div>
 
-                        <!-- Bouton S'Inscrire -->
+                        <!-- Submit Button -->
                         <div class="col-12 mt-4">
                             <button type="submit" class="btn btn-primary btn-khayati w-100 rounded-pill py-2.5 fw-semibold text-white shadow">
-                                <i class="fa-solid fa-user-plus me-1"></i> Créer mon Atelier
+                                <i class="fa-solid fa-user-plus me-1"></i> Register Workshop
                             </button>
                         </div>
                     </form>
 
                     <div class="text-center mt-4 fs-7">
-                        <span class="text-muted">Déjà inscrit ?</span>
-                        <a href="login.html" class="text-primary fw-semibold text-decoration-none ms-1">Se connecter</a>
+                        <span class="text-muted">Already registered?</span>
+                        <a href="login.html" class="text-primary fw-semibold text-decoration-none ms-1">Log in</a>
                     </div>
 
                 </div>
@@ -115,7 +114,7 @@
     </main>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 mt-5">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->
@@ -126,64 +125,6 @@
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
     <script src="js/validation.js"></script>
-
-    <!-- AJAX Submission Script -->
-    <script>
-        document.getElementById('register-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const username = document.getElementById('reg-username').value.trim();
-            const fullname = document.getElementById('reg-fullname').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
-            const shop = document.getElementById('reg-shop').value.trim();
-            const city = document.getElementById('reg-city').value;
-            const specialty = document.getElementById('reg-specialty').value.trim();
-            const password = document.getElementById('reg-password').value.trim();
-            const description = document.getElementById('reg-description').value.trim();
-
-            // Validations client
-            if (!validerEmail(email)) {
-                afficherToast("Veuillez saisir une adresse e-mail valide.", "warning");
-                return;
-            }
-
-            if (!validerMotDePasse(password)) {
-                afficherToast("Le mot de passe doit contenir au moins 6 caractères.", "warning");
-                return;
-            }
-
-            if (!validerTelephone(phone)) {
-                afficherToast("Veuillez saisir un numéro de téléphone correct.", "warning");
-                return;
-            }
-
-            try {
-                afficherLoader();
-                await apiInscription({
-                    username: username,
-                    fullname: fullname,
-                    email: email,
-                    phone: phone,
-                    shop: shop,
-                    city: city,
-                    specialty: specialty,
-                    password: password,
-                    description: description
-                });
-                masquerLoader();
-
-                afficherToast("Inscription réussie ! Chargement de votre espace...", "success");
-                
-                setTimeout(() => {
-                    window.location.href = "dashboard.html";
-                }, 1200);
-
-            } catch (erreur) {
-                masquerLoader();
-                afficherToast(erreur.message || "Erreur de création de compte.", "danger");
-            }
-        });
-    </script>
+    <script src="js/register-page.js"></script>
 </body>
 </html>

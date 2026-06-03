@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KHAYATI - Recherche Publique</title>
+    <title>KHAYATI - Public Search</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,22 +16,22 @@
 </head>
 <body>
 
-    <!-- Target conteneur pour la Navbar dynamique -->
+    <!-- dynamic Navbar container -->
     <div id="khayati-navbar-root" data-page="track"></div>
 
     <main class="container py-5 my-5">
         <div class="row justify-content-center">
             <div class="col-lg-6 text-center">
-                <h2 class="fw-bold text-secondary mb-3">Rechercher une Commande</h2>
-                <p class="text-muted mb-4">Saisissez votre code de suivi pour vérifier l'état de fabrication de vos vêtements.</p>
+                <h2 class="fw-bold text-secondary mb-3">Track an Order</h2>
+                <p class="text-muted mb-4">Enter your tracking code to check the manufacturing status of your garments.</p>
                 
                 <form action="track_order.html" method="GET" class="card card-khayati border-0 p-4 shadow-lg">
                     <div class="mb-3 text-start">
-                        <label for="code" class="form-label fw-semibold text-muted fs-8 text-uppercase">Code de Suivi (TRK-XXXX)</label>
+                        <label for="code" class="form-label fw-semibold text-muted fs-8 text-uppercase">Tracking Code (TRK-XXXX)</label>
                         <input type="text" name="code" class="form-control py-2.5 fs-7" id="code" placeholder="Ex: TRK-1001" required>
                     </div>
                     <button type="submit" class="btn btn-primary btn-khayati w-100 rounded-pill py-2.5 fw-semibold text-white">
-                        <i class="fa-solid fa-magnifying-glass me-1"></i> Lancer la recherche
+                        <i class="fa-solid fa-magnifying-glass me-1"></i> Track Order
                     </button>
                 </form>
             </div>
@@ -39,7 +39,7 @@
     </main>
 
     <footer class="text-center py-4 bg-white border-top text-muted fs-8 fixed-bottom">
-        &copy; 2026 KHAYATI - Plateforme Étudiante PFE de Gestion de Couture Marocaine. Tous droits réservés.
+        &copy; 2026 KHAYATI - Moroccan Tailoring Management Student Platform. All rights reserved.
     </footer>
 
     <!-- Bootstrap 5 JS -->

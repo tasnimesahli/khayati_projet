@@ -1,7 +1,8 @@
 /*
 ================================================================
-   KHAYATI - FEUILLE DE STYLE MODE SOMBRE (css/dark-mode.css)
-   Ajustements visuels spécifiques aux éléments Bootstrap
+   KHAYATI - DARK MODE OVERRIDES (css/dark-mode.css)
+   Visual tuning for Bootstrap elements in Dark Theme
+   All comments in English
 ================================================================
 */
 
@@ -17,7 +18,7 @@
     background-color: #333333;
     border-color: var(--primary-color);
     color: #ffffff;
-    box-shadow: 0 0 0 0.25rem rgba(139, 110, 78, 0.25);
+    box-shadow: 0 0 0 0.25rem rgba(230, 126, 34, 0.25);
 }
 
 .dark-theme .table {
