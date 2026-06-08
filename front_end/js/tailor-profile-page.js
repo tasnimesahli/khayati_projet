@@ -63,16 +63,16 @@ async function loadProfileCardAndGallery() {
         document.getElementById('profile-city').textContent = tailor.city;
         document.getElementById('profile-phone').textContent = tailor.phone;
         document.getElementById('profile-email').textContent = tailor.email;
+        document.getElementById('profile-posts-count').textContent = portfolioCreations.length;
 
         // Avatar picture
-        const avatarSrc = tailor.avatar ? '../' + tailor.avatar : '../images/tailor_avatar.jpg';
-        document.getElementById('profile-avatar-img').src = avatarSrc;
+        document.getElementById('profile-avatar-img').src = getImageUrl(tailor.avatar);
 
         // 4. Enable private administrative features if owner is viewing
         if (isProfileOwner) {
-            document.getElementById('profile-avatar-upload-overlay').style.display = 'flex';
-            document.getElementById('profile-owner-actions-area').style.setProperty('display', 'block', 'important');
-            document.getElementById('profile-add-post-btn').style.setProperty('display', 'block', 'important');
+            document.getElementById('profile-avatar-wrapper').classList.add('is-editable');
+            document.getElementById('profile-owner-actions-area').style.setProperty('display', 'flex', 'important');
+            document.getElementById('profile-add-post-btn').style.setProperty('display', 'inline-block', 'important');
 
             // Pre-fill edit modal form fields
             document.getElementById('edit-prof-fullname').value = tailor.fullname;
@@ -101,7 +101,7 @@ function renderGalleryCreations() {
 
     if (portfolioCreations.length === 0) {
         grid.innerHTML = `
-            <div class="col-12 text-center text-muted py-5">
+            <div class="ig-empty-state">
                 <i class="fa-regular fa-image fs-1 mb-2 d-block"></i>
                 No creations published in the gallery yet.
             </div>
@@ -115,11 +115,11 @@ function renderGalleryCreations() {
 
         if (isProfileOwner) {
             ownerActionsHTML = `
-                <div class="d-flex justify-content-end gap-1 position-absolute" style="top: 15px; right: 15px; z-index: 10;">
-                    <button class="btn btn-white rounded-circle shadow-sm" style="width: 34px; height: 34px; padding:0; display:flex; align-items:center; justify-content:center; background:#fff; border:none;" onclick="openEditPostModal(${c.id}, '${c.caption.replace(/'/g, "\\'")}')">
+                <div class="ig-post-actions">
+                    <button class="ig-post-action-btn" onclick="openEditPostModal(${c.id}, '${c.caption.replace(/'/g, "\\'")}')" aria-label="Edit caption">
                         <i class="fa-solid fa-pen text-primary"></i>
                     </button>
-                    <button class="btn btn-white rounded-circle shadow-sm" style="width: 34px; height: 34px; padding:0; display:flex; align-items:center; justify-content:center; background:#fff; border:none;" onclick="deletePost(${c.id})">
+                    <button class="ig-post-action-btn" onclick="deletePost(${c.id})" aria-label="Delete creation">
                         <i class="fa-solid fa-trash text-danger"></i>
                     </button>
                 </div>
@@ -127,12 +127,12 @@ function renderGalleryCreations() {
         }
 
         grid.innerHTML += `
-            <div class="col-md-6 position-relative">
-                <div class="card card-khayati border-0 overflow-hidden shadow h-100" style="border-radius: 15px;">
-                    ${ownerActionsHTML}
-                    <img class="creation-card-img" src="${imagePath}" alt="${echapperTexteHtml(c.caption)}" style="height: 240px; object-fit: cover; width:100%;">
-                    <div class="card-body p-3">
-                        <p class="card-text text-dark fw-medium fs-7 mb-0">${echapperTexteHtml(c.caption)}</p>
+            <div class="ig-post-item">
+                ${ownerActionsHTML}
+                <div class="ig-post-thumb">
+                    <img src="${imagePath}" alt="${echapperTexteHtml(c.caption)}">
+                    <div class="ig-post-overlay">
+                        <span class="ig-post-caption">${echapperTexteHtml(c.caption)}</span>
                     </div>
                 </div>
             </div>

@@ -81,23 +81,20 @@ async function initNavbarAndSession() {
     const activeExplore = activePage === 'explore' ? 'active' : '';
     const activeTrack = activePage === 'track' ? 'active' : '';
 
-    // Render basic navbar structure
+    // Render fixed navbar structure
     navbarRoot.innerHTML = `
-        <nav class="navbar navbar-expand-lg navbar-khayati shadow-sm py-2">
-            <div class="container-fluid px-lg-4">
-                <!-- Premium brand logo -->
-                <a class="navbar-brand d-flex align-items-center" href="home.html">
+        <nav class="navbar navbar-expand-lg navbar-khayati navbar-light">
+            <div class="container">
+                <a class="navbar-brand brand-lockup" href="home.html">
+                    <img src="images/logo_khayati.png" alt="Khayati" class="brand-logo">
                     <span class="brand-text">Khayati</span>
                 </a>
-                
-                <!-- Mobile toggler button -->
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKhayatiCollapse" aria-controls="navbarKhayatiCollapse" aria-expanded="false" aria-label="Toggle navigation">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKhayatiCollapse" aria-controls="navbarKhayatiCollapse" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Collapse wrapper -->
-                <div class="collapse navbar-collapse justify-content-between" id="navbarKhayatiCollapse">
-                    <!-- Left menu links -->
+                <div class="collapse navbar-collapse" id="navbarKhayatiCollapse">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navbar-menu-links">
                         <li class="nav-item">
                             <a class="nav-link ${activeHome}" href="home.html"><i class="fa-solid fa-house me-1"></i> Home</a>
@@ -110,16 +107,12 @@ async function initNavbarAndSession() {
                         </li>
                     </ul>
 
-                    <!-- Right tools and user area -->
-                    <div class="navbar-tools d-flex align-items-center gap-3 mt-3 mt-lg-0">
-                        <!-- Theme Toggle Button -->
-                        <button id="theme-toggle-btn" class="btn btn-theme-toggle rounded-circle border-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(0,0,0,0.05);" onclick="toggleTheme()">
+                    <div class="navbar-tools ms-lg-auto mt-3 mt-lg-0">
+                        <button id="theme-toggle-btn" class="btn btn-theme-toggle rounded-circle d-flex align-items-center justify-content-center" onclick="toggleTheme()" aria-label="Toggle theme">
                             <i class="fa-solid fa-moon"></i>
                         </button>
-                        
-                        <!-- Dynamic auth area -->
-                        <div id="navbar-auth-area" class="d-flex align-items-center gap-2">
-                            <a href="login.html" class="btn btn-primary btn-khayati px-4 rounded-pill fs-7 fw-medium text-white shadow-sm">
+                        <div id="navbar-auth-area" class="d-flex align-items-center">
+                            <a href="login.html" class="btn btn-primary btn-khayati px-3 px-md-4 rounded-pill fs-7 fw-medium text-white">
                                 <i class="fa-solid fa-user-lock me-1"></i> Tailor Space
                             </a>
                         </div>
@@ -179,14 +172,14 @@ function injectConnectedNavbar(tailor, activePage) {
     `;
 
     // Render tailor avatar dropdown on the right
-    const avatarSrc = tailor.avatar ? '../' + tailor.avatar : '../images/tailor_avatar.jpg';
+    const avatarSrc = getImageUrl(tailor.avatar);
     
     authArea.innerHTML = `
         <div class="dropdown">
-            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle-no-caret" id="navbarProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <img id="navbar-avatar-img" class="rounded-circle avatar-nav border border-2 border-primary shadow-sm" src="${avatarSrc}" alt="${echapperTexteHtml(tailor.fullname)}" width="42" height="42" style="object-fit: cover; flex-shrink: 0; transition: transform 0.2s ease;">
+            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle-no-caret nav-avatar-trigger" id="navbarProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <img id="navbar-avatar-img" class="rounded-circle avatar-nav border border-2 border-primary shadow-sm" src="${avatarSrc}" alt="${echapperTexteHtml(tailor.fullname)}" width="42" height="42">
             </a>
-            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2 mt-2" aria-labelledby="navbarProfileDropdown" style="border-radius: 12px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); min-width: 220px;">
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2 mt-2 modern-dropdown" aria-labelledby="navbarProfileDropdown">
                 <li class="px-3 py-2 border-bottom mb-2">
                     <div class="fw-bold text-dark text-truncate fs-6">${echapperTexteHtml(tailor.fullname)}</div>
                     <div class="text-muted text-truncate fs-7">@${echapperTexteHtml(tailor.username)}</div>
@@ -211,16 +204,6 @@ function injectConnectedNavbar(tailor, activePage) {
         </div>
     `;
 
-    // Apply smooth hover scaling effect on avatar
-    const avatarImg = document.getElementById('navbar-avatar-img');
-    if (avatarImg) {
-        avatarImg.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.1)';
-        });
-        avatarImg.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    }
 }
 
 // --- 4. SESSION SECURITY GUARD FOR PRIVATE PAGES ---

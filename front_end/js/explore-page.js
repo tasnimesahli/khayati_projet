@@ -42,7 +42,7 @@ function renderTailors(tailorsList) {
     }
 
     tailorsList.forEach(t => {
-        const avatarUrl = t.avatar ? t.avatar : 'images/tailor_avatar.jpg';
+        const avatarUrl = getImageUrl(t.avatar);
         grid.innerHTML += `
             <div class="col-md-6 col-lg-4">
                 <div class="card card-khayati h-100 border-0 p-4 d-flex flex-column text-center">
@@ -50,7 +50,7 @@ function renderTailors(tailorsList) {
                     
                     <!-- Tailor Avatar -->
                     <div class="mb-3 mt-3 position-relative d-inline-block mx-auto">
-                        <img class="rounded-circle border border-3 border-primary shadow-sm" src="${avatarUrl}" alt="${echapperTexteHtml(t.fullname)}" width="90" height="90" style="object-fit: cover; transition: transform 0.3s ease;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">
+                        <img class="profile-image rounded-circle border border-3 border-primary shadow-sm" src="${avatarUrl}" alt="${echapperTexteHtml(t.fullname)}" width="90" height="90">
                     </div>
 
                     <h3 class="fw-bold text-dark fs-5 mb-1">${echapperTexteHtml(t.fullname)}</h3>

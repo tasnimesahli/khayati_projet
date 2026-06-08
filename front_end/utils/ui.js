@@ -21,7 +21,7 @@ window.KHAYATI_UI = {
             container = document.createElement('div');
             container.id = 'khayati-toast-container';
             container.style.position = 'fixed';
-            container.style.top = '30px';
+            container.style.top = 'calc(var(--navbar-height, 68px) + 16px)';
             container.style.right = '30px';
             container.style.zIndex = '999999';
             container.style.display = 'flex';
@@ -36,9 +36,9 @@ window.KHAYATI_UI = {
         toast.className = `khayati-toast alert alert-${type} shadow-lg d-flex align-items-center border-0`;
         toast.style.background = 'rgba(255, 255, 255, 0.85)';
         toast.style.backdropFilter = 'blur(10px)';
-        toast.style.borderRadius = '12px';
+        toast.style.borderRadius = '16px';
         toast.style.padding = '12px 20px';
-        toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        toast.style.boxShadow = '0 18px 45px rgba(15, 23, 42, 0.14)';
         toast.style.opacity = '0';
         toast.style.transform = 'translateX(50px)';
         toast.style.transition = 'all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
@@ -118,8 +118,8 @@ window.KHAYATI_UI = {
             loader.style.left = '0';
             loader.style.width = '100vw';
             loader.style.height = '100vh';
-            loader.style.background = 'rgba(255, 255, 255, 0.7)';
-            loader.style.backdropFilter = 'blur(5px)';
+            loader.style.background = 'rgba(248, 250, 252, 0.78)';
+            loader.style.backdropFilter = 'blur(10px)';
             loader.style.zIndex = '9999999';
             loader.style.display = 'flex';
             loader.style.justifyContent = 'center';
@@ -129,10 +129,11 @@ window.KHAYATI_UI = {
 
             loader.innerHTML = `
                 <div class="text-center">
-                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; color: #e67e22 !important;">
+                    <img src="images/logo_khayati.png" alt="Khayati" class="loader-brand-logo">
+                    <div class="spinner-border text-primary" role="status" style="width: 2.25rem; height: 2.25rem; color: #d97706 !important;">
                         <span class="visually-hidden">Loading...</span>
                     </div>
-                    <div class="mt-3 fw-semibold text-dark" style="letter-spacing: 1px;">KHAYATI</div>
+                    <div class="mt-3 fw-semibold text-dark">Khayati</div>
                 </div>
             `;
             document.body.appendChild(loader);

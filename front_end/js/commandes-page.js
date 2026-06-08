@@ -204,10 +204,10 @@ async function addOrderSubmit(event) {
 let editOrderId = null;
 
 function openEditOrderModal(id) {
-    const order = allOrders.find(o => o.id === id);
+    const order = allOrders.find(o => parseInt(o.id) === parseInt(id));
     if (!order) return;
 
-    editOrderId = id;
+    editOrderId = parseInt(id);
     
     // Fill fields
     document.getElementById('edit-order-client-select').value = order.client_id;
@@ -274,7 +274,7 @@ async function modifyOrderSubmit(event) {
 
 // --- DELETE ORDER ---
 async function deleteOrder(id) {
-    const order = allOrders.find(o => o.id === id);
+    const order = allOrders.find(o => parseInt(o.id) === parseInt(id));
     if (!order) return;
 
     if (!confirm(`⚠️ Do you confirm the permanent deletion of order #${order.order_code} for client ${order.client_name}?\nThis action is irreversible.`)) {

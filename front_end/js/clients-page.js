@@ -59,6 +59,9 @@ function filterClients() {
         const genderIcon = c.gender === 'M' ? 'fa-mars text-info' : 'fa-venus text-danger';
         const genderBadge = c.gender === 'M' ? 'Male' : 'Female';
         const badgeClass = c.gender === 'M' ? 'bg-info' : 'bg-danger-subtle text-danger';
+        const addedDate = c.created_at ? new Date(c.created_at).toLocaleDateString('en-US') : '';
+        const clientInfo = c.email || c.address || (addedDate ? 'Added ' + addedDate : 'Client profile');
+        const clientInfoIcon = c.email ? 'fa-envelope' : (c.address ? 'fa-location-dot' : 'fa-calendar-plus');
 
         grid.innerHTML += `
             <div class="col-md-6 col-lg-4">
@@ -68,7 +71,7 @@ function filterClients() {
                     <div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge ${badgeClass} rounded-pill px-2.5 py-1.5 fs-8 text-uppercase"><i class="fa-solid ${genderIcon} me-1"></i> ${genderBadge}</span>
-                            <span class="text-muted fs-8">Card #${c.id}</span>
+                            <span class="text-muted fs-8 text-truncate ms-2"><i class="fa-solid ${clientInfoIcon} me-1"></i>${echapperTexteHtml(clientInfo)}</span>
                         </div>
 
                         <h3 class="fw-bold text-dark fs-5 mb-1">${echapperTexteHtml(c.name)}</h3>

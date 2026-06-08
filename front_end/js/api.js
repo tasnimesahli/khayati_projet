@@ -226,3 +226,25 @@ function echapperTexteHtml(text) {
     div.textContent = text == null ? '' : String(text);
     return div.innerHTML;
 }
+
+function getImageUrl(imagePath, defaultPath = 'images/tailor_avatar.jpg') {
+    if (!imagePath) {
+        return defaultPath;
+    }
+
+    const path = String(imagePath).replace(/\\/g, '/');
+
+    if (path.startsWith('http') || path.startsWith('data:') || path.startsWith('/')) {
+        return path;
+    }
+
+    if (path.startsWith('front_end/')) {
+        return path.replace('front_end/', '');
+    }
+
+    if (path.startsWith('back_end/')) {
+        return '../' + path;
+    }
+
+    return path;
+}
