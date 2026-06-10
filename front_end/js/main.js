@@ -2,11 +2,15 @@
 ================================================================
    KHAYATI - CORE JAVASCRIPT SYSTEM (js/main.js)
    Moroccan Tailoring Management Platform
-   Handles Dynamic Glassmorphism Navbar, and Session Guards
+   Handles Dynamic Glassmorphism Navbar, Themes, and Session Guards
 ================================================================
 */
 
 document.addEventListener('DOMContentLoaded', async function() {
+    // 1. Initialize theme system (Dark / Light)
+    initTheme();
+
+    // 2. Render navbar across all pages and check session
     await initNavbarAndSession();
 });
 
@@ -28,6 +32,42 @@ function deleteLocalTailor() {
     localStorage.removeItem('khayati_tailor');
 }
 
+// --- 2. THEME ENGINE (DARK / LIGHT MODE) ---
+function initTheme() {
+    const currentTheme = localStorage.getItem('khayati-theme') || 'light';
+    if (currentTheme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+    } else {
+        document.documentElement.classList.remove('dark-theme');
+    }
+}
+
+function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('dark-theme');
+    if (isDark) {
+        document.documentElement.classList.remove('dark-theme');
+        localStorage.setItem('khayati-theme', 'light');
+        showToast("Light mode activated!", "info");
+    } else {
+        document.documentElement.classList.add('dark-theme');
+        localStorage.setItem('khayati-theme', 'dark');
+        showToast("Dark mode activated!", "info");
+    }
+    // Update theme button icon
+    updateThemeIcon();
+}
+
+function updateThemeIcon() {
+    const themeBtnIcon = document.querySelector('#theme-toggle-btn i');
+    if (themeBtnIcon) {
+        const isDark = document.documentElement.classList.contains('dark-theme');
+        if (isDark) {
+            themeBtnIcon.className = 'fa-solid fa-sun text-warning';
+        } else {
+            themeBtnIcon.className = 'fa-solid fa-moon text-dark';
+        }
+    }
+}
 
 // --- 3. DYNAMIC GLASSMORPHISM NAVBAR SYSTEM ---
 async function initNavbarAndSession() {
@@ -41,16 +81,24 @@ async function initNavbarAndSession() {
     const activeExplore = activePage === 'explore' ? 'active' : '';
     const activeTrack = activePage === 'track' ? 'active' : '';
 
-    // Render fixed navbar structure
+    // Render basic navbar structure
     navbarRoot.innerHTML = `
-        <nav class="navbar navbar-expand-lg navbar-khayati navbar-light">
-            <div class="container">
-                <a class="navbar-brand brand-lockup" href="home.html">
-                    <img src="images/logo_khayati.png" alt="Khayati" class="brand-logo">
+        <nav class="navbar navbar-expand-lg navbar-khayati khayati-nav-v2 py-3">
+            <div class="container-fluid px-lg-4">
+                <!-- Brand logo -->
+                <a class="navbar-brand brand-lockup d-flex align-items-center" href="home.html">
+                    <img src="images/logo_khayati.png" alt="Khayati logo" class="brand-logo">
                     <span class="brand-text">Khayati</span>
                 </a>
+                
+                <!-- Mobile toggler button -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKhayatiCollapse" aria-controls="navbarKhayatiCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                <div class="collapse navbar-collapse" id="navbarKhayatiCollapse">
+                <!-- Collapse wrapper -->
+                <div class="collapse navbar-collapse justify-content-between" id="navbarKhayatiCollapse">
+                    <!-- Left menu links -->
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navbar-menu-links">
                         <li class="nav-item">
                             <a class="nav-link ${activeHome}" href="home.html"><i class="fa-solid fa-house me-1"></i> Home</a>
@@ -62,9 +110,17 @@ async function initNavbarAndSession() {
                             <a class="nav-link ${activeTrack}" href="track_order.html"><i class="fa-solid fa-magnifying-glass me-1"></i> Track Order</a>
                         </li>
                     </ul>
-                    <div class="navbar-tools ms-lg-auto mt-3 mt-lg-0">
-                        <div id="navbar-auth-area" class="d-flex align-items-center">
-                            <a href="login.html" class="btn btn-primary btn-khayati px-3 px-md-4 rounded-pill fs-7 fw-medium text-white">
+
+                    <!-- Right tools and user area -->
+                    <div class="navbar-tools d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                        <!-- Theme Toggle Button -->
+                        <button id="theme-toggle-btn" class="btn btn-theme-toggle rounded-circle border-0 d-flex align-items-center justify-content-center" onclick="toggleTheme()">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                        
+                        <!-- Dynamic auth area -->
+                        <div id="navbar-auth-area" class="d-flex align-items-center gap-2">
+                            <a href="login.html" class="btn btn-primary btn-khayati px-4 rounded-pill fs-7 fw-medium text-white">
                                 <i class="fa-solid fa-user-lock me-1"></i> Tailor Space
                             </a>
                         </div>
@@ -73,6 +129,8 @@ async function initNavbarAndSession() {
             </div>
         </nav>
     `;
+
+    updateThemeIcon();
 
     // 4. Verify session with backend PHP
     try {
@@ -126,6 +184,7 @@ function injectConnectedNavbar(tailor, activePage) {
     
     authArea.innerHTML = `
         <div class="dropdown">
+            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle-no-caret nav-avatar-trigger" id="navbarProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <img id="navbar-avatar-img" class="rounded-circle avatar-nav border border-2 border-primary shadow-sm" src="${avatarSrc}" alt="${echapperTexteHtml(tailor.fullname)}" width="42" height="42">
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2 mt-2 modern-dropdown" aria-labelledby="navbarProfileDropdown">
@@ -153,6 +212,16 @@ function injectConnectedNavbar(tailor, activePage) {
         </div>
     `;
 
+    // Apply smooth hover scaling effect on avatar
+    const avatarImg = document.getElementById('navbar-avatar-img');
+    if (avatarImg) {
+        avatarImg.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1)';
+        });
+        avatarImg.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+    }
 }
 
 // --- 4. SESSION SECURITY GUARD FOR PRIVATE PAGES ---
@@ -212,3 +281,4 @@ window.securePrivatePage = securePrivatePage;
 window.getLocalTailor = getLocalTailor;
 window.saveLocalTailor = saveLocalTailor;
 window.deleteLocalTailor = deleteLocalTailor;
+window.toggleTheme = toggleTheme;
