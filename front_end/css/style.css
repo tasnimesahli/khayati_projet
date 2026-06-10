@@ -195,21 +195,6 @@ body > header.page-header {
     flex-wrap: nowrap;
     flex-shrink: 0;
 }
-
-.btn-theme-toggle {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color) !important;
-    transition: transform 0.3s ease, background-color 0.3s;
-    flex-shrink: 0;
-}
-
-.btn-theme-toggle:hover {
-    transform: rotate(45deg) scale(1.05);
-}
-
 .avatar-nav {
     width: 40px;
     height: 40px;
@@ -751,21 +736,5 @@ body > header.page-header {
     animation: pulseGlow 2s infinite;
 }
 
-/* --- 12. DARK THEME VARIABLES --- */
-.dark-theme {
-    --bg-color: #121212;
-    --card-bg: #1e1e1e;
-    --text-color: #e0e0e0;
-    --border-color: #2d2d2d;
-    --glass-bg: rgba(30, 30, 30, 0.92);
-    --text-muted: #a0a0a0;
-    --badge-bg: #3d2510;
-}
 
-.dark-theme .navbar-khayati .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28224, 224, 224, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
 
-.dark-theme .brand-text {
-    color: #e0e0e0;
-}

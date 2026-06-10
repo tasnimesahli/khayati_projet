@@ -2,15 +2,15 @@
 ================================================================
    KHAYATI - CORE JAVASCRIPT SYSTEM (js/main.js)
    Moroccan Tailoring Management Platform
-   Handles Dynamic Glassmorphism Navbar, Themes, and Session Guards
+   Handles Dynamic Glassmorphism Navbar, and Session Guards
 ================================================================
 */
 
 document.addEventListener('DOMContentLoaded', async function() {
-    // 1. Initialize theme system (Dark / Light)
-    initTheme();
+    // Ensure light theme only (legacy dark-mode cleanup)
+    document.documentElement.classList.remove('dark-theme');
+    localStorage.removeItem('khayati-theme');
 
-    // 2. Render navbar across all pages and check session
     await initNavbarAndSession();
 });
 
@@ -32,42 +32,6 @@ function deleteLocalTailor() {
     localStorage.removeItem('khayati_tailor');
 }
 
-// --- 2. THEME ENGINE (DARK / LIGHT MODE) ---
-function initTheme() {
-    const currentTheme = localStorage.getItem('khayati-theme') || 'light';
-    if (currentTheme === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-    } else {
-        document.documentElement.classList.remove('dark-theme');
-    }
-}
-
-function toggleTheme() {
-    const isDark = document.documentElement.classList.contains('dark-theme');
-    if (isDark) {
-        document.documentElement.classList.remove('dark-theme');
-        localStorage.setItem('khayati-theme', 'light');
-        showToast("Light mode activated!", "info");
-    } else {
-        document.documentElement.classList.add('dark-theme');
-        localStorage.setItem('khayati-theme', 'dark');
-        showToast("Dark mode activated!", "info");
-    }
-    // Update theme button icon
-    updateThemeIcon();
-}
-
-function updateThemeIcon() {
-    const themeBtnIcon = document.querySelector('#theme-toggle-btn i');
-    if (themeBtnIcon) {
-        const isDark = document.documentElement.classList.contains('dark-theme');
-        if (isDark) {
-            themeBtnIcon.className = 'fa-solid fa-sun text-warning';
-        } else {
-            themeBtnIcon.className = 'fa-solid fa-moon text-dark';
-        }
-    }
-}
 
 // --- 3. DYNAMIC GLASSMORPHISM NAVBAR SYSTEM ---
 async function initNavbarAndSession() {
@@ -106,11 +70,7 @@ async function initNavbarAndSession() {
                             <a class="nav-link ${activeTrack}" href="track_order.html"><i class="fa-solid fa-magnifying-glass me-1"></i> Track Order</a>
                         </li>
                     </ul>
-
                     <div class="navbar-tools ms-lg-auto mt-3 mt-lg-0">
-                        <button id="theme-toggle-btn" class="btn btn-theme-toggle rounded-circle d-flex align-items-center justify-content-center" onclick="toggleTheme()" aria-label="Toggle theme">
-                            <i class="fa-solid fa-moon"></i>
-                        </button>
                         <div id="navbar-auth-area" class="d-flex align-items-center">
                             <a href="login.html" class="btn btn-primary btn-khayati px-3 px-md-4 rounded-pill fs-7 fw-medium text-white">
                                 <i class="fa-solid fa-user-lock me-1"></i> Tailor Space
@@ -121,8 +81,6 @@ async function initNavbarAndSession() {
             </div>
         </nav>
     `;
-
-    updateThemeIcon();
 
     // 4. Verify session with backend PHP
     try {
@@ -263,4 +221,3 @@ window.securePrivatePage = securePrivatePage;
 window.getLocalTailor = getLocalTailor;
 window.saveLocalTailor = saveLocalTailor;
 window.deleteLocalTailor = deleteLocalTailor;
-window.toggleTheme = toggleTheme;

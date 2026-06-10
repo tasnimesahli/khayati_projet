@@ -8,14 +8,6 @@ document.addEventListener('DOMContentLoaded', async function() {
     const connected = await securePrivatePage();
     if (!connected) return;
 
-    // 1. Initialize dark mode switch state
-    const isDark = document.documentElement.classList.contains('dark-theme');
-    document.getElementById('dark-mode-toggle-switch').checked = isDark;
-
-    // Dark mode switch listener
-    document.getElementById('dark-mode-toggle-switch').addEventListener('change', function() {
-        toggleTheme();
-    });
 
     // Delete account form submit listener
     document.getElementById('delete-account-form').addEventListener('submit', deleteAccountSubmit);
