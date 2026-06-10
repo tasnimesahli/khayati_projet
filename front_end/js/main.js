@@ -7,10 +7,6 @@
 */
 
 document.addEventListener('DOMContentLoaded', async function() {
-    // Ensure light theme only (legacy dark-mode cleanup)
-    document.documentElement.classList.remove('dark-theme');
-    localStorage.removeItem('khayati-theme');
-
     await initNavbarAndSession();
 });
 
@@ -53,10 +49,6 @@ async function initNavbarAndSession() {
                     <img src="images/logo_khayati.png" alt="Khayati" class="brand-logo">
                     <span class="brand-text">Khayati</span>
                 </a>
-
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKhayatiCollapse" aria-controls="navbarKhayatiCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
 
                 <div class="collapse navbar-collapse" id="navbarKhayatiCollapse">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navbar-menu-links">
@@ -134,7 +126,6 @@ function injectConnectedNavbar(tailor, activePage) {
     
     authArea.innerHTML = `
         <div class="dropdown">
-            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle-no-caret nav-avatar-trigger" id="navbarProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <img id="navbar-avatar-img" class="rounded-circle avatar-nav border border-2 border-primary shadow-sm" src="${avatarSrc}" alt="${echapperTexteHtml(tailor.fullname)}" width="42" height="42">
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2 mt-2 modern-dropdown" aria-labelledby="navbarProfileDropdown">

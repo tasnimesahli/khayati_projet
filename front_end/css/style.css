@@ -152,21 +152,7 @@ body > header.page-header {
     color: var(--primary-color);
 }
 
-.navbar-khayati .navbar-toggler {
-    padding: 0.35rem 0.55rem;
-    border: 1px solid var(--border-color) !important;
-    border-radius: 8px;
-}
 
-.navbar-khayati .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
-}
-
-.navbar-khayati .navbar-toggler-icon {
-    width: 1.25em;
-    height: 1.25em;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2844, 62, 80, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
 
 .navbar-khayati .navbar-nav {
     align-items: center;
@@ -204,9 +190,7 @@ body > header.page-header {
     border: 2px solid var(--primary-color) !important;
 }
 
-.dropdown-toggle-no-caret::after {
-    display: none !important;
-}
+
 
 .modern-dropdown {
     border-radius: 12px;
