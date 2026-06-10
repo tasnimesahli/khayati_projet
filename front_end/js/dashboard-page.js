@@ -84,7 +84,7 @@ async function loadDashboardData() {
                                 <div class="fw-semibold text-dark">${echapperTexteHtml(c.client_name)}</div>
                                 <div class="text-muted fs-8">${echapperTexteHtml(c.client_phone)}</div>
                             </td>
-                            <td><span class="badge rounded-pill px-3 py-1.5 fs-8 text-white text-uppercase" style="background-color: var(--badge-bg);">${echapperTexteHtml(c.clothing_type)}</span></td>
+                            <td><span class="badge badge-khayati rounded-pill px-3 py-1.5 fs-8 text-uppercase">${echapperTexteHtml(c.clothing_type)}</span></td>
                             <td><span class="badge ${badgeClass} px-3 py-1.5 fs-8 text-uppercase">${echapperTexteHtml(c.status)}</span></td>
                             <td class="fw-semibold">${parseFloat(c.price).toFixed(2)} DH</td>
                             <td class="text-success fw-medium">+${parseFloat(c.advance_payment).toFixed(2)} DH</td>

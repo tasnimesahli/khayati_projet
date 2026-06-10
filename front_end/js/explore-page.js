@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Live search listener
     document.getElementById('explore-search-input').addEventListener('input', filterTailors);
+    document.getElementById('explore-city-select').addEventListener('change', filterTailors);
 });
 
 function renderTailors(tailorsList) {

@@ -70,7 +70,13 @@ async function loadProfileCardAndGallery() {
 
         // 4. Enable private administrative features if owner is viewing
         if (isProfileOwner) {
-            document.getElementById('profile-avatar-wrapper').classList.add('is-editable');
+            const avatarWrapper = document.getElementById('profile-avatar-wrapper');
+            avatarWrapper.classList.add('is-editable');
+            avatarWrapper.addEventListener('click', function() {
+                const modal = new bootstrap.Modal(document.getElementById('editAvatarModal'));
+                modal.show();
+            });
+
             document.getElementById('profile-owner-actions-area').style.setProperty('display', 'flex', 'important');
             document.getElementById('profile-add-post-btn').style.setProperty('display', 'inline-block', 'important');
 
