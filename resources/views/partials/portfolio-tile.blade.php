@@ -6,7 +6,7 @@
             title="{{ __('site.view_detail') }}"
             class="absolute inset-0 h-full w-full cursor-pointer">
         <img src="{{ $item->imageUrl() }}" alt="{{ $item->title ?: $item->caption ?: __('site.portfolio_tab') }}"
-             loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/portfolio-1.svg') }}'" class="h-full w-full object-cover object-[50%_75%] transition duration-500 group-hover:scale-[1.04]">
+             loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/portfolio-1.svg') }}'" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.04]">
         <span class="absolute inset-0 bg-black/0 transition group-hover:bg-black/15"></span>
     </button>
     @if ($photoCount > 1)

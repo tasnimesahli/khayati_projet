@@ -11,12 +11,12 @@
          data-reviews="{{ $profile->reviews_count }}"
          data-name="{{ mb_strtolower($profile->shop_name ?: $tailor->name) }}"
          class="overflow-hidden rounded-[14px] border border-line bg-white transition hover:border-emerald-atelier dark:border-[#2E4A45] dark:bg-[#162624] dark:hover:border-stone-100">
-    <a href="{{ route('tailors.show', $profile->slug) }}" aria-label="{{ $profile->shop_name ?: $tailor->name }}" class="group relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-atelier to-[#1A5C4D]">
+    <a href="{{ route('tailors.show', $profile->slug) }}" aria-label="{{ $profile->shop_name ?: $tailor->name }}" class="group relative block aspect-[4/5] overflow-hidden sm:aspect-[3/4] bg-gradient-to-br from-emerald-atelier to-[#1A5C4D]">
         <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-5xl font-extrabold tracking-wide text-white/85">{{ $initials }}</span>
         @if ($coverUrl)
             <img data-card-cover src="{{ $coverUrl }}" alt="{{ $profile->shop_name ?: $tailor->name }}" loading="lazy"
                  @if ($avatarUrl && $avatarUrl !== $coverUrl) onerror="this.onerror=function(){this.remove()};this.src=@js($avatarUrl)" @else onerror="this.remove()" @endif
-                 class="absolute inset-0 h-full w-full object-cover object-[50%_80%] transition duration-500 group-hover:scale-[1.04]">
+                 class="absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.04]">
         @endif
     </a>
     <div class="p-[18px]">

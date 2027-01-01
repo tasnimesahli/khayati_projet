@@ -91,7 +91,8 @@ class ContentWordingTest extends TestCase
             foreach ($images as $index => $image) {
                 $this->assertTrue($allowedHost($image->image_path), $item->title);
                 $this->assertStringNotContainsString('pinterest', $image->image_path);
-                $this->assertStringContainsString('crop=bottom', $image->image_path, 'Post photos are outfit-cropped: '.$item->title);
+                $this->assertStringContainsString('crop=entropy', $image->image_path, 'Post photos are whole-outfit cropped: '.$item->title);
+                $this->assertStringNotContainsString('crop=bottom', $image->image_path, 'No headless bottom crop: '.$item->title);
                 foreach ($bannedIds as $bannedId) {
                     $this->assertStringNotContainsString("/photos/{$bannedId}/", $image->image_path, 'Banned photo in post: '.$item->title);
                 }
@@ -176,11 +177,16 @@ class ContentWordingTest extends TestCase
         $discover = $this->get('/tailors')->assertOk()->getContent();
         $this->assertStringNotContainsString('hero-arch-garment', $discover);
         // Homepage hero is a full-length Moroccan caftan outfit photo
-        // (bottom-cropped, garment dominant); the old green caftan
+        // (whole outfit visible, garment dominant); the old green caftan
         // illustration and the removed model series are gone everywhere.
         $home = $this->get('/')->assertOk()->getContent();
         $this->assertStringNotContainsString('hero-arch-garment', $home);
-        $this->assertMatchesRegularExpression('/data-hero-photo src="https:\/\/images\.pexels\.com\/photos\/33408992\/[^"]*crop=bottom/', $home);
+        $this->assertMatchesRegularExpression('/data-hero-photo src="https:\/\/images\.pexels\.com\/photos\/33408992\/[^"]*crop=entropy/', $home);
+        // Card covers are portrait, centre-framed so the whole outfit shows.
+        $this->assertStringContainsString('sm:aspect-[3/4]', $discover);
+        $this->assertStringNotContainsString('crop=bottom', $home);
+        $this->assertStringNotContainsString('crop=bottom', $discover);
+        $this->assertStringNotContainsString('object-[50%_80%]', $discover);
         foreach (['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755'] as $bannedId) {
             $this->assertStringNotContainsString("/photos/{$bannedId}/", $home, 'Banned photo on homepage');
             $this->assertStringNotContainsString("/photos/{$bannedId}/", $discover, 'Banned photo on découvrir');

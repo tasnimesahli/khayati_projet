@@ -6,8 +6,9 @@ the frame (faces small or turned, embroidery, mdamma belts and sfifa
 visible), from [Pexels](https://www.pexels.com/license/) under the Pexels
 free license (free to use, attribution not required but appreciated).
 No Pinterest images and no real celebrities or famous people are used.
-Post and homepage photos are bottom-cropped via the Pexels CDN so the
-outfit, not the face, is the subject; only tailor avatars use a top crop.
+Post and homepage photos use a 3:4 entropy crop via the Pexels CDN and
+portrait, centre-framed cards/tiles so the whole outfit (head to hem)
+shows professionally; only tailor avatars use a top crop.
 Photos are loaded from the Pexels CDN (`images.pexels.com`); no photo
 binaries are stored in this repository. Replace them with each tailor's
 own photos before a public launch.
@@ -20,7 +21,7 @@ photo is on its Pexels photo page linked below.
 ## Homepage
 
 The homepage hero, category tiles, tracking section and tailor CTA reuse
-outfit photos from the pools below (no illustration, bottom-cropped):
+outfit photos from the pools below (no illustration, whole outfit visible):
 hero full-length caftan https://www.pexels.com/photo/33408992/ with
 djellaba https://www.pexels.com/photo/38002053/ overlapping; category
 tiles 33393744 (caftan), 24784124 (takchita), 38002055 (djellaba),

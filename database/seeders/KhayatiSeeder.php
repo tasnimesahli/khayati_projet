@@ -96,7 +96,8 @@ class KhayatiSeeder extends Seeder
         // celebrities, no Pinterest copies — see docs/PHOTO_SOURCES.md):
         // full-length caftan/takchita/djellaba garments dominate the frame,
         // faces small/turned, embroidery/mdamma/sfifa visible. Post photos
-        // are bottom-cropped so the outfit, not the face, is the subject.
+        // are entropy-cropped at 3:4 so the whole outfit shows in portrait
+        // cards/tiles without cutting heads or hems.
         // Covers are always garments; 'detail' is only the last carousel photo.
         $photoPools = [
             'caftan' => [33408992, 33393744, 33469585, 33846701, 33408993, 33393801, 33393803, 33393804, 33495910, 33846712, 33393750, 33393755],
@@ -327,10 +328,10 @@ class KhayatiSeeder extends Seeder
     }
     /**
      * Stable Pexels CDN URL for a seeded photo (see docs/PHOTO_SOURCES.md).
-     * Post photos default to a 3:4 bottom crop so the outfit fills the
-     * frame and the face stays small; avatars pass crop 'top'.
+     * Post photos default to a 3:4 entropy crop so the whole outfit
+     * (head to hem) shows in portrait cards; avatars pass crop 'top'.
      */
-    private static function photoUrl(int $pexelsId, int $width = 900, ?int $height = null, string $crop = 'bottom'): string
+    private static function photoUrl(int $pexelsId, int $width = 900, ?int $height = null, string $crop = 'entropy'): string
     {
         $height ??= (int) round($width * 4 / 3);
         return "https://images.pexels.com/photos/{$pexelsId}/pexels-photo-{$pexelsId}.jpeg?auto=compress&cs=tinysrgb&w={$width}&h={$height}&fit=crop&crop={$crop}";
