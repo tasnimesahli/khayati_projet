@@ -2,26 +2,45 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use InvalidArgumentException;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'username', 'email', 'password', 'phone', 'role', 'avatar_path', 'locale', 'theme'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    public const ROLE_CLIENT = 'client';
+    public const ROLE_TAILOR = 'tailor';
+    public const LOCALES = ['ar', 'fr', 'en'];
+
+    protected static function booted(): void
+    {
+        static::saving(function (User $user) {
+            if (! in_array($user->role, [self::ROLE_CLIENT, self::ROLE_TAILOR], true)) {
+                throw new InvalidArgumentException('Invalid user role.');
+            }
+            if (! in_array($user->locale ?? 'fr', self::LOCALES, true)) {
+                throw new InvalidArgumentException('Invalid locale.');
+            }
+            if ($user->role === self::ROLE_CLIENT) {
+                $user->username = null;
+            }
+        });
+        // Morph notifications have no FK cascade; clean them with the account.
+        static::deleting(fn (User $user) => $user->notifications()->delete());
+    }
+
     protected function casts(): array
     {
         return [
@@ -29,4 +48,22 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isTailor(): bool { return $this->role === self::ROLE_TAILOR; }
+    public function isClient(): bool { return $this->role === self::ROLE_CLIENT; }
+
+    public function scopeTailors(Builder $query): Builder { return $query->where('role', self::ROLE_TAILOR); }
+    public function scopeClients(Builder $query): Builder { return $query->where('role', self::ROLE_CLIENT); }
+
+    public function tailorProfile(): HasOne { return $this->hasOne(TailorProfile::class); }
+    public function clientProfile(): HasOne { return $this->hasOne(ClientProfile::class); }
+    public function measurements(): HasOne { return $this->hasOne(Measurement::class, 'client_id'); }
+    public function tailorClients(): HasMany { return $this->hasMany(TailorClient::class, 'tailor_id'); }
+    public function linkedTailorClients(): HasMany { return $this->hasMany(TailorClient::class, 'linked_user_id'); }
+    public function orders(): HasMany { return $this->hasMany(Order::class, 'tailor_id'); }
+    public function sentRequests(): HasMany { return $this->hasMany(TailoringRequest::class, 'client_id'); }
+    public function receivedRequests(): HasMany { return $this->hasMany(TailoringRequest::class, 'tailor_id'); }
+    public function writtenReviews(): HasMany { return $this->hasMany(Review::class, 'client_id'); }
+    public function receivedReviews(): HasMany { return $this->hasMany(Review::class, 'tailor_id'); }
+    public function portfolioItems(): HasMany { return $this->hasMany(PortfolioItem::class, 'tailor_id'); }
 }
