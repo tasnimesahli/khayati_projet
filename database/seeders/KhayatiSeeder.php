@@ -118,13 +118,23 @@ class KhayatiSeeder extends Seeder
         foreach ($tailors as $i => $tailor) {
             foreach (range(1, 3 + ($i % 4)) as $piece) {
                 [$title, $description] = $piece <= 2 ? $pieces[$i][$piece - 1] : $extraPieces[$piece - 3];
-                PortfolioItem::updateOrCreate(
+                $item = PortfolioItem::updateOrCreate(
                     ['tailor_id' => $tailor->id, 'title' => $title],
                     ['image_path' => 'images/portfolio-'.((($i + $piece - 1) % 3) + 1).'.svg',
                      'caption' => $tailor->tailorProfile->shop_name.' — '.$tailor->tailorProfile->specialty,
                      'description' => $description,
                      'sort_order' => $piece]
                 );
+                // Several posts carry 3-5 photos so the carousel shows at once.
+                $photoCount = [4, 3, 5, 2, 3, 1][($i + $piece) % 6];
+                for ($photo = 0; $photo < $photoCount; $photo++) {
+                    $item->images()->updateOrCreate(
+                        ['sort_order' => $photo],
+                        ['image_path' => 'images/portfolio-'.((($i + $piece - 1 + $photo) % 3) + 1).'.svg']
+                    );
+                }
+                $item->images()->where('sort_order', '>=', $photoCount)->delete();
+                $item->update(['image_path' => $item->images()->first()->image_path]);
             }
         }
 

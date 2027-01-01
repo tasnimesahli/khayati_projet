@@ -2,43 +2,101 @@
 namespace App\Services;
 use App\Models\PortfolioItem;
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
 use App\Support\PublicUploads;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+
 class PortfolioService
 {
-    public function create(User $tailor, UploadedFile $image, array $data): PortfolioItem
+    /** @param  list<UploadedFile>  $photos  1 to 10 photos, first is the cover. */
+    public function create(User $tailor, array $photos, array $data): PortfolioItem
     {
-        $path = $image->store('portfolio/'.$tailor->id, 'public');
-        return PortfolioItem::create([
-            'tailor_id' => $tailor->id,
-            'image_path' => $path,
-            'title' => $data['title'] ?? null,
-            'caption' => $data['caption'] ?? null,
-            'description' => $data['description'] ?? null,
-            'sort_order' => $data['sort_order'] ?? ((int) $tailor->portfolioItems()->max('sort_order') + 1),
-        ]);
+        return DB::transaction(function () use ($tailor, $photos, $data) {
+            $paths = collect($photos)
+                ->map(fn (UploadedFile $photo) => $photo->store('portfolio/'.$tailor->id, 'public'))
+                ->all();
+            $item = PortfolioItem::create([
+                'tailor_id' => $tailor->id,
+                'image_path' => $paths[0],
+                'title' => $data['title'] ?? null,
+                'caption' => $data['caption'] ?? null,
+                'description' => $data['description'] ?? null,
+                'sort_order' => $data['sort_order'] ?? ((int) $tailor->portfolioItems()->max('sort_order') + 1),
+            ]);
+            foreach ($paths as $index => $path) {
+                $item->images()->create(['image_path' => $path, 'sort_order' => $index]);
+            }
+            return $item->load('images');
+        });
     }
 
-    public function update(PortfolioItem $item, array $data, ?UploadedFile $image = null): PortfolioItem
+    /**
+     * @param  list<UploadedFile>  $newPhotos  appended after the kept photos
+     * @param  list<int>  $removeImageIds  existing photo ids to remove
+     */
+    public function update(PortfolioItem $item, array $data, array $newPhotos = [], array $removeImageIds = [], ?UploadedFile $legacyImage = null): PortfolioItem
     {
-        if ($image) {
-            $this->deleteLocalFile($item);
-            $data['image_path'] = $image->store('portfolio/'.$item->tailor_id, 'public');
+        $filesToDelete = [];
+        $item = DB::transaction(function () use ($item, $data, $newPhotos, $removeImageIds, $legacyImage, &$filesToDelete) {
+            $this->ensureImageRows($item);
+
+            // Legacy single-image field replaces the cover photo.
+            if ($legacyImage && ! $newPhotos && ! $removeImageIds) {
+                $cover = $item->images()->first();
+                $path = $legacyImage->store('portfolio/'.$item->tailor_id, 'public');
+                if ($cover) {
+                    $filesToDelete[] = $cover->image_path;
+                    $cover->update(['image_path' => $path]);
+                } else {
+                    $item->images()->create(['image_path' => $path, 'sort_order' => 0]);
+                }
+            }
+
+            if ($removeImageIds) {
+                $removed = $item->images()->whereIn('id', $removeImageIds)->get();
+                $filesToDelete = array_merge($filesToDelete, $removed->pluck('image_path')->all());
+                $item->images()->whereIn('id', $removed->pluck('id'))->delete();
+            }
+
+            $nextOrder = (int) ($item->images()->max('sort_order') ?? -1) + 1;
+            foreach ($newPhotos as $photo) {
+                $item->images()->create([
+                    'image_path' => $photo->store('portfolio/'.$item->tailor_id, 'public'),
+                    'sort_order' => $nextOrder++,
+                ]);
+            }
+
+            // Renumber and keep the cover column synced to the first photo.
+            $images = $item->images()->get();
+            foreach ($images as $index => $image) {
+                if ($image->sort_order !== $index) {
+                    $image->update(['sort_order' => $index]);
+                }
+            }
+            $data['image_path'] = $images->first()?->image_path ?? $item->image_path;
+            $item->update(collect($data)->only(['image_path','title','caption','description','sort_order'])->all());
+            return $item->fresh()->load('images');
+        });
+        foreach ($filesToDelete as $path) {
+            PublicUploads::deleteIfOwned($path);
         }
-        $item->update(collect($data)->only(['image_path','title','caption','description','sort_order'])->all());
-        return $item->fresh();
+        return $item;
     }
 
     public function delete(PortfolioItem $item): void
     {
-        $this->deleteLocalFile($item);
-        $item->delete();
+        $paths = $item->images()->pluck('image_path')->push($item->image_path)->unique();
+        $item->delete(); // image rows cascade
+        foreach ($paths as $path) {
+            PublicUploads::deleteIfOwned($path);
+        }
     }
 
-    private function deleteLocalFile(PortfolioItem $item): void
+    /** Posts created before multi-photo support get their cover row. */
+    private function ensureImageRows(PortfolioItem $item): void
     {
-        // Only uploads this app stored under portfolio/ are unlinked;
-        // external URLs, bundled assets and traversal paths are kept.
-        PublicUploads::deleteIfOwned($item->image_path);
+        if ($item->image_path && ! $item->images()->exists()) {
+            $item->images()->create(['image_path' => $item->image_path, 'sort_order' => 0]);
+        }
     }
 }

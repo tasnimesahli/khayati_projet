@@ -26,6 +26,7 @@ class TailorController extends Controller
     {
         $tailor = $this->discovery->findBySlug($slug);
         $portfolio = $tailor->portfolioItems()
+            ->with('images')
             ->orderBy('sort_order')
             ->orderByDesc('created_at')
             ->get();

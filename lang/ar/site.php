@@ -177,4 +177,12 @@ return [
     'track_order' => 'تتبع الطلب',
     'delete_order_confirm' => 'حذف هذا الطلب نهائياً؟',
     'delete_client_confirm' => 'حذف هذا العميل نهائياً؟',
+    'view_detail' => 'عرض التفاصيل',
+    'add_photos' => 'إضافة صور',
+    'photos_count' => ':count / 10 صور',
+    'max_photos' => '10 صور كحد أقصى في كل منشور.',
+    'previous_photo' => 'الصورة السابقة',
+    'next_photo' => 'الصورة التالية',
+    'remove_photo' => 'إزالة هذه الصورة',
+    'cover_photo' => 'الغلاف',
 ];

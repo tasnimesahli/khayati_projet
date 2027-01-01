@@ -218,3 +218,26 @@ input[type='file'].field::file-selector-button:hover { border-color: #0F3D3E; tr
 .dark .icon-btn { background: #1A2E2B; border-color: #35534D; color: #F4F0E6; }
 .dark .icon-btn:hover { border-color: #D99A2B; }
 @media (prefers-reduced-motion: reduce) { .kh-modal[open], .kh-modal::backdrop { animation: none; } .icon-btn:hover, .modal-close:hover { transform: none; } }
+
+/* ---- Post detail + photo carousel ---- */
+.kh-modal--wide { width: min(920px, calc(100vw - 24px)); }
+.carousel-arrow { position: absolute; top: 50%; z-index: 10; display: flex; height: 38px; width: 38px; transform: translateY(-50%); align-items: center; justify-content: center; border-radius: 9999px; background: rgba(0,0,0,.5); color: #fff; transition: background-color .2s ease, transform .2s var(--ease), opacity .2s ease; }
+.carousel-arrow:hover { background: rgba(0,0,0,.75); transform: translateY(-50%) scale(1.08); }
+.carousel-arrow:active { transform: translateY(-50%) scale(.94); }
+.carousel-arrow[disabled] { opacity: .35; pointer-events: none; }
+.carousel-dot { height: 7px; width: 7px; border-radius: 9999px; background: rgba(255,255,255,.45); transition: all .25s var(--ease); }
+.carousel-dot.is-active { width: 20px; background: #fff; }
+.photo-thumb { position: relative; display: block; aspect-ratio: 1; cursor: pointer; overflow: hidden; border-radius: 12px; border: 1px solid #E6E2D9; background: #F5F3EF; }
+.photo-thumb img { height: 100%; width: 100%; object-fit: cover; transition: opacity .2s ease, transform .3s var(--ease); }
+.photo-thumb:hover img { transform: scale(1.04); }
+.photo-thumb-badge { position: absolute; inset-inline-start: 4px; bottom: 4px; border-radius: 9999px; background: rgba(15,61,62,.85); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; }
+.photo-thumb-remove { position: absolute; top: 4px; inset-inline-end: 4px; display: flex; height: 22px; width: 22px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; line-height: 1; transition: background-color .2s ease, transform .2s var(--ease); }
+.photo-thumb-remove:hover { background: #B3402E; transform: scale(1.1); }
+.photo-thumb:has(input:checked) img { opacity: .25; filter: grayscale(1); }
+.photo-thumb:has(input:checked) .photo-thumb-remove { background: #B3402E; transform: rotate(45deg); }
+.photo-thumb--add { display: flex; align-items: center; justify-content: center; border-style: dashed; color: #0F3D3E; transition: border-color .2s ease, background-color .2s ease; }
+.photo-thumb--add:hover { border-color: #D99A2B; background: #FBF3E2; }
+.dark .photo-thumb { border-color: #2E4A45; background: #12211F; }
+.dark .photo-thumb--add { color: #F0C877; }
+.dark .photo-thumb--add:hover { background: #1A2E2B; }
+@media (prefers-reduced-motion: reduce) { [data-carousel-track] { transition: none !important; } .carousel-arrow:hover { transform: translateY(-50%); } }

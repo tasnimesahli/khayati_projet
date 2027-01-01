@@ -16,27 +16,11 @@
     @else
         <div class="mt-8 grid grid-cols-3 gap-1 sm:gap-1.5">
             @foreach ($items as $item)
-                <figure class="group relative aspect-square overflow-hidden bg-stone-soft dark:bg-white/5">
-                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->title ?: __('site.portfolio_tab') }}" loading="lazy" class="h-full w-full object-cover">
-                    @if ($item->title)
-                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-8 text-sm font-semibold text-white">{{ $item->title }}</figcaption>
-                    @endif
-                    <div class="absolute end-2 top-2" data-menu>
-                        <button type="button" data-menu-button aria-label="{{ __('site.actions') }}"
-                                class="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-lg font-bold leading-none text-white">⋯</button>
-                        <div data-menu-panel class="dropdown-menu end-0 hidden !w-64">
-                            <button type="button" data-open-modal="edit-post-{{ $item->id }}" class="dropdown-item">{{ __('site.edit') }}</button>
-                            <form method="POST" action="{{ route('portfolio.destroy', $item) }}"
-                                  onsubmit="return confirm(@js(__('site.delete_publication_confirm')))">
-                                @csrf @method('DELETE')
-                                <button class="dropdown-item !text-clay">{{ __('site.delete') }}</button>
-                            </form>
-                        </div>
-                    </div>
-                </figure>
+                @include('partials.portfolio-tile', ['item' => $item, 'isOwner' => true])
             @endforeach
         </div>
     @endif
+    @include('partials.portfolio-detail', ['items' => $items, 'tailor' => $user, 'isOwner' => true])
     @include('partials.portfolio-modals', ['items' => $items])
 </section>
 @endsection

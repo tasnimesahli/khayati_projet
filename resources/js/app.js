@@ -157,7 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('[data-menu-panel]').forEach(m => m.classList.add('hidden'));
             const dialog = document.getElementById(btn.dataset.openModal);
-            if (dialog && !dialog.open) dialog.showModal();
+            if (dialog && !dialog.open) {
+                document.querySelectorAll('dialog.kh-modal[open]').forEach((d) => d.close());
+                dialog.showModal();
+            }
         });
     });
     document.querySelectorAll('dialog.kh-modal[data-open-on-load]').forEach((d) => { if (!d.open) d.showModal(); });
@@ -201,3 +204,74 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.08 });
         document.querySelectorAll('main section, main .card, [data-filter-card]').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
     }
+
+    // ---- Post detail carousel: arrows, dots, counter, keyboard, swipe ----
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+        const track = root.querySelector('[data-carousel-track]');
+        const slides = track ? [...track.children] : [];
+        if (!track || slides.length < 2) return;
+        const prev = root.querySelector('[data-carousel-prev]');
+        const next = root.querySelector('[data-carousel-next]');
+        const counter = root.querySelector('[data-carousel-counter]');
+        const dots = [...root.querySelectorAll('[data-carousel-dot]')];
+        let index = 0;
+        const go = (i) => {
+            index = Math.max(0, Math.min(slides.length - 1, i));
+            track.style.transform = `translateX(-${index * 100}%)`;
+            if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+            dots.forEach((d, di) => d.classList.toggle('is-active', di === index));
+            if (prev) prev.disabled = index === 0;
+            if (next) next.disabled = index === slides.length - 1;
+        };
+        prev?.addEventListener('click', () => go(index - 1));
+        next?.addEventListener('click', () => go(index + 1));
+        dots.forEach((d) => d.addEventListener('click', () => go(parseInt(d.dataset.carouselDot, 10) || 0)));
+        const dialog = root.closest('dialog');
+        dialog?.addEventListener('keydown', (e) => {
+            const rtl = document.documentElement.dir === 'rtl';
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(index + (rtl ? -1 : 1)); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(index + (rtl ? 1 : -1)); }
+        });
+        let startX = null;
+        root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, {passive: true});
+        root.addEventListener('touchend', (e) => {
+            if (startX === null) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+            startX = null;
+        }, {passive: true});
+        go(0);
+    });
+
+    // ---- Multi-photo picker: previews + x/10 counter + remove toggles ----
+    document.querySelectorAll('[data-photos-field]').forEach((field) => {
+        const input = field.querySelector('[data-photos-input]');
+        const grid = field.querySelector('[data-photos-new]');
+        const counter = field.querySelector('[data-photos-count]');
+        const max = parseInt(field.dataset.max || '10', 10);
+        const existingCount = () => [...field.querySelectorAll('[data-remove-photo]')]
+            .filter((box) => !box.checked).length;
+        const sync = () => {
+            const total = existingCount() + (input?.files?.length || 0);
+            if (counter) counter.textContent = counter.textContent.replace(/\d+/, Math.min(total, max));
+            if (counter) counter.classList.toggle('!text-clay', total > max);
+        };
+        input?.addEventListener('change', () => {
+            if (grid) {
+                grid.innerHTML = '';
+                [...(input.files || [])].slice(0, max).forEach((file) => {
+                    const span = document.createElement('span');
+                    span.className = 'photo-thumb';
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(file);
+                    img.alt = file.name;
+                    span.appendChild(img);
+                    grid.appendChild(span);
+                });
+            }
+            sync();
+        });
+        field.querySelectorAll('[data-remove-photo]').forEach((box) =>
+            box.addEventListener('change', sync));
+        sync();
+    });

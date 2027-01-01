@@ -177,4 +177,12 @@ return [
     'track_order' => 'Suivre la commande',
     'delete_order_confirm' => 'Supprimer définitivement cette commande ?',
     'delete_client_confirm' => 'Supprimer définitivement ce client ?',
+    'view_detail' => 'Voir le détail',
+    'add_photos' => 'Ajouter des photos',
+    'photos_count' => ':count / 10 photos',
+    'max_photos' => '10 photos maximum par publication.',
+    'previous_photo' => 'Photo précédente',
+    'next_photo' => 'Photo suivante',
+    'remove_photo' => 'Retirer cette photo',
+    'cover_photo' => 'Couverture',
 ];

@@ -177,4 +177,12 @@ return [
     'track_order' => 'Track the order',
     'delete_order_confirm' => 'Permanently delete this order?',
     'delete_client_confirm' => 'Permanently delete this client?',
+    'view_detail' => 'View detail',
+    'add_photos' => 'Add photos',
+    'photos_count' => ':count / 10 photos',
+    'max_photos' => 'Maximum 10 photos per post.',
+    'previous_photo' => 'Previous photo',
+    'next_photo' => 'Next photo',
+    'remove_photo' => 'Remove this photo',
+    'cover_photo' => 'Cover',
 ];

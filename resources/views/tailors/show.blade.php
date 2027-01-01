@@ -159,27 +159,7 @@
             @else
                 <div class="grid grid-cols-3 gap-1 sm:gap-1.5">
                     @foreach ($portfolio as $item)
-                        <figure class="group relative aspect-square overflow-hidden bg-stone-soft dark:bg-white/5">
-                            <img src="{{ $item->imageUrl() }}" alt="{{ $item->title ?: $item->caption ?: __('site.portfolio_tab') }}"
-                                 loading="lazy" class="h-full w-full object-cover transition group-hover:scale-[1.03]">
-                            @if ($item->title)
-                                <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-8 text-sm font-semibold text-white">{{ $item->title }}</figcaption>
-                            @endif
-                            @if ($isOwner)
-                                <div class="absolute end-2 top-2" data-menu>
-                                    <button type="button" data-menu-button aria-label="{{ __('site.actions') }}"
-                                            class="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-lg font-bold leading-none text-white">⋯</button>
-                                    <div data-menu-panel class="dropdown-menu end-0 hidden !w-52">
-                                        <button type="button" data-open-modal="edit-post-{{ $item->id }}" class="dropdown-item">{{ __('site.edit') }}</button>
-                                        <form method="POST" action="{{ route('portfolio.destroy', $item) }}"
-                                              onsubmit="return confirm(@js(__('site.delete_publication_confirm')))">
-                                            @csrf @method('DELETE')
-                                            <button class="dropdown-item !text-clay">{{ __('site.delete') }}</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endif
-                        </figure>
+                        @include('partials.portfolio-tile', ['item' => $item, 'isOwner' => $isOwner])
                     @endforeach
                 </div>
             @endif
@@ -237,6 +217,7 @@
             </dl>
         </section>
     </div>
+    @include('partials.portfolio-detail', ['items' => $portfolio, 'tailor' => $tailor, 'isOwner' => $isOwner])
     @if ($isOwner)
         @include('partials.portfolio-modals', ['items' => $portfolio])
     @endif
