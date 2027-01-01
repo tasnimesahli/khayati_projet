@@ -31,14 +31,14 @@ class KhayatiSeeder extends Seeder
         $tailors = collect([
             ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@khayati.ma', 'avatar' => 33846702, 'password' => 'SalmaAtelier2027!', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'quartier' => 'Quartier Maârif', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
             ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@khayati.ma', 'avatar' => 34249126, 'password' => 'Youssef2027!', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'quartier' => 'Quartier Agdal', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
-            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'avatar' => 30457748, 'password' => 'Khadija2027!', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
+            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'avatar' => 30457753, 'password' => 'Khadija2027!', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
             ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'avatar' => 34249122, 'password' => 'MehdiAtelier2027!', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
             ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'avatar' => 14342083, 'password' => 'Sara2027!', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
             ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'avatar' => 15654407, 'password' => 'OmarTailor2027!', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
             ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'avatar' => 29037675, 'password' => 'Fatima2027!', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
-            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'avatar' => 38002058, 'password' => 'Hicham2027!', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
+            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'avatar' => 38002042, 'password' => 'Hicham2027!', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
             ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'avatar' => 30457752, 'password' => 'Meryem2027!', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
-            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'avatar' => 33393801, 'password' => 'Soukaina2027!', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
+            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'avatar' => 33393805, 'password' => 'Soukaina2027!', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
         ])->values()->map(function (array $data, int $index) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
@@ -94,17 +94,18 @@ class KhayatiSeeder extends Seeder
 
         // Real photos (Pexels free license, see docs/PHOTO_SOURCES.md), grouped
         // by garment so each post cover matches its title.
-        // Moroccan editorial photos only: caftan/takchita/djellaba worn in
-        // medina, riad and studio settings (Pinterest aesthetic, Pexels free
-        // license — see docs/PHOTO_SOURCES.md). Covers are always garments;
-        // the 'detail' pool is only used as the last carousel photo.
+        // Glamorous Moroccan editorial photos only: close/medium portraits,
+        // styled hair, makeup, crowns/jewellery/mdamma, rich colours
+        // (influencer aesthetic, Pexels free license, no celebrities and no
+        // Pinterest copies — see docs/PHOTO_SOURCES.md). Covers are always
+        // garments; 'detail' is only the last carousel photo.
         $photoPools = [
-            'caftan' => [33437959, 33408992, 33469585, 33495909, 33408993, 30457749, 30457755, 14045669, 33408990, 33408991, 33393744, 33846709, 33846712, 33495911, 33743289],
-            'takchita' => [30457743, 30457740, 30457746, 30457751, 30457739, 33243115, 29036785, 20447693, 24784123, 30457744, 36387156, 33846700, 33846701],
-            'robe' => [7249434, 7249707, 36567521, 28831539, 30385813, 15751102, 15752064, 33437960, 33743291, 33846705, 33846706, 34800065],
-            'djellaba' => [34249124, 34249125, 34249123, 38002058, 37945332, 34033763, 30470079, 30327241, 30874770, 31377800, 33408985, 30593208],
-            'costume' => [7518927, 15654407, 4963419, 32478287, 37148294, 10040216],
-            'detail' => [20453561, 33495912, 33495913],
+            'caftan' => [33846702, 33846700, 33846701, 33408993, 33408992, 33393750, 33393755, 33393801, 33393803, 33393804, 33495910, 33846709, 33846712],
+            'takchita' => [30457744, 30457746, 30457752, 30457753, 30457754, 30457750, 30457747, 30457740, 24784122, 24784123, 24784124, 24784125, 29036785, 29037675, 33243114, 33243121],
+            'robe' => [36567521, 30385813, 33393749, 33743288, 33510855, 33393805, 33393806, 33393807, 33846705],
+            'djellaba' => [34249122, 34249123, 34249126, 38002042, 38002058, 38002062, 38002053, 38002055, 34033763, 34033764, 37945325],
+            'costume' => [15654407, 4963419, 33846703, 33495908, 37148294],
+            'detail' => [20453561],
         ];
         $poolFor = function (string $title, string $specialty) use ($photoPools): array {
             $text = mb_strtolower($title.' '.$specialty);

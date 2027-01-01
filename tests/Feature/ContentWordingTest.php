@@ -64,7 +64,7 @@ class ContentWordingTest extends TestCase
         $allowedHost = fn (string $url): bool => str_starts_with($url, 'https://images.pexels.com/photos/')
             || str_starts_with($url, 'https://images.unsplash.com/');
         // Moroccan atelier detail shots: allowed only as the last carousel photo.
-        $detailIds = ['20453561', '33495912', '33495913'];
+        $detailIds = ['20453561'];
 
         $tailors = \App\Models\User::where('role', \App\Models\User::ROLE_TAILOR)->get();
         $this->assertCount(10, $tailors);
