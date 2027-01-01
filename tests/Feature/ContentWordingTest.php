@@ -65,8 +65,9 @@ class ContentWordingTest extends TestCase
             || str_starts_with($url, 'https://images.unsplash.com/');
         // Moroccan atelier detail shots: allowed only as the last carousel photo.
         $detailIds = ['20453561'];
-        // Removed model series: must never reappear in seeded photos.
-        $bannedIds = ['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755'];
+        // Removed model series plus rejected non-Moroccan / plain-studio
+        // shots: must never reappear in seeded photos.
+        $bannedIds = ['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755', '33243114', '33243121', '14045669', '14314983', '7249759', '37148294', '36567521', '30385813', '33846705', '33393803'];
 
         $tailors = \App\Models\User::where('role', \App\Models\User::ROLE_TAILOR)->get();
         $this->assertCount(10, $tailors);
@@ -187,7 +188,7 @@ class ContentWordingTest extends TestCase
         $this->assertStringNotContainsString('crop=bottom', $home);
         $this->assertStringNotContainsString('crop=bottom', $discover);
         $this->assertStringNotContainsString('object-[50%_80%]', $discover);
-        foreach (['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755'] as $bannedId) {
+        foreach (['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755', '33243114', '33243121', '14045669', '14314983', '7249759', '37148294', '36567521', '30385813', '33846705', '33393803'] as $bannedId) {
             $this->assertStringNotContainsString("/photos/{$bannedId}/", $home, 'Banned photo on homepage');
             $this->assertStringNotContainsString("/photos/{$bannedId}/", $discover, 'Banned photo on découvrir');
         }

@@ -161,7 +161,7 @@
             <a href="{{ route('register') }}" class="btn-primary">{{ __('site.tailor_cta_button') }}</a>
         </div>
         <div class="relative h-64 overflow-hidden md:h-full md:min-h-[320px]">
-            <img src="https://images.pexels.com/photos/14045669/pexels-photo-14045669.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop&crop=entropy"
+            <img src="https://images.pexels.com/photos/33495909/pexels-photo-33495909.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop&crop=entropy"
                  alt="{{ __('site.cta_photo_alt') }}" loading="lazy"
                  class="absolute inset-0 h-full w-full object-cover object-center transition duration-700 hover:scale-[1.04]">
             <span class="absolute inset-0 bg-gradient-to-r from-[#F5F3EF] via-transparent to-transparent dark:from-[#1A2E2B] rtl:bg-gradient-to-l" aria-hidden="true"></span>

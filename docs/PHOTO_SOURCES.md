@@ -15,7 +15,7 @@ own photos before a public launch.
 
 Main Moroccan series: Abdelilah Hibat Allah (Morocco, 333937xx /
 333938xx / 334089xx / 33469585 / 334959xx / 338467xx), Zakaria Hanif
-(14314983 / 14342083 / 29037xxx). Full photographer credit for every
+(14342083 / 29037xxx). Full photographer credit for every
 photo is on its Pexels photo page linked below.
 
 ## Homepage
@@ -26,7 +26,7 @@ hero full-length caftan https://www.pexels.com/photo/33408992/ with
 djellaba https://www.pexels.com/photo/38002053/ overlapping; category
 tiles 33393744 (caftan), 24784124 (takchita), 38002055 (djellaba),
 15654407 (costume), 20453561 (retouches detail); tracking 37945325;
-tailor CTA 14045669.
+tailor CTA 33495909.
 
 ## Tailor avatars
 
@@ -49,7 +49,7 @@ tailor CTA 14045669.
 - https://www.pexels.com/photo/33846701/
 - https://www.pexels.com/photo/33408993/
 - https://www.pexels.com/photo/33393801/
-- https://www.pexels.com/photo/33393803/
+- https://www.pexels.com/photo/33408990/
 - https://www.pexels.com/photo/33393804/
 - https://www.pexels.com/photo/33495910/
 - https://www.pexels.com/photo/33846712/
@@ -62,21 +62,21 @@ tailor CTA 14045669.
 - https://www.pexels.com/photo/24784125/
 - https://www.pexels.com/photo/24784122/
 - https://www.pexels.com/photo/24784123/
-- https://www.pexels.com/photo/14045669/
-- https://www.pexels.com/photo/14314983/
-- https://www.pexels.com/photo/7249759/
+- https://www.pexels.com/photo/33495909/
+- https://www.pexels.com/photo/33846711/
+- https://www.pexels.com/photo/33408991/
 - https://www.pexels.com/photo/29037675/
-- https://www.pexels.com/photo/33243114/
-- https://www.pexels.com/photo/33243121/
+- https://www.pexels.com/photo/33846710/
+- https://www.pexels.com/photo/33393748/
 
 ## Robe caftan / cérémonie (full-length outfits)
 
-- https://www.pexels.com/photo/36567521/
-- https://www.pexels.com/photo/30385813/
+- https://www.pexels.com/photo/33393802/
+- https://www.pexels.com/photo/33846706/
 - https://www.pexels.com/photo/33393805/
 - https://www.pexels.com/photo/33393806/
 - https://www.pexels.com/photo/33393807/
-- https://www.pexels.com/photo/33846705/
+- https://www.pexels.com/photo/33846700/
 
 ## Djellaba (full-length outfits)
 
@@ -92,7 +92,7 @@ tailor CTA 14045669.
 
 - https://www.pexels.com/photo/15654407/
 - https://www.pexels.com/photo/4963419/
-- https://www.pexels.com/photo/37148294/
+- https://www.pexels.com/photo/33393810/
 
 ## Atelier detail (last carousel photo only)
 
