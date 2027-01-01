@@ -65,12 +65,17 @@ class ContentWordingTest extends TestCase
             || str_starts_with($url, 'https://images.unsplash.com/');
         // Moroccan atelier detail shots: allowed only as the last carousel photo.
         $detailIds = ['20453561'];
+        // Removed model series: must never reappear in seeded photos.
+        $bannedIds = ['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755'];
 
         $tailors = \App\Models\User::where('role', \App\Models\User::ROLE_TAILOR)->get();
         $this->assertCount(10, $tailors);
         foreach ($tailors as $tailor) {
             $this->assertTrue($allowedHost((string) $tailor->avatar_path), $tailor->email);
             $this->assertStringNotContainsString('pinterest', (string) $tailor->avatar_path);
+            foreach ($bannedIds as $bannedId) {
+                $this->assertStringNotContainsString("/photos/{$bannedId}/", (string) $tailor->avatar_path, 'Banned photo in avatar: '.$tailor->email);
+            }
         }
         $this->assertCount(10, $tailors->pluck('avatar_path')->unique());
 
@@ -86,6 +91,10 @@ class ContentWordingTest extends TestCase
             foreach ($images as $index => $image) {
                 $this->assertTrue($allowedHost($image->image_path), $item->title);
                 $this->assertStringNotContainsString('pinterest', $image->image_path);
+                $this->assertStringContainsString('crop=bottom', $image->image_path, 'Post photos are outfit-cropped: '.$item->title);
+                foreach ($bannedIds as $bannedId) {
+                    $this->assertStringNotContainsString("/photos/{$bannedId}/", $image->image_path, 'Banned photo in post: '.$item->title);
+                }
                 if ($index < $images->count() - 1) {
                     foreach ($detailIds as $detailId) {
                         $this->assertStringNotContainsString("/photos/{$detailId}/", $image->image_path, 'Detail shot only last: '.$item->title);
@@ -166,11 +175,16 @@ class ContentWordingTest extends TestCase
 
         $discover = $this->get('/tailors')->assertOk()->getContent();
         $this->assertStringNotContainsString('hero-arch-garment', $discover);
-        // Homepage hero is a real glamorous Moroccan model photo; the old
-        // green caftan illustration is gone from every rendered page.
+        // Homepage hero is a full-length Moroccan caftan outfit photo
+        // (bottom-cropped, garment dominant); the old green caftan
+        // illustration and the removed model series are gone everywhere.
         $home = $this->get('/')->assertOk()->getContent();
         $this->assertStringNotContainsString('hero-arch-garment', $home);
-        $this->assertMatchesRegularExpression('/data-hero-photo src="https:\/\/images\.pexels\.com\/photos\/30457744\//', $home);
+        $this->assertMatchesRegularExpression('/data-hero-photo src="https:\/\/images\.pexels\.com\/photos\/33408992\/[^"]*crop=bottom/', $home);
+        foreach (['30457740', '30457744', '30457746', '30457747', '30457750', '30457752', '30457753', '30457754', '30457755'] as $bannedId) {
+            $this->assertStringNotContainsString("/photos/{$bannedId}/", $home, 'Banned photo on homepage');
+            $this->assertStringNotContainsString("/photos/{$bannedId}/", $discover, 'Banned photo on découvrir');
+        }
         $this->assertGreaterThanOrEqual(8, substr_count($home, 'images.pexels.com/photos/'));
     }
 }

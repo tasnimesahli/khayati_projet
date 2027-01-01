@@ -16,7 +16,7 @@
         @if ($coverUrl)
             <img data-card-cover src="{{ $coverUrl }}" alt="{{ $profile->shop_name ?: $tailor->name }}" loading="lazy"
                  @if ($avatarUrl && $avatarUrl !== $coverUrl) onerror="this.onerror=function(){this.remove()};this.src=@js($avatarUrl)" @else onerror="this.remove()" @endif
-                 class="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]">
+                 class="absolute inset-0 h-full w-full object-cover object-[50%_80%] transition duration-500 group-hover:scale-[1.04]">
         @endif
     </a>
     <div class="p-[18px]">

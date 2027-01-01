@@ -8,7 +8,7 @@
                 <div class="flex transition-transform duration-500 ease-out" data-carousel-track>
                     @foreach ($photos as $photo)
                         <img src="{{ $photo }}" alt="{{ $item->title ?: __('site.portfolio_tab') }}"
-                             class="aspect-square w-full shrink-0 select-none object-cover sm:aspect-auto sm:h-full sm:min-h-[420px] sm:max-h-[78dvh]"
+                             class="aspect-square w-full shrink-0 select-none object-cover object-[50%_72%] sm:aspect-auto sm:h-full sm:min-h-[420px] sm:max-h-[78dvh]"
                              draggable="false" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/portfolio-1.svg') }}'">
                     @endforeach
                 </div>

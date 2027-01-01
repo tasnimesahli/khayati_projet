@@ -15,9 +15,9 @@
         </div>
         <div class="relative mx-auto w-full max-w-[420px] lg:ms-auto lg:me-0 lg:max-w-[470px]">
             <div class="hero-float relative overflow-hidden rounded-t-[999px] rounded-b-[22px] border border-line shadow-[0_28px_60px_-28px_rgba(15,61,62,0.45)] dark:border-[#2E4A45]">
-                <img data-hero-photo src="https://images.pexels.com/photos/30457744/pexels-photo-30457744.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1300&fit=crop&crop=top"
+                <img data-hero-photo src="https://images.pexels.com/photos/33408992/pexels-photo-33408992.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1250&fit=crop&crop=bottom"
                      alt="{{ __('site.hero_photo_alt') }}" fetchpriority="high"
-                     class="aspect-[4/5] w-full object-cover object-top transition duration-700 hover:scale-[1.03]">
+                     class="aspect-[4/5] w-full object-cover object-[50%_82%] transition duration-700 hover:scale-[1.03]">
                 <span class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F3D3E]/55 to-transparent" aria-hidden="true"></span>
                 <span class="absolute bottom-5 start-5 inline-flex items-center gap-2 rounded-full bg-white/92 px-4 py-2 text-[0.82rem] font-bold text-emerald-atelier shadow-lg backdrop-blur dark:bg-[#162624]/92 dark:text-white">
                     <span class="h-1.5 w-1.5 rounded-full bg-saffron" aria-hidden="true"></span>
@@ -25,9 +25,9 @@
                 </span>
             </div>
             <div class="absolute -bottom-7 -start-3 hidden w-[34%] overflow-hidden rounded-t-[999px] rounded-b-[16px] border-4 border-[#F5F3EF] shadow-[0_22px_45px_-20px_rgba(15,61,62,0.55)] dark:border-[#0E1B1A] sm:block">
-                <img src="https://images.pexels.com/photos/34249126/pexels-photo-34249126.jpeg?auto=compress&cs=tinysrgb&w=500&h=650&fit=crop&crop=top"
+                <img src="https://images.pexels.com/photos/38002053/pexels-photo-38002053.jpeg?auto=compress&cs=tinysrgb&w=500&h=650&fit=crop&crop=bottom"
                      alt="{{ __('site.hero_secondary_alt') }}" loading="lazy"
-                     class="aspect-[3/4] w-full object-cover object-top transition duration-700 hover:scale-[1.05]">
+                     class="aspect-[3/4] w-full object-cover object-[50%_82%] transition duration-700 hover:scale-[1.05]">
             </div>
             <span class="absolute -end-2 top-10 hidden rotate-3 rounded-full border border-line bg-white px-4 py-2 text-[0.8rem] font-bold text-[#8A5F14] shadow-lg dark:border-[#2E4A45] dark:bg-[#162624] dark:text-saffron md:block" aria-hidden="true">✦ Khayati</span>
         </div>
@@ -71,9 +71,9 @@
     </div>
     @php
         $categoryPhotos = [
-            'Caftan' => 33846700,
-            'Takchita' => 30457746,
-            'Djellaba' => 34249122,
+            'Caftan' => 33393744,
+            'Takchita' => 24784124,
+            'Djellaba' => 38002055,
             'Costume' => 15654407,
             'Retouches' => 20453561,
         ];
@@ -83,8 +83,8 @@
             <button type="button" data-filter-category="{{ $category }}" aria-pressed="false"
                     class="group min-w-[150px] flex-1 overflow-hidden rounded-[14px] border border-stone-soft bg-stone-soft text-start transition hover:-translate-y-0.5 hover:border-emerald-atelier hover:bg-white hover:shadow-[0_18px_35px_-22px_rgba(15,61,62,0.5)] aria-pressed:border-emerald-atelier aria-pressed:bg-white aria-pressed:ring-2 aria-pressed:ring-saffron/60 dark:border-[#1A2E2B] dark:bg-[#1A2E2B] dark:hover:border-stone-100 dark:hover:bg-[#162624]">
                 <span class="block overflow-hidden">
-                    <img src="https://images.pexels.com/photos/{{ $categoryPhotos[$category] ?? 33846700 }}/pexels-photo-{{ $categoryPhotos[$category] ?? 33846700 }}.jpeg?auto=compress&cs=tinysrgb&w=600&h=420&fit=crop&crop=top"
-                         alt="" loading="lazy" class="aspect-[10/7] w-full object-cover object-top transition duration-500 group-hover:scale-[1.06]">
+                    <img src="https://images.pexels.com/photos/{{ $categoryPhotos[$category] ?? 33393744 }}/pexels-photo-{{ $categoryPhotos[$category] ?? 33393744 }}.jpeg?auto=compress&cs=tinysrgb&w=600&h=520&fit=crop&crop=bottom"
+                         alt="" loading="lazy" class="aspect-[10/7] w-full object-cover object-[50%_82%] transition duration-500 group-hover:scale-[1.06]">
                 </span>
                 <span class="block px-[18px] py-4">
                     <strong class="block text-base font-bold text-emerald-atelier dark:text-white">{{ $category }}</strong>
@@ -114,9 +114,9 @@
 <section class="mx-auto max-w-6xl px-6 py-6" aria-labelledby="tracking-title">
     <div class="grid items-center gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
         <div class="hidden overflow-hidden rounded-t-[999px] rounded-b-[18px] border border-line dark:border-[#2E4A45] md:block">
-            <img src="https://images.pexels.com/photos/38002058/pexels-photo-38002058.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop&crop=top"
+            <img src="https://images.pexels.com/photos/37945325/pexels-photo-37945325.jpeg?auto=compress&cs=tinysrgb&w=700&h=850&fit=crop&crop=bottom"
                  alt="{{ __('site.tracking_photo_alt') }}" loading="lazy"
-                 class="aspect-[7/8] w-full object-cover object-top transition duration-700 hover:scale-[1.04]">
+                 class="aspect-[7/8] w-full object-cover object-[50%_82%] transition duration-700 hover:scale-[1.04]">
         </div>
         <div>
             <h2 id="tracking-title" class="section-title">{{ __('site.tracking_heading') }}</h2>
@@ -161,9 +161,9 @@
             <a href="{{ route('register') }}" class="btn-primary">{{ __('site.tailor_cta_button') }}</a>
         </div>
         <div class="relative h-64 overflow-hidden md:h-full md:min-h-[320px]">
-            <img src="https://images.pexels.com/photos/24784123/pexels-photo-24784123.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop&crop=top"
+            <img src="https://images.pexels.com/photos/14045669/pexels-photo-14045669.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop&crop=bottom"
                  alt="{{ __('site.cta_photo_alt') }}" loading="lazy"
-                 class="absolute inset-0 h-full w-full object-cover object-top transition duration-700 hover:scale-[1.04]">
+                 class="absolute inset-0 h-full w-full object-cover object-[50%_82%] transition duration-700 hover:scale-[1.04]">
             <span class="absolute inset-0 bg-gradient-to-r from-[#F5F3EF] via-transparent to-transparent dark:from-[#1A2E2B] rtl:bg-gradient-to-l" aria-hidden="true"></span>
         </div>
     </div>
