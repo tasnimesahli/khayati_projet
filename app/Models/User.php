@@ -100,4 +100,10 @@ class User extends Authenticatable
     public function writtenReviews(): HasMany { return $this->hasMany(Review::class, 'client_id'); }
     public function receivedReviews(): HasMany { return $this->hasMany(Review::class, 'tailor_id'); }
     public function portfolioItems(): HasMany { return $this->hasMany(PortfolioItem::class, 'tailor_id'); }
+    /** First portfolio post, used as the tailor card cover. */
+    public function coverPortfolioItem(): HasOne
+    {
+        return $this->hasOne(PortfolioItem::class, 'tailor_id')
+            ->ofMany(['sort_order' => 'min', 'id' => 'min']);
+    }
 }

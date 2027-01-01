@@ -93,7 +93,7 @@ class TailorDiscoveryService
         return User::query()
             ->tailors()
             ->join('tailor_profiles', 'tailor_profiles.user_id', '=', 'users.id')
-            ->with('tailorProfile')
+            ->with(['tailorProfile', 'coverPortfolioItem'])
             ->select('users.*');
     }
 }

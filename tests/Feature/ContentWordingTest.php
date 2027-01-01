@@ -148,4 +148,26 @@ class ContentWordingTest extends TestCase
         $mehdiClient = \App\Models\User::where('email', 'mehdi.tazi@khayati.ma')->first();
         $this->assertFalse(Hash::check('MehdiAtelier2027!', $mehdiClient->password));
     }
+    /** Tailor cards show each tailor's own portfolio cover, never the hero illustration. */
+    public function test_tailor_cards_use_distinct_portfolio_covers(): void
+    {
+        $this->seed(KhayatiSeeder::class);
+
+        foreach (['/tailors', '/'] as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+            preg_match_all('/data-card-cover src="([^"]+)"/', $html, $matches);
+            $covers = collect($matches[1])->map(fn ($url) => html_entity_decode($url));
+            $this->assertGreaterThanOrEqual(9, $covers->count(), $path);
+            $this->assertSame($covers->count(), $covers->unique()->count(), 'Card covers must be distinct: '.$path);
+            foreach ($covers as $cover) {
+                $this->assertStringContainsString('images.pexels.com/photos/', $cover);
+            }
+        }
+
+        $discover = $this->get('/tailors')->assertOk()->getContent();
+        $this->assertStringNotContainsString('hero-arch-garment', $discover);
+        // Homepage keeps the illustration only as its hero.
+        $home = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, substr_count($home, 'hero-arch-garment'));
+    }
 }

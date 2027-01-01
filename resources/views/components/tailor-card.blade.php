@@ -1,5 +1,8 @@
 @props(['tailor'])
 @php($profile = $tailor->tailorProfile)
+@php($coverUrl = $tailor->coverPortfolioItem?->imageUrl() ?: $tailor->avatarUrl())
+@php($avatarUrl = $tailor->avatarUrl())
+@php($initials = collect(explode(' ', trim($profile->shop_name ?: $tailor->name)))->take(2)->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode(''))
 <article data-filter-card
          data-city="{{ $profile->city }}"
          data-specialty="{{ $profile->specialty }}"
@@ -8,8 +11,13 @@
          data-reviews="{{ $profile->reviews_count }}"
          data-name="{{ mb_strtolower($profile->shop_name ?: $tailor->name) }}"
          class="overflow-hidden rounded-[14px] border border-line bg-white transition hover:border-emerald-atelier dark:border-[#2E4A45] dark:bg-[#162624] dark:hover:border-stone-100">
-    <a href="{{ route('tailors.show', $profile->slug) }}" aria-label="{{ $profile->shop_name ?: $tailor->name }}" class="block">
-        <img src="{{ asset('images/hero-arch-garment.svg') }}" alt="" class="aspect-[4/3] w-full object-cover">
+    <a href="{{ route('tailors.show', $profile->slug) }}" aria-label="{{ $profile->shop_name ?: $tailor->name }}" class="group relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-atelier to-[#1A5C4D]">
+        <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-5xl font-extrabold tracking-wide text-white/85">{{ $initials }}</span>
+        @if ($coverUrl)
+            <img data-card-cover src="{{ $coverUrl }}" alt="{{ $profile->shop_name ?: $tailor->name }}" loading="lazy"
+                 @if ($avatarUrl && $avatarUrl !== $coverUrl) onerror="this.onerror=function(){this.remove()};this.src=@js($avatarUrl)" @else onerror="this.remove()" @endif
+                 class="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]">
+        @endif
     </a>
     <div class="p-[18px]">
         <div class="mb-2.5 flex items-center gap-3">
