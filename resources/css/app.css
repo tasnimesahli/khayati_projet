@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import 'preline/variants.css';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+    --color-emerald-atelier: #0F3D3E;
+    --color-saffron: #D99A2B;
+    --color-ivory: #FAF6EF;
+    --color-clay: #C96F4A;
+    --color-ink: #1E2423;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+}
+html[dir='rtl'] body { font-family: var(--font-arabic); }
+body { font-family: var(--font-sans); }
+.font-display { font-family: var(--font-display); }
+html[dir='rtl'] .font-display { font-family: var(--font-arabic); }
+.stitch { background-image: linear-gradient(to right, var(--color-saffron) 55%, transparent 45%); background-size: 14px 2px; background-repeat: repeat-x; height: 2px; }
