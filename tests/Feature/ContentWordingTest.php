@@ -166,8 +166,11 @@ class ContentWordingTest extends TestCase
 
         $discover = $this->get('/tailors')->assertOk()->getContent();
         $this->assertStringNotContainsString('hero-arch-garment', $discover);
-        // Homepage keeps the illustration only as its hero.
+        // Homepage hero is a real glamorous Moroccan model photo; the old
+        // green caftan illustration is gone from every rendered page.
         $home = $this->get('/')->assertOk()->getContent();
-        $this->assertSame(1, substr_count($home, 'hero-arch-garment'));
+        $this->assertStringNotContainsString('hero-arch-garment', $home);
+        $this->assertMatchesRegularExpression('/data-hero-photo src="https:\/\/images\.pexels\.com\/photos\/30457744\//', $home);
+        $this->assertGreaterThanOrEqual(8, substr_count($home, 'images.pexels.com/photos/'));
     }
 }

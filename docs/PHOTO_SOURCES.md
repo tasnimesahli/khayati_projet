@@ -17,6 +17,16 @@ studio series), Abdelilah Hibat Allah (Morocco, 333937xx / 333938xx /
 29036xxx / 29037xxx). Full photographer credit for every photo is on its
 Pexels photo page linked below.
 
+## Homepage
+
+The homepage hero, category tiles, tracking section and tailor CTA reuse
+photos from the pools below (no illustration): hero takchita
+https://www.pexels.com/photo/30457744/ with djellaba
+https://www.pexels.com/photo/34249126/ overlapping; category tiles
+33846700 (caftan), 30457746 (takchita), 34249122 (djellaba),
+15654407 (costume), 20453561 (retouches detail); tracking 38002058;
+tailor CTA 24784123.
+
 ## Tailor avatars
 
 - Salma Bennani: https://www.pexels.com/photo/33846702/
