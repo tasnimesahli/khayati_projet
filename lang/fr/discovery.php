@@ -25,7 +25,7 @@ return [
     'why_3_title' => 'Marketplace + atelier',
     'why_3_text' => 'Découverte pour les clients, cartes clients et commandes pour les tailleurs.',
     'tracking_title' => 'Vous avez un code de suivi ?',
-    'tracking_text' => 'Le suivi public par code arrive à l’étape 6. En attendant, contactez directement votre atelier depuis son profil.',
+    'tracking_text' => 'Entrez le code remis par votre atelier pour voir le statut, la date de livraison et le reste à payer.',
     'q' => 'Nom, atelier ou spécialité',
     'q_placeholder' => 'Ex. caftan, djellaba…',
     'city' => 'Ville',

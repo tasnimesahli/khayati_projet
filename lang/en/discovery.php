@@ -25,7 +25,7 @@ return [
     'why_3_title' => 'Marketplace + workshop',
     'why_3_text' => 'Discovery for clients, client cards and orders for tailors.',
     'tracking_title' => 'Have a tracking code?',
-    'tracking_text' => 'Public tracking by code arrives in Stage 6. Until then, contact your workshop directly from its profile.',
+    'tracking_text' => 'Enter the code your workshop gave you to see the status, delivery date, and balance due.',
     'q' => 'Name, workshop or specialty',
     'q_placeholder' => 'E.g. caftan, djellaba…',
     'city' => 'City',

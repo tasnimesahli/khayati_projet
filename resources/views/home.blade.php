@@ -71,7 +71,11 @@
             <h3 class="font-display text-2xl">{{ __('discovery.tracking_title') }}</h3>
             <p class="mt-1 opacity-80">{{ __('discovery.tracking_text') }}</p>
         </div>
-        <a href="{{ route('tailors.index') }}" class="btn-primary sm:ms-auto shrink-0">{{ __('discovery.explore') }}</a>
+        <form method="GET" action="{{ route('tracking.show') }}" class="flex w-full gap-2 sm:ms-auto sm:w-auto" role="search">
+            <label class="sr-only" for="home-tracking-code">{{ __('tracking.code') }}</label>
+            <input id="home-tracking-code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ __('tracking.code_placeholder') }}" class="field uppercase tracking-widest" dir="ltr">
+            <button type="submit" class="btn-primary shrink-0">{{ __('tracking.submit') }}</button>
+        </form>
     </div>
 </section>
 @endsection

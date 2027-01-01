@@ -12,6 +12,7 @@
             <a href="{{ route('home') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_home') }}</a>
             <a href="{{ route('tailors.index') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_explore') }}</a>
             <a href="{{ route('tailors.search') }}" class="hidden lg:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_search') }}</a>
+            <a href="{{ route('tracking.show') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_track') }}</a>
             @auth
                 <a href="{{ route('requests.index') }}" class="hidden md:inline hover:text-clay">{{ __('marketplace.nav_requests') }}</a>
                 @if (auth()->user()->isClient())
