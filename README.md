@@ -1,182 +1,143 @@
+<p align="center">
+  <img src="public/images/khayati-logo.svg" alt="Khayati — خياطي" width="220">
+</p>
+
 # Khayati — خياطي
 
-**Khayati** is a Moroccan platform that connects **clients** with **tailors**
-(khayatin). A client discovers a tailor, sends a complete tailoring request
-with measurements, and follows the resulting order by tracking code. A tailor
-manages an atelier: requests, CRM client cards, orders, publications, and
-reviews — all in one place.
+**Khayati** est une plateforme marocaine qui met en relation les **clients**
+avec les **tailleurs** (khayatin). Le client découvre un tailleur, lui envoie
+une demande complète avec ses mesures, puis suit sa commande grâce à un code
+de suivi. Le tailleur gère son atelier au même endroit : demandes, fiches
+clients, commandes, publications et avis.
 
-The platform unites the two original Khayati product models:
+La plateforme réunit les deux modèles d'origine du projet :
 
-- **Marketplace** — client + tailor accounts, tailor discovery, public
-  Instagram-style tailor profiles, requests, verified reviews, WhatsApp/call.
-- **Workshop / CRM** — tailor dashboard (Atelier), client measurement cards,
-  orders/commandes with codes and balances, public order tracking by code.
+- **Marketplace** — comptes clients et tailleurs, découverte de tailleurs,
+  profils publics de tailleurs au style Instagram, demandes, avis vérifiés,
+  contact WhatsApp / appel.
+- **Atelier / CRM** — tableau de bord du tailleur, fiches clients avec
+  mesures, commandes avec codes et soldes, suivi public de commande par code.
 
-Design: **Maison Minimaliste** — bright white/stone, emerald typography,
-saffron as a small accent, clean sans typography, and **The Dress Form** logo
-(a tailor's mannequin in a Moroccan arch). Languages: **French (default)**,
-**Arabic (full RTL)**, and **English**. Dark mode uses the same system
-inverted.
+## Propriétaire du projet
 
-> **Branch note:** this Laravel application lives on the `rebuild/laravel`
-> branch. The legacy project (`back_end/`, `front_end/`, `database/khayati.sql`)
-> is preserved untouched alongside it and remains on `master`. Nothing has
-> been merged into `master`, deployed to production, or imported with real
-> customer data — development uses demo data only.
+Khayati est le projet de **Yassir**, propriétaire de la plateforme. Le dépôt
+est hébergé sur GitHub sous le compte `tasnimesahli`, et l'application Laravel
+vit sur la branche `rebuild/laravel`. Le projet d'origine est conservé
+intact à côté de l'application (`back_end/`, `front_end/`,
+`database/khayati.sql`) et reste sur la branche `master`.
 
-## For clients
+## Historique
 
-- Create an account and land on **Découvrir les tailleurs**.
-- Browse/search tailors with live filters (ville, spécialité, note) directly
-  on the homepage and the Découvrir page — no separate search page.
-- Open a tailor's profile: photo, bio, ville, spécialités, highlights,
-  publications grid, reviews, and contact actions (WhatsApp / call, respecting
-  the tailor's privacy settings).
-- **Send a complete request**: nom, prénom, ville, date souhaitée, téléphone,
-  type de vêtement (caftan, takchita, djellaba, costume, retouches…),
-  description, an optional inspiration photo, and measurements auto-filled
-  from your profile (editable before sending).
-- While the request is **En attente**, edit it freely (**Modifier la demande**)
-  or cancel it (**Annuler la demande**).
-- Keep your measurements (cm) in your profile for future requests.
-- Follow your orders with their tracking codes and statuses; ask for a change
-  on an in-progress order with **Demander une modification**.
-- After delivery, **Laisser un avis** (one verified review per tailor, editable).
+Khayati existait d'abord en deux versions : une **marketplace** reliant
+clients et tailleurs, et un **atelier/CRM** destiné aux tailleurs pour gérer
+leurs clients et leurs commandes. Ces deux versions sont antérieures à la
+reconstruction.
 
-## For tailors
+**La reconstruction Laravel a commencé le 1er janvier 2027**, avec
+l'objectif de réunir les deux modèles en une seule plateforme moderne,
+compléter les fonctionnalités inachevées (avis, publications, langues,
+notifications) et offrir une identité visuelle cohérente : **Maison
+Minimaliste** — fond blanc/stone lumineux, typographie émeraude, safran en
+petit accent, police sans-serif épurée, et le logo **The Dress Form**
+(un mannequin de tailleur dans une arche marocaine).
 
-- Create an account and land directly on your **Atelier** dashboard.
-- Instagram-style public profile with **Modifier le profil** (photo, nom,
-  prénom, nom de l'atelier, @username, ville, spécialités/highlights, bio,
-  téléphone/WhatsApp, adresse) and publications you can add, edit (⋯ →
-  Modifier), delete (⋯ → Supprimer), and reorder.
-- Receive complete client requests in **Demandes**; accept or decline.
-- Dashboard **tables** for Commandes / Clients / Demandes with
-  **Modifier / Supprimer** on every row and **+ Ajouter une commande /
-  + Ajouter un client** actions. Prices in MAD, balance computed automatically.
-- CRM client cards (manual clients badged "Client manuel", account-linked
-  clients badged "Compte lié") with measurement cards; manual linking to a
-  client account only by exact email + explicit confirmation.
-- Settings: Compte, Profil public, Sécurité, Notifications toggles,
-  Préférences (langue, thème), Confidentialité (afficher téléphone / WhatsApp /
-  appel / ville), and Zone dangereuse (account deletion).
+## Pour les clients
 
-## Request → order workflow
+- Découvrir les tailleurs avec un filtrage instantané (ville, spécialité,
+  note), directement sur la page d'accueil et la page Découvrir.
+- Consulter le profil d'un tailleur : photo, bio, ville, spécialités,
+  publications, avis, et contact WhatsApp / appel selon ses réglages de
+  confidentialité.
+- Envoyer une **demande complète** : nom, prénom, ville, date souhaitée,
+  téléphone, type de vêtement (caftan, takchita, djellaba, costume,
+  retouches…), description, photo d'inspiration optionnelle, et mesures
+  pré-remplies depuis le profil (modifiables avant l'envoi).
+- Tant que la demande est **En attente**, la modifier librement ou l'annuler.
+- Conserver ses mesures (en cm) dans son profil pour les prochaines demandes.
+- Suivre ses commandes par code de suivi et demander une modification sur une
+  commande en cours.
+- Après livraison, laisser un **avis vérifié** (un par tailleur, modifiable).
 
-1. The client sends the complete request form to a chosen tailor.
-2. The tailor is notified in-app and sees everything the client submitted.
-3. **Accept** creates the order automatically in the tailor's dashboard,
-   pre-filled with the client's identity, phone, ville, garment, description,
-   desired date, and a frozen measurement snapshot. A CRM client card is
-   created or linked, and codes are generated (`KHY-####` order code,
-   `TRK-####-XXXXXX` tracking code, status **À faire**). Accepting twice never
-   creates a duplicate order.
-4. The client receives an in-app notification containing the tracking code and
-   can open the order to see its progress. **Declining** also notifies.
-5. Contact info (nom, prénom, téléphone, ville) stays in sync: if the client
-   updates it, linked CRM cards update and the tailor is notified. Order
-   measurements/description/date stay frozen; changing an in-progress order
-   goes through a modification request the tailor accepts or declines.
+## Pour les tailleurs
 
-## Tracking, notifications, reviews
+- Arriver directement sur le tableau de bord **Atelier** après connexion.
+- Profil public au style Instagram : photo, nom de l'atelier, @username,
+  ville, spécialités, bio, publications à ajouter, modifier (⋯ → Modifier)
+  ou supprimer (⋯ → Supprimer).
+- Recevoir des demandes complètes et les accepter ou les refuser.
+- Gérer **commandes, clients et demandes** dans des tableaux avec actions
+  Modifier / Supprimer sur chaque ligne et boutons d'ajout ; prix en MAD,
+  solde calculé automatiquement.
+- Fiches clients CRM avec mesures : clients manuels (« Client manuel ») et
+  clients liés à un compte (« Compte lié »).
+- Paramètres complets : compte, profil public, sécurité, notifications,
+  préférences (langue, thème), confidentialité et suppression de compte.
 
-- **Public tracking** by code at `/track` (new `TRK-####-XXXXXX` and legacy
-  `TRK-####` codes), privacy-limited (no client identity, contact, or
-  measurements) and rate-limited.
-- **In-app notifications only** (no email/SMS notifications): new / modified /
-  cancelled request, accepted (with tracking code) / declined request, order
-  status updates, modification requests and answers, client info updates, new
-  reviews. Bell icon with unread badge in the navbar for clients and tailors;
-  click a notification to open the relevant page; mark read / mark all read.
-  Notification categories can be toggled in settings.
-- **Verified reviews**: only a client with a delivered order from that tailor
-  can review; one review per client/tailor, editable, shown newest-first in
-  the profile's Avis tab with a "Commande vérifiée" badge; the average rating
-  updates on the profile and in Découvrir.
+## Le parcours demande → commande
 
-## Tech stack
+1. Le client envoie le formulaire de demande complet au tailleur choisi.
+2. Le tailleur est notifié dans l'application et voit tout ce que le client
+   a envoyé.
+3. **L'acceptation crée automatiquement la commande** dans le tableau de
+   bord du tailleur, pré-remplie avec l'identité du client, son téléphone, sa
+   ville, le vêtement, la description, la date souhaitée et une copie figée
+   des mesures. Une fiche client CRM est créée ou liée, et les codes sont
+   générés (`KHY-####` pour la commande, `TRK-####-XXXXXX` pour le suivi,
+   statut **À faire**).
+4. Le client reçoit une notification contenant le **code de suivi** et peut
+   suivre l'avancement de sa commande. Un refus le notifie également.
+5. Les informations de contact (nom, prénom, téléphone, ville) restent
+   synchronisées : si le client les met à jour, la fiche du tailleur suit et
+   il est notifié. Les mesures de la commande restent figées ; changer une
+   commande en cours passe par une demande de modification que le tailleur
+   accepte ou refuse.
 
-- **Laravel 13** (PHP 8.3), MVC: controllers, Eloquent models, Form Requests,
-  policies, service layer, named routes
-- **Blade + Tailwind CSS 4 + Preline UI**, Vite; custom dropdowns everywhere
-  (no native select lists)
-- **MySQL 8 / MariaDB 10.11+** (SQLite works for a quick demo)
-- Database sessions/cache/queue; in-app database notifications
-- FR / AR (RTL) / EN language files with parity tests
+## Suivi, notifications et avis
 
-## Local setup
+- **Suivi public** par code, limité aux informations nécessaires (ni identité
+  du client, ni contact, ni mesures).
+- **Notifications dans l'application uniquement** : nouvelle demande,
+  demande modifiée ou annulée, demande acceptée (avec code de suivi) ou
+  refusée, avancement de commande, demandes de modification et réponses,
+  mise à jour des informations client, nouveaux avis. Cloche avec badge dans
+  la barre de navigation, pour les clients comme pour les tailleurs.
+- **Avis vérifiés** : seul un client ayant reçu sa commande peut évaluer le
+  tailleur ; un avis par client et par tailleur, modifiable, affiché dans
+  l'onglet Avis du profil avec le badge « Commande vérifiée ».
 
-Requirements: PHP 8.3+, Composer 2, Node 20+, MySQL 8 / MariaDB 10.11+
-(or SQLite for a quick demo).
+## Langues et design
 
-```bash
-git clone -b rebuild/laravel https://github.com/tasnimesahli/khayati_projet.git khayati
-cd khayati
-composer install
-cp .env.example .env
-php artisan key:generate
-# Configure DB_* in .env (MySQL/MariaDB), or for SQLite set
-# DB_CONNECTION=sqlite and run: touch database/database.sqlite
-php artisan migrate --seed
-npm install && npm run build
-php artisan storage:link
-php artisan serve
-```
+Français par défaut, **arabe avec RTL complet** et anglais. Le mode sombre
+utilise le même système de couleurs inversé. L'interface suit la direction
+**Maison Minimaliste** sur toutes les pages : un seul point d'entrée
+« Découvrir les tailleurs », barre de navigation adaptée au rôle, profils
+tailleurs modernes et listes déroulantes personnalisées.
 
-Open http://127.0.0.1:8000 — French by default; switch language in the navbar.
-Never commit your `.env`: it holds local secrets and is git-ignored, like
-`vendor/`, `node_modules/`, `public/build/`, storage logs/caches/uploads,
-local databases, and backups.
+## Technologies et outils
 
-## Demo accounts (local only)
+| Domaine | Technologies |
+|---|---|
+| Langage | PHP 8.3 |
+| Framework | Laravel 13 (architecture MVC : contrôleurs, modèles Eloquent, Form Requests, policies, couche services, routes nommées) |
+| Base de données | MySQL / MariaDB |
+| Vues | Blade |
+| Style | Tailwind CSS 4, Preline UI |
+| Front-end | JavaScript, Vite |
+| Notifications | Notifications Laravel en base de données |
+| Versionnement | Git et GitHub |
 
-No demo password is committed. Set a local `DEMO_USER_PASSWORD` value in your
-`.env`, then run `php artisan db:seed --class=DemoSeeder` and log in with that
-password as:
-
-- Tailor: `salma@demo.khayati.test` (or username `salma-atelier`) — lands on the Atelier
-- Client: `nadia@demo.khayati.test` — lands on Découvrir les tailleurs
-
-Demo tracking codes: `TRK-1001-DEMO01` (in progress) and `TRK-1002-DEMO02`
-(delivered, so the demo client can leave a verified review). The seeder
-refuses to run in production.
-
-## Project structure
+## Structure du projet
 
 ```text
-app/            Controllers, models, policies, services, notifications
-config/         Laravel configuration (secrets come from .env only)
-database/       Migrations, factories, seeders (incl. DemoSeeder)
-docs/           Implementation plan, per-stage notes, deployment runbook
-lang/           fr / ar / en translations
-public/         Front controller, Dress Form logo SVGs, favicon
-resources/      Blade views, Tailwind CSS, JavaScript (Preline)
-routes/         Web routes
-tests/          Feature + unit tests (SQLite and MariaDB verified)
-back_end/       Legacy project — preserved untouched (do not edit)
-front_end/      Legacy project — preserved untouched (do not edit)
-database/khayati.sql  Legacy schema dump — preserved untouched
+app/            Contrôleurs, modèles, policies, services, notifications
+config/         Configuration Laravel
+database/       Migrations, factories, seeders
+docs/           Plan d'implémentation et notes par étape
+lang/           Traductions fr / ar / en
+public/         Point d'entrée, logo The Dress Form (SVG), favicon
+resources/      Vues Blade, CSS Tailwind, JavaScript (Preline)
+routes/         Routes web
+back_end/       Projet d'origine — conservé intact
+front_end/      Projet d'origine — conservé intact
+database/khayati.sql  Schéma d'origine — conservé intact
 ```
-
-## Testing
-
-```bash
-php artisan test        # full suite (SQLite in-memory by default)
-npm run build           # production assets
-composer audit
-```
-
-The suite covers auth/landings, discovery, the complete request → order
-workflow (idempotent accept, pending edit/cancel, modification requests,
-contact sync, frozen snapshots), verified reviews, workshop tables/CRM,
-tracking privacy, i18n/RTL parity, notification/privacy preferences, and
-security hardening. It is verified on both SQLite and MariaDB.
-
-## Documentation
-
-- `docs/FINAL_REPORT.md` — stages, decisions, verification, open approvals
-- `docs/STAGE11_DEMO_WORKFLOW.md` — Maison Minimaliste + demo workflow stage
-- `docs/DEPLOYMENT.md` — deployment/cutover runbook (read before deploying)
-- `docs/KHAYATI_FINAL_IMPLEMENTATION_PLAN.md` — approved implementation plan
-- `docs/STAGE1_DATABASE.md` … `docs/STAGE9_HARDENING.md` — per-stage notes
