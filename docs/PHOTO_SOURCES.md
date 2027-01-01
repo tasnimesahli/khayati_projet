@@ -1,74 +1,106 @@
 # Photo sources
 
-Seeded profile and portfolio photos are real photographs from
+Seeded tailor avatars and post photos are Moroccan editorial photographs
+(caftan, takchita, djellaba worn in medina / riad / studio settings) from
 [Pexels](https://www.pexels.com/license/) under the Pexels free license
-(free to use, attribution not required — credited here anyway). They are
-loaded from the Pexels CDN (`images.pexels.com`); no photo binaries are
-stored in this repository. No Pinterest images are used.
+(free to use, attribution not required but appreciated). No Pinterest
+images are used. Photos are loaded from the Pexels CDN
+(`images.pexels.com`); no photo binaries are stored in this repository.
+Replace them with each tailor's own photos before a public launch.
 
-Replace these with each tailor's own photos before any public launch:
-a tailor changes their profile photo and publications from the profile
-page, which uploads real files to storage.
+Main Moroccan series: MAG Photography (Rabat, 304577xx / 14045669),
+Abdelilah Hibat Allah (Morocco, 334xxxxx / 337432xx / 338467xx),
+Zakaria Hanif (143xxxxx / 29036xxx / 29037xxx). Full photographer credit
+for every photo is on its Pexels photo page linked below.
 
-## Tailor profile photos
+## Tailor avatars
 
-| Account | Pexels photo |
-| --- | --- |
-| Salma Bennani | https://www.pexels.com/photo/3984846/ (Gustavo Fring) |
-| Youssef El Amrani | https://www.pexels.com/photo/6764944/ (Tima Miroshnichenko) |
-| Khadija Rami | https://www.pexels.com/photo/6461244/ (Pavel Danilyuk) |
-| Mehdi Alaoui | https://www.pexels.com/photo/3814539/ (Andrea Piacquadio) |
-| Sara Idrissi | https://www.pexels.com/photo/7148018/ (Michael Burrows) |
-| Omar Benali | https://www.pexels.com/photo/6766387/ (Tima Miroshnichenko) |
-| Fatima Zahra Berrada | https://www.pexels.com/photo/4622208/ (cottonbro studio) |
-| Hicham El Fassi | https://www.pexels.com/photo/33078824/ (Alireza Heidarpour) |
-| Meryem Chraibi | https://www.pexels.com/photo/6461140/ (Pavel Danilyuk) |
-| Soukaina Alaoui | https://www.pexels.com/photo/6358781/ (Anna Tarazevich) |
+- Salma Bennani: https://www.pexels.com/photo/33846702/
+- Youssef El Amrani: https://www.pexels.com/photo/34249126/
+- Khadija Rami: https://www.pexels.com/photo/30457748/
+- Mehdi Alaoui: https://www.pexels.com/photo/34249122/
+- Sara Idrissi: https://www.pexels.com/photo/14342083/
+- Omar Benali: https://www.pexels.com/photo/15654407/
+- Fatima Zahra Berrada: https://www.pexels.com/photo/29037675/
+- Hicham El Fassi: https://www.pexels.com/photo/38002058/
+- Meryem Chraibi: https://www.pexels.com/photo/30457752/
+- Soukaina Alaoui: https://www.pexels.com/photo/33393801/
 
-## Portfolio photos
+## Caftan (medina / studio editorial)
 
-Caftan / takchita / traditional dress:
+- https://www.pexels.com/photo/33437959/
+- https://www.pexels.com/photo/33408992/
+- https://www.pexels.com/photo/33469585/
+- https://www.pexels.com/photo/33495909/
+- https://www.pexels.com/photo/33408993/
+- https://www.pexels.com/photo/30457749/
+- https://www.pexels.com/photo/30457755/
+- https://www.pexels.com/photo/14045669/
+- https://www.pexels.com/photo/33408990/
+- https://www.pexels.com/photo/33408991/
+- https://www.pexels.com/photo/33393744/
+- https://www.pexels.com/photo/33846709/
+- https://www.pexels.com/photo/33846712/
+- https://www.pexels.com/photo/33495911/
+- https://www.pexels.com/photo/33743289/
 
-- https://www.pexels.com/photo/30457746/ (MAG Photography, Rabat)
-- https://www.pexels.com/photo/30457755/ (MAG Photography, Rabat)
-- https://www.pexels.com/photo/33408992/ (Abdelilah Hibat Allah, Morocco)
-- https://www.pexels.com/photo/33743289/ (Abdelilah Hibat Allah, Morocco)
-- https://www.pexels.com/photo/14045669/ (MAG Photography, Rabat)
-- https://www.pexels.com/photo/32102653/ (Đậu Photograph)
-- https://www.pexels.com/photo/28831539/ (Muneeb Malhotra)
-- https://www.pexels.com/photo/36387156/ (Muneeb Malhotra)
-- https://www.pexels.com/photo/36567521/ (Muneeb Malhotra)
+## Takchita / Moroccan bride
 
-Robe / evening dress:
+- https://www.pexels.com/photo/30457743/
+- https://www.pexels.com/photo/30457740/
+- https://www.pexels.com/photo/30457746/
+- https://www.pexels.com/photo/30457751/
+- https://www.pexels.com/photo/30457739/
+- https://www.pexels.com/photo/33243115/
+- https://www.pexels.com/photo/29036785/
+- https://www.pexels.com/photo/20447693/
+- https://www.pexels.com/photo/24784123/
+- https://www.pexels.com/photo/30457744/
+- https://www.pexels.com/photo/36387156/
+- https://www.pexels.com/photo/33846700/
+- https://www.pexels.com/photo/33846701/
 
-- https://www.pexels.com/photo/34326846/ (Eko Agalarov)
-- https://www.pexels.com/photo/33252032/ (Boko Shots)
-- https://www.pexels.com/photo/41771104/ (Chang Anh)
-- https://www.pexels.com/photo/30385813/ (Aymane Hanni, Casablanca)
+## Robe caftan / cérémonie
 
-Djellaba / traditional menswear:
+- https://www.pexels.com/photo/7249434/
+- https://www.pexels.com/photo/7249707/
+- https://www.pexels.com/photo/36567521/
+- https://www.pexels.com/photo/28831539/
+- https://www.pexels.com/photo/30385813/
+- https://www.pexels.com/photo/15751102/
+- https://www.pexels.com/photo/15752064/
+- https://www.pexels.com/photo/33437960/
+- https://www.pexels.com/photo/33743291/
+- https://www.pexels.com/photo/33846705/
+- https://www.pexels.com/photo/33846706/
+- https://www.pexels.com/photo/34800065/
 
-- https://www.pexels.com/photo/30593208/ (Hanane Boukili, Fès)
-- https://www.pexels.com/photo/34033763/ (Salim Da)
-- https://www.pexels.com/photo/30470079/ (Moussa Idrissi, Chefchaouen)
-- https://www.pexels.com/photo/30327241/ (MAG Photography, Rabat)
-- https://www.pexels.com/photo/30874770/ (Achraf Rouad, Morocco)
+## Djellaba (Moroccan men)
 
-Costume / suit tailoring:
+- https://www.pexels.com/photo/34249124/
+- https://www.pexels.com/photo/34249125/
+- https://www.pexels.com/photo/34249123/
+- https://www.pexels.com/photo/38002058/
+- https://www.pexels.com/photo/37945332/
+- https://www.pexels.com/photo/34033763/
+- https://www.pexels.com/photo/30470079/
+- https://www.pexels.com/photo/30327241/
+- https://www.pexels.com/photo/30874770/
+- https://www.pexels.com/photo/31377800/
+- https://www.pexels.com/photo/33408985/
+- https://www.pexels.com/photo/30593208/
 
-- https://www.pexels.com/photo/6764954/ (Tima Miroshnichenko)
-- https://www.pexels.com/photo/6764931/ (Tima Miroshnichenko)
-- https://www.pexels.com/photo/5264899/ (Antoni Shkraba)
-- https://www.pexels.com/photo/6766300/ (Tima Miroshnichenko)
-- https://www.pexels.com/photo/6765654/ (Tima Miroshnichenko)
+## Costume (editorial suits)
 
-Atelier details (sewing, fabrics, threads):
+- https://www.pexels.com/photo/7518927/
+- https://www.pexels.com/photo/15654407/
+- https://www.pexels.com/photo/4963419/
+- https://www.pexels.com/photo/32478287/
+- https://www.pexels.com/photo/37148294/
+- https://www.pexels.com/photo/10040216/
 
-- https://www.pexels.com/photo/6461156/ (Pavel Danilyuk)
-- https://www.pexels.com/photo/5830696/ (Anna Shvets)
-- https://www.pexels.com/photo/7147610/ (Michael Burrows)
-- https://www.pexels.com/photo/30236998/ (Moroccan textiles, Agadir market)
-- https://www.pexels.com/photo/4614218/ (cottonbro studio)
-- https://www.pexels.com/photo/18359544/ (fabric rolls)
-- https://www.pexels.com/photo/6461513/ (Pavel Danilyuk)
-- https://www.pexels.com/photo/10579084/ (patterned fabric rolls)
+## Atelier detail (last carousel photo only)
+
+- https://www.pexels.com/photo/20453561/
+- https://www.pexels.com/photo/33495912/
+- https://www.pexels.com/photo/33495913/

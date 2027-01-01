@@ -61,10 +61,16 @@ class ContentWordingTest extends TestCase
     {
         $this->seed(KhayatiSeeder::class);
 
+        $allowedHost = fn (string $url): bool => str_starts_with($url, 'https://images.pexels.com/photos/')
+            || str_starts_with($url, 'https://images.unsplash.com/');
+        // Moroccan atelier detail shots: allowed only as the last carousel photo.
+        $detailIds = ['20453561', '33495912', '33495913'];
+
         $tailors = \App\Models\User::where('role', \App\Models\User::ROLE_TAILOR)->get();
         $this->assertCount(10, $tailors);
         foreach ($tailors as $tailor) {
-            $this->assertStringStartsWith('https://images.pexels.com/photos/', (string) $tailor->avatar_path, $tailor->email);
+            $this->assertTrue($allowedHost((string) $tailor->avatar_path), $tailor->email);
+            $this->assertStringNotContainsString('pinterest', (string) $tailor->avatar_path);
         }
         $this->assertCount(10, $tailors->pluck('avatar_path')->unique());
 
@@ -72,13 +78,23 @@ class ContentWordingTest extends TestCase
         $this->assertNotEmpty($items);
         $distinct = collect();
         foreach ($items as $item) {
-            $this->assertStringStartsWith('https://images.pexels.com/photos/', $item->image_path, $item->title);
-            foreach ($item->images as $image) {
-                $this->assertStringStartsWith('https://images.pexels.com/photos/', $image->image_path, $item->title);
+            $this->assertTrue($allowedHost($item->image_path), $item->title);
+            foreach ($detailIds as $detailId) {
+                $this->assertStringNotContainsString("/photos/{$detailId}/", $item->image_path, 'Cover must be a garment: '.$item->title);
+            }
+            $images = $item->images->sortBy('sort_order')->values();
+            foreach ($images as $index => $image) {
+                $this->assertTrue($allowedHost($image->image_path), $item->title);
+                $this->assertStringNotContainsString('pinterest', $image->image_path);
+                if ($index < $images->count() - 1) {
+                    foreach ($detailIds as $detailId) {
+                        $this->assertStringNotContainsString("/photos/{$detailId}/", $image->image_path, 'Detail shot only last: '.$item->title);
+                    }
+                }
                 $distinct->push($image->image_path);
             }
         }
-        $this->assertGreaterThanOrEqual(20, $distinct->unique()->count());
+        $this->assertGreaterThanOrEqual(25, $distinct->unique()->count());
         $this->assertSame(0, \App\Models\PortfolioItem::where('image_path', 'like', '%.svg')->count());
     }
 
