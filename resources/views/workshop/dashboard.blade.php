@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', __('demo.atelier'))
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="section-title">{{ __('demo.atelier') }}</h1>

@@ -2,7 +2,7 @@
 @section('title', __('demo.discover_tailors'))
 @section('meta_description', __('discovery.meta_explore'))
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-10 sm:py-14" data-live-filter>
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-14" data-live-filter>
     <h1 class="section-title">{{ __('demo.discover_tailors') }}</h1>
     <p class="mt-3 max-w-2xl text-stone-600 dark:text-stone-300">{{ __('discovery.explore_intro') }}</p>
 

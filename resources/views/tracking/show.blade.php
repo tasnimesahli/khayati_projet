@@ -2,7 +2,7 @@
 @section('title', __('tracking.title'))
 @section('meta_description', __('tracking.meta'))
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
     <h1 class="section-title">{{ __('tracking.title') }}</h1>
     <p class="max-w-2xl text-stone-600 dark:text-stone-300">{{ __('tracking.intro') }}</p>
 

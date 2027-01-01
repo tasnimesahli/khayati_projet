@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', $isTailor ? __('marketplace.requests_received') : __('marketplace.requests_sent'))
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+<section class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
     <h1 class="section-title">{{ $isTailor ? __('marketplace.requests_received') : __('demo.my_requests') }}</h1>
     <p class="mt-3 text-stone-600 dark:text-stone-300">{{ $isTailor ? __('marketplace.requests_intro_received') : __('marketplace.requests_intro_sent') }}</p>
 

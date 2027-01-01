@@ -160,3 +160,11 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
     });
 });
+
+    // Gentle scroll reveal (skipped for reduced-motion users).
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('main section, main .card, [data-filter-card]').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    }

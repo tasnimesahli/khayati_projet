@@ -7,7 +7,7 @@
     <input type="hidden" name="{{ $name }}" value="{{ $selected }}" @if ($filter) data-filter="{{ $filter }}" @endif>
     <button type="button" data-dropdown-button aria-haspopup="listbox" aria-expanded="false"
             @if ($label) aria-labelledby="{{ $id ?? $name }}-label" @endif
-            class="field flex items-center justify-between gap-2 text-start">
+            class="field !rounded-full !py-3 !ps-[22px] flex items-center justify-between gap-2 text-start text-[0.95rem] font-medium">
         <span data-dropdown-label class="truncate">{{ $selectedLabel }}</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="shrink-0 opacity-60"><path d="m6 9 6 6 6-6"/></svg>
     </button>
