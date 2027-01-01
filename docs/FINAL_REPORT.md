@@ -65,8 +65,9 @@ Full SHAs and per-stage docs: `docs/STAGE*.md`,
 - Privacy: public pages never show email or raw phone; tracking never shows
   client name/contact/measurements; unknown tracking codes are generic and
   rate-limited; new tracking codes carry an unguessable suffix.
-- Initial data only; initial passwords are set locally via `SEED_USER_PASSWORD`,
-  never committed. No secrets, `.env`, dumps, or binaries were pushed.
+- Initial data only; each seeded account has its own local-only password
+  (listed in `START_HERE.md`), to be changed before any real deployment.
+  No secrets, `.env`, dumps, or binaries were pushed.
 - Legacy (`back_end/`, `front_end/`, `database/khayati.sql`) and `master`
   untouched; original ZIP untouched. Snapshot pushes were text-only.
 

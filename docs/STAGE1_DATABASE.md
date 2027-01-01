@@ -29,10 +29,9 @@ Payload stores translation keys + params + related type/id + named action route 
 ## Initial data
 `KhayatiSeeder` is idempotent, refuses production, and seeds initial tailors/clients,
 CRM card, order `KHY-1001` (tracking `TRK-1001-KHAY01`), request, review,
-portfolio items, and a sample notification. Initial login password is read from the
-local `SEED_USER_PASSWORD` environment value; when unset, initial accounts receive a
-random unusable password. Set it only in the local `.env` (never commit it), then
-re-run `php artisan db:seed` before Stage 2 login testing.
+portfolio items, and a sample notification. Each seeded account has its own
+local-only password (listed in `START_HERE.md` in the package); these passwords
+must be changed before any real deployment and the seeder refuses production.
 
 ## Legacy importer (skeleton)
 `php artisan khayati:legacy-import repo|zip --file=<json-export> --dry-run`

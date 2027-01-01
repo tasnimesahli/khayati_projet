@@ -4,6 +4,7 @@ namespace Tests\Feature;
 use Database\Seeders\KhayatiSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -53,5 +54,56 @@ class ContentWordingTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'salma@khayati.ma']);
         $this->assertDatabaseHas('users', ['name' => 'Nadia El Fassi', 'email' => 'nadia@khayati.ma']);
         $this->assertDatabaseHas('orders', ['tracking_code' => 'TRK-1001-KHAY01']);
+    }
+
+    /** Every seeded account has its own distinct, working password. */
+    public function test_seeded_accounts_have_distinct_working_passwords(): void
+    {
+        $this->seed(KhayatiSeeder::class);
+
+        $expected = [
+            'salma@khayati.ma' => 'SalmaAtelier2027!',
+            'youssef@khayati.ma' => 'Youssef2027!',
+            'khadija@khayati.ma' => 'Khadija2027!',
+            'mehdi@khayati.ma' => 'MehdiAtelier2027!',
+            'sara@khayati.ma' => 'Sara2027!',
+            'omar-tailor@khayati.ma' => 'OmarTailor2027!',
+            'fatima@khayati.ma' => 'Fatima2027!',
+            'hicham@khayati.ma' => 'Hicham2027!',
+            'meryem@khayati.ma' => 'Meryem2027!',
+            'soukaina@khayati.ma' => 'Soukaina2027!',
+            'nadia@khayati.ma' => 'Nadia2027!',
+            'omar@khayati.ma' => 'OmarClient2027!',
+            'lina@khayati.ma' => 'Lina2027!',
+            'karim@khayati.ma' => 'Karim2027!',
+            'yasmine@khayati.ma' => 'Yasmine2027!',
+            'hamza@khayati.ma' => 'Hamza2027!',
+            'salma.rami@khayati.ma' => 'SalmaRami2027!',
+            'anas@khayati.ma' => 'Anas2027!',
+            'imane@khayati.ma' => 'Imane2027!',
+            'reda@khayati.ma' => 'Reda2027!',
+            'hajar@khayati.ma' => 'Hajar2027!',
+            'sofia@khayati.ma' => 'Sofia2027!',
+            'mehdi.tazi@khayati.ma' => 'MehdiTazi2027!',
+            'nour@khayati.ma' => 'Nour2027!',
+            'bilal@khayati.ma' => 'Bilal2027!',
+        ];
+
+        $this->assertCount(25, $expected);
+        $this->assertCount(25, array_unique($expected));
+
+        foreach ($expected as $email => $password) {
+            $user = \App\Models\User::where('email', $email)->first();
+            $this->assertNotNull($user, $email);
+            $this->assertTrue(Hash::check($password, $user->password), $email);
+        }
+
+        // Same first names must not share a password.
+        $salmaTailor = \App\Models\User::where('email', 'salma@khayati.ma')->first();
+        $this->assertFalse(Hash::check('SalmaRami2027!', $salmaTailor->password));
+        $omarClient = \App\Models\User::where('email', 'omar@khayati.ma')->first();
+        $this->assertFalse(Hash::check('OmarTailor2027!', $omarClient->password));
+        $mehdiClient = \App\Models\User::where('email', 'mehdi.tazi@khayati.ma')->first();
+        $this->assertFalse(Hash::check('MehdiAtelier2027!', $mehdiClient->password));
     }
 }

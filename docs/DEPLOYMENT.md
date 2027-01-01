@@ -39,7 +39,6 @@ Copy `.env.example` and set real values only on the server:
 | `LOG_LEVEL` | `warning` or `error` (not `debug`) |
 | `MAIL_*` | real SMTP/provider — required for password reset (see §6) |
 | `PREVIEW_GATE_ENABLED` | `false` **only** for an approved public launch; keep `true` for any protected staging/preview |
-| `SEED_USER_PASSWORD` | leave empty in production |
 
 Never commit `.env`, database dumps, uploads, or credentials. `.gitignore`
 already excludes them; verify with `git status` before any push.

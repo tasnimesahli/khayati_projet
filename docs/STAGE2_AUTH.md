@@ -28,8 +28,8 @@ Implemented on `rebuild/laravel`:
 ## Initial login (local only)
 
 Initial accounts are created by `KhayatiSeeder` (e.g. `salma@khayati.ma` /
-username `salma-atelier`, `nadia@khayati.ma`). Their password comes
-from the local `SEED_USER_PASSWORD` value in your `.env` (see `.env.example`);
-when unset, seeded accounts get a random unusable password. Set it locally,
-then run `php artisan db:seed --class=KhayatiSeeder`. Never set or commit a real
-password; initial data must never run in production.
+username `salma-atelier`, `nadia@khayati.ma`). Each seeded account has its own
+local-only password (full list in `START_HERE.md` in the package); run
+`php artisan db:seed --class=KhayatiSeeder` to create them. These passwords
+must be changed before any real deployment; initial data must never run in
+production.

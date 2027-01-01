@@ -13,13 +13,11 @@ use App\Models\User;
 use App\Notifications\TailoringRequestReceived;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * Initial Khayati content. Never run against production or migrated real data.
- * Login password comes from the local SEED_USER_PASSWORD env value
- * (the previous env name is still accepted); when unset, accounts get a
- * random unusable password.
+ * Each seeded account has its own local-only password (see START_HERE.md);
+ * these passwords MUST be changed before any real deployment.
  */
 class KhayatiSeeder extends Seeder
 {
@@ -30,26 +28,21 @@ class KhayatiSeeder extends Seeder
             return;
         }
 
-        $seedPassword = env('SEED_USER_PASSWORD') ?: env('DEMO_USER_PASSWORD');
-        $password = $seedPassword
-            ? Hash::make($seedPassword)
-            : Hash::make(Str::random(40));
-
         $tailors = collect([
-            ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@khayati.ma', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'quartier' => 'Quartier Maârif', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
-            ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@khayati.ma', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'quartier' => 'Quartier Agdal', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
-            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
-            ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
-            ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
-            ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
-            ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
-            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
-            ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
-            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
-        ])->values()->map(function (array $data, int $index) use ($password) {
+            ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@khayati.ma', 'password' => 'SalmaAtelier2027!', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'quartier' => 'Quartier Maârif', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
+            ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@khayati.ma', 'password' => 'Youssef2027!', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'quartier' => 'Quartier Agdal', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
+            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'password' => 'Khadija2027!', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
+            ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'password' => 'MehdiAtelier2027!', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
+            ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'password' => 'Sara2027!', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
+            ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'password' => 'OmarTailor2027!', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
+            ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'password' => 'Fatima2027!', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
+            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'password' => 'Hicham2027!', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
+            ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'password' => 'Meryem2027!', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
+            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'password' => 'Soukaina2027!', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
+        ])->values()->map(function (array $data, int $index) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
-                ['name' => $data['name'], 'username' => $data['username'], 'password' => $password,
+                ['name' => $data['name'], 'username' => $data['username'], 'password' => Hash::make($data['password']),
                  'phone' => '+2126000000'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT), 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
             );
             $user->tailorProfile()->updateOrCreate([], [
@@ -64,25 +57,25 @@ class KhayatiSeeder extends Seeder
         });
 
         $clients = collect([
-            ['name' => 'Nadia El Fassi', 'first' => 'Nadia', 'last' => 'El Fassi', 'email' => 'nadia@khayati.ma', 'city' => 'Casablanca', 'address' => 'Quartier Maârif, Casablanca'],
-            ['name' => 'Omar Benjelloun', 'first' => 'Omar', 'last' => 'Benjelloun', 'email' => 'omar@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Agdal, Rabat'],
-            ['name' => 'Lina Amrani', 'first' => 'Lina', 'last' => 'Amrani', 'email' => 'lina@khayati.ma', 'city' => 'Marrakech', 'address' => 'Quartier Guéliz, Marrakech'],
-            ['name' => 'Karim Tazi', 'first' => 'Karim', 'last' => 'Tazi', 'email' => 'karim@khayati.ma', 'city' => 'Fes', 'address' => 'Quartier Atlas, Fes'],
-            ['name' => 'Yasmine El Amrani', 'first' => 'Yasmine', 'last' => 'El Amrani', 'email' => 'yasmine@khayati.ma', 'city' => 'Casablanca', 'address' => 'Quartier Gauthier, Casablanca'],
-            ['name' => 'Hamza Bennis', 'first' => 'Hamza', 'last' => 'Bennis', 'email' => 'hamza@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Souissi, Rabat'],
-            ['name' => 'Salma Rami', 'first' => 'Salma', 'last' => 'Rami', 'email' => 'salma.rami@khayati.ma', 'city' => 'Agadir', 'address' => 'Quartier Talborjt, Agadir'],
-            ['name' => 'Anas El Idrissi', 'first' => 'Anas', 'last' => 'El Idrissi', 'email' => 'anas@khayati.ma', 'city' => 'Tanger', 'address' => 'Quartier Marshan, Tanger'],
-            ['name' => 'Imane Benali', 'first' => 'Imane', 'last' => 'Benali', 'email' => 'imane@khayati.ma', 'city' => 'Marrakech', 'address' => 'Quartier Hivernage, Marrakech'],
-            ['name' => 'Reda Alaoui', 'first' => 'Reda', 'last' => 'Alaoui', 'email' => 'reda@khayati.ma', 'city' => 'Meknes', 'address' => 'Quartier Hamria, Meknes'],
-            ['name' => 'Hajar Berrada', 'first' => 'Hajar', 'last' => 'Berrada', 'email' => 'hajar@khayati.ma', 'city' => 'Oujda', 'address' => 'Quartier Lazaret, Oujda'],
-            ['name' => 'Sofia Chraibi', 'first' => 'Sofia', 'last' => 'Chraibi', 'email' => 'sofia@khayati.ma', 'city' => 'Kenitra', 'address' => 'Quartier Bir Rami, Kenitra'],
-            ['name' => 'Mehdi Tazi', 'first' => 'Mehdi', 'last' => 'Tazi', 'email' => 'mehdi.tazi@khayati.ma', 'city' => 'Mohammedia', 'address' => 'Quartier Alia, Mohammedia'],
-            ['name' => 'Nour El Houda', 'first' => 'Nour', 'last' => 'El Houda', 'email' => 'nour@khayati.ma', 'city' => 'Casablanca', 'address' => 'Quartier Bourgogne, Casablanca'],
-            ['name' => 'Bilal Mansouri', 'first' => 'Bilal', 'last' => 'Mansouri', 'email' => 'bilal@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Hassan, Rabat'],
-        ])->values()->map(function (array $data, int $index) use ($password) {
+            ['name' => 'Nadia El Fassi', 'first' => 'Nadia', 'last' => 'El Fassi', 'email' => 'nadia@khayati.ma', 'password' => 'Nadia2027!', 'city' => 'Casablanca', 'address' => 'Quartier Maârif, Casablanca'],
+            ['name' => 'Omar Benjelloun', 'first' => 'Omar', 'last' => 'Benjelloun', 'email' => 'omar@khayati.ma', 'password' => 'OmarClient2027!', 'city' => 'Rabat', 'address' => 'Quartier Agdal, Rabat'],
+            ['name' => 'Lina Amrani', 'first' => 'Lina', 'last' => 'Amrani', 'email' => 'lina@khayati.ma', 'password' => 'Lina2027!', 'city' => 'Marrakech', 'address' => 'Quartier Guéliz, Marrakech'],
+            ['name' => 'Karim Tazi', 'first' => 'Karim', 'last' => 'Tazi', 'email' => 'karim@khayati.ma', 'password' => 'Karim2027!', 'city' => 'Fes', 'address' => 'Quartier Atlas, Fes'],
+            ['name' => 'Yasmine El Amrani', 'first' => 'Yasmine', 'last' => 'El Amrani', 'email' => 'yasmine@khayati.ma', 'password' => 'Yasmine2027!', 'city' => 'Casablanca', 'address' => 'Quartier Gauthier, Casablanca'],
+            ['name' => 'Hamza Bennis', 'first' => 'Hamza', 'last' => 'Bennis', 'email' => 'hamza@khayati.ma', 'password' => 'Hamza2027!', 'city' => 'Rabat', 'address' => 'Quartier Souissi, Rabat'],
+            ['name' => 'Salma Rami', 'first' => 'Salma', 'last' => 'Rami', 'email' => 'salma.rami@khayati.ma', 'password' => 'SalmaRami2027!', 'city' => 'Agadir', 'address' => 'Quartier Talborjt, Agadir'],
+            ['name' => 'Anas El Idrissi', 'first' => 'Anas', 'last' => 'El Idrissi', 'email' => 'anas@khayati.ma', 'password' => 'Anas2027!', 'city' => 'Tanger', 'address' => 'Quartier Marshan, Tanger'],
+            ['name' => 'Imane Benali', 'first' => 'Imane', 'last' => 'Benali', 'email' => 'imane@khayati.ma', 'password' => 'Imane2027!', 'city' => 'Marrakech', 'address' => 'Quartier Hivernage, Marrakech'],
+            ['name' => 'Reda Alaoui', 'first' => 'Reda', 'last' => 'Alaoui', 'email' => 'reda@khayati.ma', 'password' => 'Reda2027!', 'city' => 'Meknes', 'address' => 'Quartier Hamria, Meknes'],
+            ['name' => 'Hajar Berrada', 'first' => 'Hajar', 'last' => 'Berrada', 'email' => 'hajar@khayati.ma', 'password' => 'Hajar2027!', 'city' => 'Oujda', 'address' => 'Quartier Lazaret, Oujda'],
+            ['name' => 'Sofia Chraibi', 'first' => 'Sofia', 'last' => 'Chraibi', 'email' => 'sofia@khayati.ma', 'password' => 'Sofia2027!', 'city' => 'Kenitra', 'address' => 'Quartier Bir Rami, Kenitra'],
+            ['name' => 'Mehdi Tazi', 'first' => 'Mehdi', 'last' => 'Tazi', 'email' => 'mehdi.tazi@khayati.ma', 'password' => 'MehdiTazi2027!', 'city' => 'Mohammedia', 'address' => 'Quartier Alia, Mohammedia'],
+            ['name' => 'Nour El Houda', 'first' => 'Nour', 'last' => 'El Houda', 'email' => 'nour@khayati.ma', 'password' => 'Nour2027!', 'city' => 'Casablanca', 'address' => 'Quartier Bourgogne, Casablanca'],
+            ['name' => 'Bilal Mansouri', 'first' => 'Bilal', 'last' => 'Mansouri', 'email' => 'bilal@khayati.ma', 'password' => 'Bilal2027!', 'city' => 'Rabat', 'address' => 'Quartier Hassan, Rabat'],
+        ])->values()->map(function (array $data, int $index) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
-                ['name' => $data['name'], 'first_name' => $data['first'], 'last_name' => $data['last'], 'city' => $data['city'], 'password' => $password, 'phone' => '+2126111111'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
+                ['name' => $data['name'], 'first_name' => $data['first'], 'last_name' => $data['last'], 'city' => $data['city'], 'password' => Hash::make($data['password']), 'phone' => '+2126111111'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
                  'role' => User::ROLE_CLIENT, 'locale' => 'fr']
             );
             $user->clientProfile()->updateOrCreate([], ['address' => $data['address'], 'gender' => 'prefer_not_say']);
