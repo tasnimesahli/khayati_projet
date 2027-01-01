@@ -35,17 +35,17 @@
                         <td>{{ $item->desired_date?->translatedFormat('d M Y') ?: '—' }}</td>
                         <td>
                             <div class="flex flex-wrap gap-2">
-                                <a href="{{ route('requests.show', $item) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
+                                <a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
                                 @if (! $isTailor && $item->status === 'pending')
-                                    <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit_request') }}</a>
+                                    <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost btn-sm">{{ __('demo.edit_request') }}</a>
                                     <form method="POST" action="{{ route('requests.cancel', $item) }}"
                                           onsubmit="return confirm(@js(__('demo.cancel_confirm')))">
                                         @csrf
-                                        <button class="btn-danger !px-3 !py-1.5">{{ __('demo.cancel_request') }}</button>
+                                        <button class="btn-danger btn-sm">{{ __('demo.cancel_request') }}</button>
                                     </form>
                                 @endif
                                 @if (! $isTailor && $item->order)
-                                    <a href="{{ route('client.orders.show', $item->order) }}" class="btn-primary !px-3 !py-1.5">{{ $item->order->tracking_code }}</a>
+                                    <a href="{{ route('client.orders.show', $item->order) }}" class="btn-primary btn-sm">{{ $item->order->tracking_code }}</a>
                                 @endif
                             </div>
                         </td>

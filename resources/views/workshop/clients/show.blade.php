@@ -8,8 +8,8 @@
             <h1 class="font-display text-3xl font-bold text-emerald-atelier dark:text-white">{{ $client->name }}</h1>
             <span class="badge">{{ $client->isManual() ? __('demo.manual_client') : __('demo.linked_account') }}</span>
             <div class="ms-auto flex gap-2">
-                <a href="{{ route('clients.edit', $client) }}" class="btn-ghost !py-1.5">{{ __('demo.edit') }}</a>
-                <a href="{{ route('orders.create', ['client' => $client->id]) }}" class="btn-primary !py-1.5">+ {{ __('demo.add_order') }}</a>
+                <a href="{{ route('clients.edit', $client) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
+                <a href="{{ route('orders.create', ['client' => $client->id]) }}" class="btn-primary btn-sm">+ {{ __('demo.add_order') }}</a>
             </div>
         </div>
         <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-2">
@@ -46,11 +46,11 @@
                         <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
                         <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
                         <td><div class="flex gap-2">
-                            <a href="{{ route('orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
-                            <a href="{{ route('orders.edit', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit') }}</a>
+                            <a href="{{ route('orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                            <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                             <form method="POST" action="{{ route('orders.destroy', $order) }}"
                                   onsubmit="return confirm(@js(__('demo.delete_order_confirm')))">
-                                @csrf @method('DELETE')<button class="btn-danger !px-3 !py-1.5">{{ __('demo.delete') }}</button>
+                                @csrf @method('DELETE')<button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                             </form>
                         </div></td>
                     </tr>

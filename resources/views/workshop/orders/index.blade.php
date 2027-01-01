@@ -27,12 +27,12 @@
                             <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
                             <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
                             <td><div class="flex gap-2">
-                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
-                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit') }}</a>
+                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                                 <form method="POST" action="{{ route('orders.destroy', $order) }}"
                                       onsubmit="return confirm(@js(__('demo.delete_order_confirm')))">
                                     @csrf @method('DELETE')
-                                    <button class="btn-danger !px-3 !py-1.5">{{ __('demo.delete') }}</button>
+                                    <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                                 </form>
                             </div></td>
                         </tr>@endforeach</tbody>

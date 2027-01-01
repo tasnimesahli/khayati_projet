@@ -25,12 +25,12 @@
                         <td class="max-w-56 truncate text-stone-500 dark:text-stone-400">{{ collect(['shoulders','chest','waist','hips','sleeves','neck','total_length'])->map(fn ($f) => $client->{$f})->filter()->implode(' · ') ?: '—' }}</td>
                         <td>{{ $client->orders_count }}</td>
                         <td><div class="flex gap-2">
-                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
-                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit') }}</a>
+                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                             <form method="POST" action="{{ route('clients.destroy', $client) }}"
                                   onsubmit="return confirm(@js(__('demo.delete_client_confirm')))">
                                 @csrf @method('DELETE')
-                                <button class="btn-danger !px-3 !py-1.5">{{ __('demo.delete') }}</button>
+                                <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                             </form>
                         </div></td>
                     </tr>

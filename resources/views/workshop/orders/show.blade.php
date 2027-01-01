@@ -9,10 +9,10 @@
             @include('workshop.partials.status-badge', ['status' => $order->status])
             <span class="badge" dir="ltr">{{ $order->tracking_code }}</span>
             <div class="ms-auto flex gap-2">
-                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost !py-1.5">{{ __('demo.edit') }}</a>
+                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                 <form method="POST" action="{{ route('orders.destroy', $order) }}"
                       onsubmit="return confirm(@js(__('demo.delete_order_confirm')))">
-                    @csrf @method('DELETE')<button class="btn-danger !py-1.5">{{ __('demo.delete') }}</button>
+                    @csrf @method('DELETE')<button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                 </form>
             </div>
         </div>
@@ -57,7 +57,7 @@
         <h2 class="mt-8 text-xl font-bold">{{ __('demo.modification_requests') }}</h2>
         <div class="mt-4 space-y-3">
             @foreach ($order->modificationRequests as $modification)
-                <article class="card !p-5 flex flex-wrap items-center gap-4">
+                <article class="card flex flex-wrap items-center gap-4">
                     <div class="min-w-0 flex-1">
                         <p class="font-bold">{{ $modification->client?->name }} · {{ __('demo.status_'.$modification->status) }}</p>
                         <p class="mt-1 text-sm text-stone-600 dark:text-stone-300">{{ $modification->message }}
@@ -66,11 +66,11 @@
                     @if ($modification->status === 'pending')
                         <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                             @csrf @method('PATCH')<input type="hidden" name="decision" value="accepted">
-                            <button class="btn-primary !py-1.5">{{ __('demo.accept') }}</button>
+                            <button class="btn-primary btn-sm">{{ __('demo.accept') }}</button>
                         </form>
                         <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                             @csrf @method('PATCH')<input type="hidden" name="decision" value="declined">
-                            <button class="btn-danger !py-1.5">{{ __('demo.decline') }}</button>
+                            <button class="btn-danger btn-sm">{{ __('demo.decline') }}</button>
                         </form>
                     @endif
                 </article>

@@ -6,7 +6,7 @@
     <div class="flex items-center gap-4">
         <x-user-avatar :user="$user" size="h-16 w-16 text-2xl" :ring="true" />
         <div>
-            <h1 class="section-title !text-3xl">{{ __('demo.settings') }}</h1>
+            <h1 class="section-title">{{ __('demo.settings') }}</h1>
             <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">{{ $user->name }} · {{ __('auth.'.$user->role) }}@if ($user->username) · {{ '@'.$user->username }}@endif</p>
         </div>
     </div>

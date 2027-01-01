@@ -7,8 +7,8 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-3">
                 <h1 class="font-display text-2xl font-bold text-emerald-atelier dark:text-white sm:text-3xl">{{ $user->name }}</h1>
-                <a href="#edit-profile" class="btn-ghost !py-1.5" onclick="document.getElementById('edit-profile').open = true">{{ __('demo.edit_profile') }}</a>
-                <a href="{{ route('settings.index') }}" class="btn-ghost !py-1.5">{{ __('demo.settings') }}</a>
+                <a href="#edit-profile" class="btn-ghost btn-sm" onclick="document.getElementById('edit-profile').open = true">{{ __('demo.edit_profile') }}</a>
+                <a href="{{ route('settings.index') }}" class="btn-ghost btn-sm">{{ __('demo.settings') }}</a>
             </div>
             <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
                 @if ($user->city){{ \App\Support\Cities::label($user->city) }} · @endif<span dir="ltr">{{ $user->phone }}</span>
@@ -62,7 +62,7 @@
             @else
                 <div class="space-y-3">
                     @foreach ($orders as $order)
-                        <article class="card !p-5 flex flex-wrap items-center gap-4">
+                        <article class="card flex flex-wrap items-center gap-4">
                             <div class="min-w-0 flex-1">
                                 <p class="font-bold">{{ $order->clothing_type }} · {{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}</p>
                                 <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">
@@ -70,7 +70,7 @@
                                 </p>
                             </div>
                             <span class="badge">{{ __('demo.order_status_'.$order->status) }}</span>
-                            <a href="{{ route('client.orders.show', $order) }}" class="btn-ghost !py-1.5">{{ __('demo.view') }}</a>
+                            <a href="{{ route('client.orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
                         </article>
                     @endforeach
                 </div>
@@ -84,19 +84,19 @@
             @else
                 <div class="space-y-3">
                     @foreach ($requests as $item)
-                        <article class="card !p-5 flex flex-wrap items-center gap-4">
+                        <article class="card flex flex-wrap items-center gap-4">
                             <div class="min-w-0 flex-1">
                                 <p class="font-bold">{{ $item->garment_type ?: __('demo.garment') }} · {{ $item->tailor?->tailorProfile?->shop_name ?: $item->tailor?->name }}</p>
                                 <p class="mt-1 truncate text-sm text-stone-500 dark:text-stone-400">{{ $item->description }}</p>
                             </div>
                             <span @class(['badge', '!bg-saffron/25' => $item->status === 'pending', '!bg-emerald-atelier !text-white' => $item->status === 'accepted', '!bg-clay/15 !text-clay' => in_array($item->status, ['declined', 'cancelled'])])>{{ __('demo.status_'.$item->status) }}</span>
 @if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('demo.request_modified_badge') }}</span>@endif
-                            <a href="{{ route('requests.show', $item) }}" class="btn-ghost !py-1.5">{{ __('demo.view') }}</a>
+                            <a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
                             @if ($item->status === 'pending')
-                                <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost !py-1.5">{{ __('demo.edit_request') }}</a>
+                                <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost btn-sm">{{ __('demo.edit_request') }}</a>
                                 <form method="POST" action="{{ route('requests.cancel', $item) }}"
                                       onsubmit="return confirm(@js(__('demo.cancel_confirm')))">
-                                    @csrf<button class="btn-danger !py-1.5">{{ __('demo.cancel_request') }}</button>
+                                    @csrf<button class="btn-danger btn-sm">{{ __('demo.cancel_request') }}</button>
                                 </form>
                             @endif
                         </article>

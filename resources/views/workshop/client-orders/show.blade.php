@@ -54,7 +54,7 @@
         <h2 class="mt-8 text-xl font-bold">{{ __('demo.modification_requests') }}</h2>
         <div class="mt-4 space-y-3">
             @foreach ($order->modificationRequests as $modification)
-                <article class="card !p-5">
+                <article class="card">
                     <p class="font-bold">{{ __('demo.status_'.$modification->status) }}
                         <time class="ms-2 text-xs font-normal text-stone-400">{{ $modification->created_at->translatedFormat('d M Y') }}</time></p>
                     <p class="mt-1 text-sm text-stone-600 dark:text-stone-300">{{ $modification->message }}

@@ -6,7 +6,7 @@
     <h1 class="section-title">{{ __('demo.discover_tailors') }}</h1>
     <p class="mt-3 max-w-2xl text-stone-600 dark:text-stone-300">{{ __('discovery.explore_intro') }}</p>
 
-    <div class="mt-8 grid gap-3 rounded-3xl border border-stone-200 bg-stone-soft/60 p-4 dark:border-white/10 dark:bg-white/5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div>
             <label class="label" for="q">{{ __('discovery.q') }}</label>
             <input id="q" data-filter="q" value="{{ $filters['q'] ?? '' }}" placeholder="{{ __('demo.search_placeholder') }}" class="field">
@@ -31,7 +31,7 @@
     <p class="mt-8 text-sm font-semibold text-stone-500 dark:text-stone-400" role="status"
        data-filter-count data-template="{{ trans_choice('demo.results_count', 2, ['count' => ':count']) }}">{{ trans_choice('demo.results_count', $tailors->total(), ['count' => $tailors->total()]) }}</p>
 
-    <div data-filter-grid class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div data-filter-grid class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($tailors as $tailor)
             <x-tailor-card :tailor="$tailor" />
         @endforeach

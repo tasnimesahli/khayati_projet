@@ -45,12 +45,12 @@
                                 <summary class="dropdown-item cursor-pointer list-none">{{ __('demo.edit') }}</summary>
                                 <form method="POST" action="{{ route('portfolio.update', $item) }}" enctype="multipart/form-data" class="space-y-2 p-2">
                                     @csrf @method('PUT')
-                                    <input name="title" maxlength="150" class="field !py-1.5" placeholder="{{ __('demo.publication_title') }}" value="{{ $item->title }}">
-                                    <input name="caption" maxlength="255" class="field !py-1.5" placeholder="{{ __('demo.publication_caption') }}" value="{{ $item->caption }}">
-                                    <textarea name="description" rows="2" class="field !py-1.5" placeholder="{{ __('demo.description') }}">{{ $item->description }}</textarea>
-                                    <input type="number" min="0" name="sort_order" class="field !py-1.5" dir="ltr" value="{{ $item->sort_order }}" aria-label="{{ __('demo.sort_order') }}">
-                                    <input type="file" name="image" accept="image/*" class="field !py-1.5">
-                                    <button class="btn-primary w-full !py-1.5">{{ __('demo.save') }}</button>
+                                    <input name="title" maxlength="150" class="field" placeholder="{{ __('demo.publication_title') }}" value="{{ $item->title }}">
+                                    <input name="caption" maxlength="255" class="field" placeholder="{{ __('demo.publication_caption') }}" value="{{ $item->caption }}">
+                                    <textarea name="description" rows="2" class="field" placeholder="{{ __('demo.description') }}">{{ $item->description }}</textarea>
+                                    <input type="number" min="0" name="sort_order" class="field" dir="ltr" value="{{ $item->sort_order }}" aria-label="{{ __('demo.sort_order') }}">
+                                    <input type="file" name="image" accept="image/*" class="field">
+                                    <button class="btn-primary w-full">{{ __('demo.save') }}</button>
                                 </form>
                             </details>
                             <form method="POST" action="{{ route('portfolio.destroy', $item) }}"

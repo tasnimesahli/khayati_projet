@@ -22,7 +22,7 @@
             ['revenue', \App\Support\Format::money($stats['revenue'])],
             ['balance', \App\Support\Format::money($stats['outstanding'])],
         ] as [$label, $value])
-            <div class="card !p-4 text-center">
+            <div class="card text-center">
                 <dd class="text-xl font-bold text-emerald-atelier dark:text-white" dir="ltr">{{ $value }}</dd>
                 <dt class="mt-1 text-xs font-semibold text-stone-500 dark:text-stone-400">{{ __('demo.'.$label) }}</dt>
             </div>
@@ -33,7 +33,7 @@
         <h2 class="mt-10 text-xl font-bold">{{ __('demo.modification_requests') }}</h2>
         <div class="mt-4 space-y-3">
             @foreach ($pendingModifications as $modification)
-                <article class="card !p-5 flex flex-wrap items-center gap-4">
+                <article class="card flex flex-wrap items-center gap-4">
                     <div class="min-w-0 flex-1">
                         <p class="font-bold">{{ $modification->client?->name }} · <span dir="ltr">{{ $modification->order?->order_code }}</span></p>
                         <p class="mt-1 text-sm text-stone-600 dark:text-stone-300">{{ $modification->message }}
@@ -41,11 +41,11 @@
                     </div>
                     <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                         @csrf @method('PATCH')<input type="hidden" name="decision" value="accepted">
-                        <button class="btn-primary !py-1.5">{{ __('demo.accept') }}</button>
+                        <button class="btn-primary btn-sm">{{ __('demo.accept') }}</button>
                     </form>
                     <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                         @csrf @method('PATCH')<input type="hidden" name="decision" value="declined">
-                        <button class="btn-danger !py-1.5">{{ __('demo.decline') }}</button>
+                        <button class="btn-danger btn-sm">{{ __('demo.decline') }}</button>
                     </form>
                 </article>
             @endforeach
@@ -77,12 +77,12 @@
                             <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
                             <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
                             <td><div class="flex gap-2">
-                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
-                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit') }}</a>
+                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                                 <form method="POST" action="{{ route('orders.destroy', $order) }}"
                                       onsubmit="return confirm(@js(__('demo.delete_order_confirm')))">
                                     @csrf @method('DELETE')
-                                    <button class="btn-danger !px-3 !py-1.5">{{ __('demo.delete') }}</button>
+                                    <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                                 </form>
                             </div></td>
                         </tr>@endforeach</tbody>
@@ -113,12 +113,12 @@
                         <td class="max-w-56 truncate text-stone-500 dark:text-stone-400">{{ collect(['shoulders','chest','waist','hips','sleeves','neck','total_length'])->map(fn ($f) => $client->{$f})->filter()->implode(' · ') ?: '—' }}</td>
                         <td>{{ $client->orders_count }}</td>
                         <td><div class="flex gap-2">
-                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
-                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.edit') }}</a>
+                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
                             <form method="POST" action="{{ route('clients.destroy', $client) }}"
                                   onsubmit="return confirm(@js(__('demo.delete_client_confirm')))">
                                 @csrf @method('DELETE')
-                                <button class="btn-danger !px-3 !py-1.5">{{ __('demo.delete') }}</button>
+                                <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
                             </form>
                         </div></td>
                     </tr>
@@ -149,7 +149,7 @@
                         <td><span class="badge">{{ __('demo.status_'.$item->status) }}</span>
                             @if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('demo.request_modified_badge') }}</span>@endif</td>
                         <td>{{ $item->desired_date?->translatedFormat('d M Y') ?: '—' }}</td>
-                        <td><a href="{{ route('requests.show', $item) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a></td>
+                        <td><a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a></td>
                     </tr>
                 @endforeach
                 </tbody>

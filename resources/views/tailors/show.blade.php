@@ -17,7 +17,7 @@
             <div class="flex flex-wrap items-center gap-3">
                 <h1 class="font-display text-2xl font-bold text-emerald-atelier dark:text-white sm:text-3xl">{{ $tailor->username ? '@'.$tailor->username : ($profile->shop_name ?: $tailor->name) }}</h1>
                 @if ($isOwner)
-                    <a href="#edit-profile" class="btn-ghost !py-1.5" onclick="document.getElementById('edit-profile').open = true">{{ __('demo.edit_profile') }}</a>
+                    <a href="#edit-profile" class="btn-ghost btn-sm" onclick="document.getElementById('edit-profile').open = true">{{ __('demo.edit_profile') }}</a>
                     <a href="{{ route('settings.index') }}" class="rounded-full p-2 text-stone-500 hover:bg-stone-soft dark:hover:bg-white/10" aria-label="{{ __('demo.settings') }}">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
                     </a>
@@ -176,11 +176,11 @@
                                             <summary class="dropdown-item cursor-pointer list-none">{{ __('demo.edit') }}</summary>
                                             <form method="POST" action="{{ route('portfolio.update', $item) }}" enctype="multipart/form-data" class="space-y-2 p-2">
                                                 @csrf @method('PUT')
-                                                <input name="title" maxlength="150" class="field !py-1.5" placeholder="{{ __('demo.publication_title') }}" value="{{ $item->title }}">
-                                                <input name="caption" maxlength="255" class="field !py-1.5" placeholder="{{ __('demo.publication_caption') }}" value="{{ $item->caption }}">
-                                                <input type="file" name="image" accept="image/*" class="field !py-1.5">
+                                                <input name="title" maxlength="150" class="field" placeholder="{{ __('demo.publication_title') }}" value="{{ $item->title }}">
+                                                <input name="caption" maxlength="255" class="field" placeholder="{{ __('demo.publication_caption') }}" value="{{ $item->caption }}">
+                                                <input type="file" name="image" accept="image/*" class="field">
                                                 <input type="hidden" name="sort_order" value="{{ $item->sort_order }}">
-                                                <button class="btn-primary w-full !py-1.5">{{ __('demo.save') }}</button>
+                                                <button class="btn-primary w-full">{{ __('demo.save') }}</button>
                                             </form>
                                         </details>
                                         <form method="POST" action="{{ route('portfolio.destroy', $item) }}"
