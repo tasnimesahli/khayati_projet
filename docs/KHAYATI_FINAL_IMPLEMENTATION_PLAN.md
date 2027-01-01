@@ -1,7 +1,7 @@
 # Khayati — Final Pre-Implementation Plan (Laravel Union Scope)
 
 - **Date:** 2027-01-01
-- **Status:** Approved by Yassir on 2027-01-01 with decisions: protected-tunnel preview (Option B, demo data only, not production), default language French with Arabic/French/English switcher, email verification not enforced in v1, demo data only for now (no real customer import), in-app notifications included in v1 (no email/SMS), other optional features excluded. Stage 0 implementation authorized.
+- **Status:** Approved by Tasnime on 2027-01-01 with decisions: protected-tunnel preview (Option B, demo data only, not production), default language French with Arabic/French/English switcher, email verification not enforced in v1, demo data only for now (no real customer import), in-app notifications included in v1 (no email/SMS), other optional features excluded. Stage 0 implementation authorized.
 - **Repository:** `tasnimesahli/khayati_projet`; work branch `rebuild/laravel` (from `master` @ `bdbd080`); `master` will not be modified.
 - **Sources audited:** GitHub repo (workshop/CRM model) and `projet_khayativ1.zip` (marketplace model). See `KHAYATI_REPOSITORY_AUDIT.md`.
 - **Approved and preserved:** Union Scope (Marketplace + Workshop/CRM), Atelier Moderne visual identity, The Dress Form logo, legacy project untouched until the new app is fully tested and removal is explicitly approved.
@@ -36,7 +36,7 @@ Khayati is one Laravel application combining both existing product models:
 | CRM client | **No account** | A measurement card a tailor creates about a customer (`tailor_clients`). Not a login. Optionally linkable to a client account later (decision D2). |
 | Tracking visitor | No | Anyone holding a tracking code; sees the privacy-limited tracking view (decision D4). |
 
-**Explicitly excluded unless Yassir approves them as new scope:** admin panel/role, internal chat/messaging (original spec says WhatsApp only), online payments, AI features (`ai_image_path` is preserved as a column only).
+**Explicitly excluded unless Tasnime approves them as new scope:** admin panel/role, internal chat/messaging (original spec says WhatsApp only), online payments, AI features (`ai_image_path` is preserved as a column only).
 
 ---
 
@@ -336,7 +336,7 @@ Enforced server-side with `auth`/`guest` middleware, role middleware (`role:clie
 | `legacy_import_map` (staging) | Verifiable, re-runnable dual-source migration. |
 | Security baseline: CSRF, login/tracking throttling, hashed reset tokens, escaped output, upload validation | Both legacy versions lack these. |
 
-**B. Optional new features — only with Yassir's explicit approval** (not in this plan's scope):
+**B. Optional new features — only with Tasnime's explicit approval** (not in this plan's scope):
 
 | Recommendation | Benefit / impact |
 |---|---|
@@ -424,7 +424,7 @@ Tailors landing after login go to `dashboard`; clients to `tailors.index` (explo
 
 ## 7. Data migration plan
 
-**Open question (D8):** which dataset is real — a live MySQL dump Yassir provides, the repo seed, the ZIP seed, or demo-only? Implementation can proceed with demo seeders; **real-data migration cannot be finalized until D8 is answered.** Demo accounts with documented shared passwords are never migrated as usable production logins.
+**Open question (D8):** which dataset is real — a live MySQL dump Tasnime provides, the repo seed, the ZIP seed, or demo-only? Implementation can proceed with demo seeders; **real-data migration cannot be finalized until D8 is answered.** Demo accounts with documented shared passwords are never migrated as usable production logins.
 
 Rules for whichever source(s) are confirmed:
 
@@ -442,7 +442,7 @@ Rules for whichever source(s) are confirmed:
 ## 8. GitHub and repository layout plan
 
 - Work only on `rebuild/laravel`. `master` is never modified, merged into, or deleted. No force-push. No branch deletion.
-- **Layout (D11 recommendation):** Laravel application at repository root, coexisting with legacy `back_end/`, `front_end/`, `database/` during the rebuild. Legacy folders are removed only in a later cleanup that Yassir explicitly approves after testing. Note: the Laravel `database/` folder name collides with the legacy `database/khayati.sql`; the legacy SQL file is preserved during coexistence (Laravel migrations live in `database/migrations/`), and the collision is resolved explicitly in the approved cleanup, never by silent overwrite.
+- **Layout (D11 recommendation):** Laravel application at repository root, coexisting with legacy `back_end/`, `front_end/`, `database/` during the rebuild. Legacy folders are removed only in a later cleanup that Tasnime explicitly approves after testing. Note: the Laravel `database/` folder name collides with the legacy `database/khayati.sql`; the legacy SQL file is preserved during coexistence (Laravel migrations live in `database/migrations/`), and the collision is resolved explicitly in the approved cleanup, never by silent overwrite.
 - **Push mechanics:** the GitHub connector pushes UTF-8 text snapshots in single commits — no file deletions, no binary files. Consequences: logo and icons ship as SVG; no PNG/JPG assets are committed (demo images are seeded/referenced, not pushed); each stage's file set is selected explicitly and verified against the branch head before pushing; divergence stops the push for reconciliation.
 - **First commit is `.gitignore`** (`.env*` except `.env.example`, `vendor/`, `node_modules/`, storage uploads/logs, DB dumps/backups, sync metadata, IDE files) before any Laravel files, so secrets can never slip in.
 - Each stage: implement → test → one clear commit → push → verify branch head → report SHA + push status + preview checkpoint. No merge to `master` without explicit approval.
@@ -473,19 +473,19 @@ No merge to `master`, production deployment, or legacy deletion is part of these
 
 **Verified environment facts:** the development VM runs Ubuntu 24.04 with Node 24 present; PHP, Composer, and MySQL are not yet installed, but root/apt access and internet are available, so PHP/Composer plus MySQL/MariaDB (or SQLite for demo) can be installed and configured during Stage 0 after plan approval. Laravel can run inside the VM with `artisan serve` + Vite; code changes appear on browser refresh, and Vite HMR updates CSS/JS assets live. Muse can test navigation, forms, authentication, and dashboards locally via automated tests and screenshots.
 
-**Honest limitation:** no documented built-in public URL or port-forwarding exists for a Laravel server running in this VM. There is currently **no preview URL**, and no application code exists yet (per instruction, code starts only after this plan is approved). Giving Yassir a browser-accessible URL requires one of:
+**Honest limitation:** no documented built-in public URL or port-forwarding exists for a Laravel server running in this VM. There is currently **no preview URL**, and no application code exists yet (per instruction, code starts only after this plan is approved). Giving Tasnime a browser-accessible URL requires one of:
 
 | Option | What it gives | Trade-offs | Approval needed |
 |---|---|---|---|
-| **A. Screenshots/recordings + test reports in chat (recommended to start)** | Visual progress after every stage, fully private, zero exposure | Yassir cannot click through personally | None beyond plan approval |
-| **B. Temporary access-protected tunnel** | Real browser URL Yassir can open and test (forms, auth, dashboards) | URL is reachable from the internet unless protected; must use demo data only, strong basic-auth/password gate and IP restrictions where the tunnel supports them, short-lived links rotated per stage, server stopped when not testing | **Explicit approval** for the tunnel service and exposure |
+| **A. Screenshots/recordings + test reports in chat (recommended to start)** | Visual progress after every stage, fully private, zero exposure | Tasnime cannot click through personally | None beyond plan approval |
+| **B. Temporary access-protected tunnel** | Real browser URL Tasnime can open and test (forms, auth, dashboards) | URL is reachable from the internet unless protected; must use demo data only, strong basic-auth/password gate and IP restrictions where the tunnel supports them, short-lived links rotated per stage, server stopped when not testing | **Explicit approval** for the tunnel service and exposure |
 | **C. Staging deployment** (e.g. a hosting account) | Stable shareable URL, closest to production | Needs an account/service, credentials handling, ongoing cost/effort; still demo data only, not production | **Explicit approval** + account choice |
 
-**Recommendation:** start with Option A from Stage 0 (screenshots of every stage in EN/FR/AR, light/dark, mobile/desktop + test results + commit SHA). If Yassir wants hands-on testing, approve Option B with the protections above; the preview then runs on demo data only, is kept separate from GitHub pushes (pushing code never deploys), and is never treated as production or public launch.
+**Recommendation:** start with Option A from Stage 0 (screenshots of every stage in EN/FR/AR, light/dark, mobile/desktop + test results + commit SHA). If Tasnime wants hands-on testing, approve Option B with the protections above; the preview then runs on demo data only, is kept separate from GitHub pushes (pushing code never deploys), and is never treated as production or public launch.
 
 **Persistence caveats:** a dev server process does not survive VM restarts/deployments by itself; Stage 0 will include a restart script (and, if approved, a supervised service) so the preview can be brought back with one step. The demo database and uploaded demo files will live in the persistent workspace so data survives restarts. Secrets stay in a local `.env` that is git-ignored and never shown in chat or commits.
 
-Answers to Yassir's five questions: (1) Yes, Laravel can run on a live dev server inside the VM after Stage 0 setup. (2) A browser-accessible URL for Yassir is possible only via Option B or C, with explicit approval. (3) Yes — refresh shows code changes; Vite HMR updates assets automatically. (4) Yes — navigation, forms, auth, and dashboards are testable, by Muse locally and by Yassir personally under Option B/C. (5) The server can be kept running during implementation sessions, with the restart caveat above.
+Answers to Tasnime's five questions: (1) Yes, Laravel can run on a live dev server inside the VM after Stage 0 setup. (2) A browser-accessible URL for Tasnime is possible only via Option B or C, with explicit approval. (3) Yes — refresh shows code changes; Vite HMR updates assets automatically. (4) Yes — navigation, forms, auth, and dashboards are testable, by Muse locally and by Tasnime personally under Option B/C. (5) The server can be kept running during implementation sessions, with the restart caveat above.
 
 ---
 
@@ -505,14 +505,14 @@ Answers to Yassir's five questions: (1) Yes, Laravel can run on a live dev serve
 - D10 In-app notifications included in v1 (approved addition); no email/SMS. `ai_image_path` preserved as column only.
 - D11 Laravel at repo root coexisting with legacy folders; cleanup later only with approval.
 
-**Still needing Yassir's answer (can be given with plan approval or later where noted):**
+**Still needing Tasnime's answer (can be given with plan approval or later where noted):**
 
 1. **D8 real data source — decided for now:** demo data only; no real customer data import. Revisit before any Stage 8 migration/cutover.
 2. **Preview option — decided:** B, temporary protected tunnel, demo data only, access-protected, not production/public launch.
 3. **Default language — decided:** French, with Arabic/French/English switcher.
 4. **Email verification — decided:** column included, not enforced in v1.
 5. **Optional features (§3.3B) — decided:** in-app notifications approved for v1; all other optional features deferred.
-6. Minor technical defaults Muse will apply unless Yassir objects: password minimum 8; upload types jpeg/png/webp (gif dropped); avatar 2 MB / portfolio 4 MB limits.
+6. Minor technical defaults Muse will apply unless Tasnime objects: password minimum 8; upload types jpeg/png/webp (gif dropped); avatar 2 MB / portfolio 4 MB limits.
 
 ## 12. Approval checklist
 

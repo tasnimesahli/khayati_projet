@@ -1,7 +1,7 @@
 # Khayati — Final Rebuild Report (Stage 10)
 
 The Laravel rebuild is complete on branch `rebuild/laravel` and ready for
-Yassir's review. **Nothing has been merged into `master`, deployed to
+Tasnime's review. **Nothing has been merged into `master`, deployed to
 production, or imported with real data.** Legacy files and the original ZIP
 are preserved untouched.
 
@@ -79,13 +79,13 @@ Full SHAs and per-stage docs: `docs/STAGE*.md`,
   (403) and must be re-run from a normal network before launch
   (build-time dependencies only). Full CSP/HSTS/secure-cookie are deployment
   steps in `docs/DEPLOYMENT.md`. No visual screenshot pass was possible in
-  the workspace (no headless browser); Yassir's local run is the visual check.
+  the workspace (no headless browser); Tasnime's local run is the visual check.
 
 ## How to run locally
 
 See `README.md`. Demo tracking code: `TRK-1001-DEMO01`.
 
-## Open approvals (Yassir decides; nothing proceeds without them)
+## Open approvals (Tasnime decides; nothing proceeds without them)
 
 1. **Merge** `rebuild/laravel` into `master` (or keep developing on the branch).
 2. **Legacy removal**: fate of `back_end/`, `front_end/`,

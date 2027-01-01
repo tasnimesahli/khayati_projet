@@ -1,9 +1,9 @@
 # Stage 8 — Verified legacy data importer
 
 Stage 8 completes the migration tooling for both legacy Khayati schemas. It
-was developed and tested with **synthetic fixtures only**. Yassir's current
+was developed and tested with **synthetic fixtures only**. Tasnime's current
 decision remains demo data only: **no real customer data has been imported,
-and a real import still requires Yassir to identify/approve the source data
+and a real import still requires Tasnime to identify/approve the source data
 and the cutover window.** Database dumps, backups, password hashes from a
 real system, and sensitive data must never be committed to GitHub.
 
@@ -176,7 +176,7 @@ the migration records outside GitHub if it describes real data.
 
 ## Real-data runbook (requires separate approval)
 
-Do not run this section until Yassir provides/approves the real source and
+Do not run this section until Tasnime provides/approves the real source and
 explicitly approves staging import and, later, cutover.
 
 1. **Identify the source of truth.** Confirm whether repo, ZIP, both, or a

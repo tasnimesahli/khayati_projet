@@ -20,7 +20,7 @@ La plateforme réunit les deux modèles d'origine du projet :
 
 ## Propriétaire du projet
 
-Khayati est le projet de **Yassir**, propriétaire de la plateforme. Le dépôt
+Khayati est le projet de **Tasnime**, propriétaire de la plateforme. Le dépôt
 est hébergé sur GitHub sous le compte `tasnimesahli`, et l'application Laravel
 vit sur la branche `rebuild/laravel`. Le projet d'origine est conservé
 intact à côté de l'application (`back_end/`, `front_end/`,

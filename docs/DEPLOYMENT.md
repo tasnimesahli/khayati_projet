@@ -2,7 +2,7 @@
 
 Status: **cutover readiness only.** Nothing in this document authorizes a
 production deployment, a merge into `master`, legacy-folder removal, or a real
-data import. Each of those needs Yassir's explicit approval first. The current
+data import. Each of those needs Tasnime's explicit approval first. The current
 branch is `rebuild/laravel`; `master` and the legacy folders
 (`back_end/`, `front_end/`, `database/khayati.sql`) are preserved untouched.
 
@@ -114,7 +114,7 @@ localized to the recipient's stored language.
   requires `--dry-run` review, then explicit `--force`, then
   `khayati:legacy-verify`. See `docs/STAGE8_MIGRATION.md` for the full
   runbook (backup, staging copies, write freeze, verification, rollback).
-- No real customer data has been imported. A real import needs Yassir to
+- No real customer data has been imported. A real import needs Tasnime to
   identify the authoritative source and approve staging import and cutover.
 
 ## 9. Dependency audit
@@ -140,7 +140,7 @@ localized to the recipient's stored language.
 3. If a migration/import caused the issue, restore the pre-release database
    backup and uploads snapshot (see §7) — do not hand-edit production data.
 4. `php artisan up`, then run the smoke checklist (§12).
-5. The legacy app/database remain available until Yassir approves removal,
+5. The legacy app/database remain available until Tasnime approves removal,
    so a full rollback to legacy is possible before cutover.
 
 ## 12. Post-deploy smoke checklist
