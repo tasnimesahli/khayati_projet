@@ -17,34 +17,34 @@
             <div class="flex flex-wrap items-center gap-3">
                 <h1 class="font-display text-2xl font-bold text-emerald-atelier dark:text-white sm:text-3xl">{{ $tailor->username ? '@'.$tailor->username : ($profile->shop_name ?: $tailor->name) }}</h1>
                 @if ($isOwner)
-                    <a href="#edit-profile" class="btn-ghost btn-sm" onclick="document.getElementById('edit-profile').open = true">{{ __('demo.edit_profile') }}</a>
+                    <button type="button" data-open-modal="edit-profile-modal" class="btn-ghost btn-sm">{{ __('demo.edit_profile') }}</button>
                     <a href="{{ route('settings.index') }}" class="rounded-full p-2 text-stone-500 hover:bg-stone-soft dark:hover:bg-white/10" aria-label="{{ __('demo.settings') }}">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
                     </a>
                 @endif
             </div>
             <dl class="mt-4 flex gap-8 text-center sm:gap-12">
-                <div><dt class="sr-only">{{ __('demo.pieces') }}</dt><dd class="text-lg font-bold">{{ $portfolio->count() }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.pieces') }}</dd></div>
-                <div><dt class="sr-only">{{ __('demo.reviews_stat') }}</dt><dd class="text-lg font-bold">{{ $profile->reviews_count }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.reviews_stat') }}</dd></div>
-                <div><dt class="sr-only">{{ __('demo.rating_stat') }}</dt><dd class="text-lg font-bold">{{ $profile->average_rating ? \App\Support\Format::rating($profile->average_rating) : '—' }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.rating_stat') }}</dd></div>
+                <div><dt class="sr-only">{{ __('demo.pieces') }}</dt><dd class="text-lg font-bold text-emerald-atelier dark:text-white">{{ $portfolio->count() }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.pieces') }}</dd></div>
+                <div><dt class="sr-only">{{ __('demo.reviews_stat') }}</dt><dd class="text-lg font-bold text-emerald-atelier dark:text-white">{{ $profile->reviews_count }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.reviews_stat') }}</dd></div>
+                <div><dt class="sr-only">{{ __('demo.rating_stat') }}</dt><dd class="text-lg font-bold text-emerald-atelier dark:text-white">{{ $profile->average_rating ? \App\Support\Format::rating($profile->average_rating) : '—' }}</dd><dd class="text-sm text-stone-500 dark:text-stone-400">{{ __('demo.rating_stat') }}</dd></div>
             </dl>
         </div>
     </div>
 
     <div class="mt-5">
-        <p class="font-bold">{{ $profile->shop_name ?: $tailor->name }}</p>
+        <p class="font-bold text-emerald-atelier dark:text-white">{{ $profile->shop_name ?: $tailor->name }}</p>
         <p class="text-sm text-stone-500 dark:text-stone-400">
             {{ $tailor->name }}
             @if ($tailor->show_city) · {{ \App\Support\Cities::label($profile->city) }}@endif
             @if ($profile->specialty) · {{ $profile->specialty }}@endif
         </p>
-        @if ($profile->bio)<p class="mt-2 max-w-2xl leading-relaxed">{{ $profile->bio }}</p>@endif
+        @if ($profile->bio)<p class="mt-2 max-w-2xl leading-relaxed text-stone-600 dark:text-stone-200">{{ $profile->bio }}</p>@endif
         @if ($highlights->isNotEmpty())
             <ul class="mt-4 flex flex-wrap gap-4" aria-label="{{ __('demo.highlights') }}">
                 @foreach ($highlights as $highlight)
                     <li class="flex w-16 flex-col items-center gap-1.5 text-center">
                         <span class="flex h-14 w-14 items-center justify-center rounded-full border border-stone-300 bg-stone-soft text-sm font-bold text-emerald-atelier dark:border-white/20 dark:bg-white/5 dark:text-saffron">{{ mb_strtoupper(mb_substr($highlight, 0, 1)) }}</span>
-                        <span class="w-full truncate text-xs">{{ $highlight }}</span>
+                        <span class="w-full truncate text-xs font-medium text-stone-600 dark:text-stone-200">{{ $highlight }}</span>
                     </li>
                 @endforeach
             </ul>
@@ -75,13 +75,25 @@
     @endif
 
     @if ($isOwner)
-        <details id="edit-profile" class="card mt-8" @if ($errors->any()) open @endif>
-            <summary class="cursor-pointer list-none font-bold text-emerald-atelier dark:text-white">{{ __('demo.edit_profile') }}</summary>
-            <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
+        <dialog id="edit-profile-modal" class="kh-modal" aria-labelledby="edit-profile-title" @if ($errors->any()) data-open-on-load @endif>
+            <div class="modal-head">
+                <h2 id="edit-profile-title" class="font-display text-xl font-bold">{{ __('demo.edit_profile') }}</h2>
+                <button type="button" data-close-modal class="modal-close" aria-label="{{ __('demo.cancel') }}">×</button>
+            </div>
+            <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="modal-body space-y-4">
                 @csrf @method('PUT')
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="label" for="ep-photo">{{ __('auth.avatar') }}</label>
-                        <input id="ep-photo" type="file" name="avatar" accept="image/*" class="field"></div>
+                    <div data-photo-field><span class="label">{{ __('auth.avatar') }}</span>
+                        <div class="flex items-center gap-4">
+                            <span class="photo-preview photo-preview--avatar shrink-0">
+                                @if ($tailor->avatarUrl())<img data-photo-preview src="{{ $tailor->avatarUrl() }}" alt="{{ $tailor->name }}">@else<span data-photo-empty class="photo-empty">{{ mb_strtoupper(mb_substr($tailor->name, 0, 2)) }}</span><img data-photo-preview alt="" class="hidden">@endif
+                            </span>
+                            <span class="min-w-0">
+                                <label class="btn-ghost btn-sm upload-btn">{{ __('demo.change_photo') }}
+                                    <input id="ep-photo" type="file" name="avatar" accept="image/*" class="sr-only" data-photo-input></label>
+                                <span data-photo-name class="mt-1 block truncate text-sm text-muted dark:text-stone-400"></span>
+                            </span>
+                        </div></div>
                     <div><label class="label" for="ep-username">{{ __('demo.username') }}</label>
                         <input id="ep-username" name="username" maxlength="50" class="field" dir="ltr" value="{{ old('username', $tailor->username) }}"></div>
                     <div><label class="label" for="ep-first">{{ __('demo.first_name') }}</label>
@@ -108,28 +120,10 @@
                 <div><label class="label" for="ep-bio">{{ __('demo.bio') }}</label>
                     <textarea id="ep-bio" name="bio" rows="3" maxlength="2000" class="field">{{ old('bio', $profile->bio) }}</textarea></div>
                 @if ($errors->any())<p class="error">{{ $errors->first() }}</p>@endif
-                <button class="btn-primary">{{ __('demo.save') }}</button>
+                <span class="flex flex-wrap justify-end gap-3"><button type="button" data-close-modal class="btn-ghost">{{ __('demo.cancel') }}</button><button class="btn-primary">{{ __('demo.save') }}</button></span>
             </form>
-        </details>
+        </dialog>
 
-        <details id="add-publication" class="card mt-4">
-            <summary class="cursor-pointer list-none font-bold text-emerald-atelier dark:text-white">+ {{ __('demo.add_publication') }}</summary>
-            <form method="POST" action="{{ route('portfolio.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
-                @csrf
-                <div><label class="label" for="pub-image">{{ __('demo.publication_image') }}</label>
-                    <input id="pub-image" type="file" name="image" accept="image/*" required class="field"></div>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="label" for="pub-title">{{ __('demo.publication_title') }}</label>
-                        <input id="pub-title" name="title" maxlength="150" class="field"></div>
-                    <div><label class="label" for="pub-caption">{{ __('demo.publication_caption') }}</label>
-                        <input id="pub-caption" name="caption" maxlength="255" class="field"></div>
-                </div>
-                <div><label class="label" for="pub-description">{{ __('demo.description') }}</label>
-                    <textarea id="pub-description" name="description" rows="2" class="field"></textarea></div>
-                <input type="hidden" name="sort_order" value="0">
-                <button class="btn-primary">{{ __('demo.add_publication') }}</button>
-            </form>
-        </details>
     @endif
 
     @auth
@@ -153,6 +147,10 @@
             <button type="button" data-tab-button="portfolio" aria-selected="true" class="tab-btn">{{ __('demo.portfolio_tab') }}</button>
             <button type="button" data-tab-button="reviews" aria-selected="false" class="tab-btn">{{ __('demo.reviews_tab') }} ({{ $profile->reviews_count }})</button>
             <button type="button" data-tab-button="info" aria-selected="false" class="tab-btn">{{ __('demo.info_tab') }}</button>
+            @if ($isOwner)
+                <button type="button" data-open-modal="add-publication-modal" class="icon-btn ms-2 self-center"
+                        aria-label="{{ __('demo.add_publication') }}" title="{{ __('demo.add_publication') }}">+</button>
+            @endif
         </div>
 
         <section data-tab-panel="portfolio" class="pt-1">
@@ -172,17 +170,7 @@
                                     <button type="button" data-menu-button aria-label="{{ __('demo.actions') }}"
                                             class="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-lg font-bold leading-none text-white">⋯</button>
                                     <div data-menu-panel class="dropdown-menu end-0 hidden !w-52">
-                                        <details>
-                                            <summary class="dropdown-item cursor-pointer list-none">{{ __('demo.edit') }}</summary>
-                                            <form method="POST" action="{{ route('portfolio.update', $item) }}" enctype="multipart/form-data" class="space-y-2 p-2">
-                                                @csrf @method('PUT')
-                                                <input name="title" maxlength="150" class="field" placeholder="{{ __('demo.publication_title') }}" value="{{ $item->title }}">
-                                                <input name="caption" maxlength="255" class="field" placeholder="{{ __('demo.publication_caption') }}" value="{{ $item->caption }}">
-                                                <input type="file" name="image" accept="image/*" class="field">
-                                                <input type="hidden" name="sort_order" value="{{ $item->sort_order }}">
-                                                <button class="btn-primary w-full">{{ __('demo.save') }}</button>
-                                            </form>
-                                        </details>
+                                        <button type="button" data-open-modal="edit-post-{{ $item->id }}" class="dropdown-item">{{ __('demo.edit') }}</button>
                                         <form method="POST" action="{{ route('portfolio.destroy', $item) }}"
                                               onsubmit="return confirm(@js(__('demo.delete_publication_confirm')))">
                                             @csrf @method('DELETE')
@@ -249,5 +237,8 @@
             </dl>
         </section>
     </div>
+    @if ($isOwner)
+        @include('partials.portfolio-modals', ['items' => $portfolio])
+    @endif
 </section>
 @endsection

@@ -15,7 +15,7 @@
     <script>try{var t=@json(auth()->user()?->theme); if(t==='system'||!t) t=localStorage.getItem('khayati-theme');if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-white text-ink antialiased dark:bg-[#0A1F20] dark:text-stone-100">
+<body class="flex min-h-screen flex-col bg-white text-ink antialiased dark:bg-[#0E1B1A] dark:text-stone-100">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-emerald-atelier focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white">{{ __('app.skip_to_content') }}</a>
     <x-navbar />
     <main id="main-content" tabindex="-1" class="flex-1 outline-none">

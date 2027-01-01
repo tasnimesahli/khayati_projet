@@ -54,7 +54,7 @@
 
     <div class="mt-10 flex items-center justify-between gap-4">
         <h2 class="text-xl font-bold">{{ __('demo.dashboard_orders') }}</h2>
-        <a href="{{ route('orders.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('discovery.view_all') }}</a>
+        <a href="{{ route('orders.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_orders') }}</a>
     </div>
     @if ($ordersTable->isEmpty())
         <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_orders') }}</p>
@@ -92,7 +92,7 @@
 
     <div class="mt-10 flex items-center justify-between gap-4">
         <h2 class="text-xl font-bold">{{ __('demo.dashboard_clients') }}</h2>
-        <a href="{{ route('clients.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('discovery.view_all') }}</a>
+        <a href="{{ route('clients.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_clients') }}</a>
     </div>
     @if ($clientsTable->isEmpty())
         <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_clients') }}</p>
@@ -130,7 +130,7 @@
 
     <div class="mt-10 flex items-center justify-between gap-4">
         <h2 class="text-xl font-bold">{{ __('demo.dashboard_requests') }}</h2>
-        <a href="{{ route('requests.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('discovery.view_all') }}</a>
+        <a href="{{ route('requests.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_requests') }}</a>
     </div>
     @if ($requestsTable->isEmpty())
         <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_requests') }}</p>

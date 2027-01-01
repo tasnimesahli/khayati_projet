@@ -1,17 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Caftan in a Moroccan arch">
-  <rect width="800" height="800" fill="#F5F3EF"/>
-  <path d="M400 70c170 0 280 150 280 380v280H120V450c0-230 110-380 280-380Z" fill="none" stroke="#D8D2C4" stroke-width="3"/>
-  <path d="M400 110c145 0 240 132 240 340v280H160V450c0-208 95-340 240-340Z" fill="none" stroke="#E6E2D9" stroke-width="2"/>
-  <circle cx="400" cy="205" r="9" fill="#D99A2B"/>
-  <path d="M400 214v26M400 240l-105 52M400 240l105 52" stroke="#0F3D3E" stroke-width="7" stroke-linecap="round"/>
-  <path d="M338 282c34 22 90 22 124 0l72 46 44 168-70 20-14-82v266c0 22-188 22-188 0V434l-14 82-70-20 44-168Z" fill="#0F3D3E"/>
-  <path d="M368 292c14 34 50 34 64 0" fill="none" stroke="#D99A2B" stroke-width="7" stroke-linecap="round"/>
-  <path d="M400 326v374" stroke="#D99A2B" stroke-width="5"/>
-  <path d="M384 326v374M416 326v374" stroke="#D99A2B" stroke-width="2.5" stroke-dasharray="8 7" opacity=".85"/>
-  <g fill="#D99A2B"><circle cx="400" cy="380" r="7"/><circle cx="400" cy="440" r="7"/><circle cx="400" cy="500" r="7"/><circle cx="400" cy="560" r="7"/></g>
-  <path d="M308 516h184" stroke="#D99A2B" stroke-width="14"/>
-  <rect x="372" y="500" width="56" height="32" rx="8" fill="none" stroke="#F5F3EF" stroke-width="5"/>
-  <path d="M232 478l64 18M504 496l64-18" stroke="#D99A2B" stroke-width="6" stroke-linecap="round"/>
-  <path d="M310 668h180" stroke="#D99A2B" stroke-width="4" stroke-dasharray="10 8"/>
-  <path d="M180 730h440" stroke="#E6E2D9" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Caftan marocain sur mannequin de tailleur dans une arche">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF7F0"/><stop offset="1" stop-color="#F1EAD9"/>
+    </linearGradient>
+    <linearGradient id="archIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F1E3"/><stop offset="1" stop-color="#E9DFC9"/>
+    </linearGradient>
+    <linearGradient id="caftan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A2E2F"/><stop offset=".28" stop-color="#14524F"/>
+      <stop offset=".5" stop-color="#1B6058"/><stop offset=".72" stop-color="#124743"/>
+      <stop offset="1" stop-color="#082728"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B97E1E"/><stop offset=".5" stop-color="#E9B44C"/><stop offset="1" stop-color="#C68A24"/>
+    </linearGradient>
+    <pattern id="zellige" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 6 50 28 28 50 6 28Z" fill="none" stroke="#0F3D3E" stroke-opacity=".07" stroke-width="1.4"/>
+      <circle cx="28" cy="28" r="2.4" fill="#D99A2B" fill-opacity=".16"/>
+    </pattern>
+    <pattern id="beltPat" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 3 23 13 13 23 3 13Z" fill="none" stroke="#0F3D3E" stroke-opacity=".45" stroke-width="1.6"/>
+      <circle cx="13" cy="13" r="2" fill="#0F3D3E" fill-opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#zellige)"/>
+
+  <!-- Moroccan arch, triple frame -->
+  <path d="M400 52c178 0 292 158 292 392v288H108V444c0-234 114-392 292-392Z" fill="#EFE7D5" stroke="#D8CDB2" stroke-width="3"/>
+  <path d="M400 84c158 0 260 144 260 362v286H140V446c0-218 102-362 260-362Z" fill="url(#archIn)" stroke="#D99A2B" stroke-width="2.5"/>
+  <path d="M400 112c140 0 232 132 232 338v282H168V450c0-206 92-338 232-338Z" fill="none" stroke="#0F3D3E" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="400" cy="252" r="118" fill="#D99A2B" opacity=".13"/>
+  <circle cx="400" cy="252" r="88" fill="none" stroke="#D99A2B" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 7"/>
+
+  <!-- hanging lanterns -->
+  <g stroke="#B97E1E" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M228 150v44M572 150v44"/>
+    <path d="M212 214l16-20 16 20-6 34h-20Z" fill="#F3D492" fill-opacity=".55"/>
+    <path d="M556 214l16-20 16 20-6 34h-20Z" fill="#F3D492" fill-opacity=".55"/>
+    <path d="M228 248v12M572 248v12"/>
+  </g>
+  <circle cx="228" cy="224" r="5" fill="#E9B44C"/><circle cx="572" cy="224" r="5" fill="#E9B44C"/>
+
+  <!-- floor shadow -->
+  <ellipse cx="400" cy="742" rx="190" ry="17" fill="#0F3D3E" opacity=".13"/>
+
+  <!-- dress-form stand -->
+  <path d="M400 676v52" stroke="#0F3D3E" stroke-width="9" stroke-linecap="round"/>
+  <path d="M400 724c-34 4-62 14-82 26M400 724c34 4 62 14 82 26M400 724v28" stroke="#0F3D3E" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="400" cy="716" r="10" fill="url(#gold)"/>
+
+  <!-- caftan silhouette -->
+  <path d="M366 246 298 282 226 476q-4 18 14 22l80 14 10-86c-8 92-13 176-15 262q85 26 170 0c-2-86-7-170-15-262l10 86 80-14q18-4 14-22L502 282l-68-36q-34 28-68 0Z" fill="url(#caftan)"/>
+  <!-- skirt light panels -->
+  <path d="M352 470c-4 76-7 150-8 224q28 7 56 6V470Z" fill="#FFFFFF" opacity=".06"/>
+  <path d="M448 470v230q28 1 56-6c-1-74-4-148-8-224Z" fill="#000000" opacity=".10"/>
+  <!-- sleeve shading + gold cuffs -->
+  <path d="M298 282 226 476q-4 18 14 22l80 14 4-34-66-12 58-168Z" fill="#000" opacity=".12"/>
+  <path d="M502 282l72 194q4 18-14 22l-80 14-4-34 66-12-58-168Z" fill="#000" opacity=".12"/>
+  <path d="M240 462l84 15-4 35-80-14q-18-4-14-22Z" fill="url(#gold)"/>
+  <path d="M560 462l-84 15 4 35 80-14q18-4 14-22Z" fill="url(#gold)"/>
+  <path d="M244 474l76 13M556 474l-76 13" stroke="#0F3D3E" stroke-opacity=".4" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- neckline sfifa trim -->
+  <path d="M366 246q34 28 68 0l-8 22q-26 18-52 0Z" fill="url(#gold)"/>
+  <path d="M374 268q26 18 52 0" fill="none" stroke="#F7E3B0" stroke-width="2.4"/>
+
+  <!-- centre sfifa + aakad knots -->
+  <path d="M391 282v408M409 282v408" stroke="url(#gold)" stroke-width="4.5"/>
+  <path d="M400 282v408" stroke="#F7E3B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+  <g fill="none" stroke="#E9B44C" stroke-width="3">
+    <circle cx="400" cy="318" r="7"/><circle cx="400" cy="362" r="7"/><circle cx="400" cy="406" r="7"/>
+    <circle cx="400" cy="540" r="7"/><circle cx="400" cy="584" r="7"/><circle cx="400" cy="628" r="7"/>
+  </g>
+  <g fill="#F7E3B0">
+    <circle cx="400" cy="318" r="2.6"/><circle cx="400" cy="362" r="2.6"/><circle cx="400" cy="406" r="2.6"/>
+    <circle cx="400" cy="540" r="2.6"/><circle cx="400" cy="584" r="2.6"/><circle cx="400" cy="628" r="2.6"/>
+  </g>
+
+  <!-- mdamma belt -->
+  <path d="M330 448q70 16 140 0l3 44q-73 16-146 0Z" fill="url(#gold)"/>
+  <path d="M330 448q70 16 140 0l3 44q-73 16-146 0Z" fill="url(#beltPat)"/>
+  <path d="M330 448q70 16 140 0M327 492q73 16 146 0" fill="none" stroke="#8A5F14" stroke-width="2.4"/>
+  <path d="M400 452l20 20-20 20-20-20Z" fill="#0F3D3E" stroke="#F7E3B0" stroke-width="2.4"/>
+  <circle cx="400" cy="472" r="5" fill="#E9B44C"/>
+
+  <!-- embroidered motifs -->
+  <g fill="none" stroke="#E9B44C" stroke-opacity=".75" stroke-width="2">
+    <path d="M356 552l13 13-13 13-13-13Z"/><path d="M444 552l13 13-13 13-13-13Z"/>
+    <path d="M356 622l13 13-13 13-13-13Z"/><path d="M444 622l13 13-13 13-13-13Z"/>
+    <path d="M282 392l11 11-11 11-11-11Z"/><path d="M518 392l11 11-11 11-11-11Z"/>
+  </g>
+  <g fill="#E9B44C" opacity=".8">
+    <circle cx="356" cy="565" r="2.6"/><circle cx="444" cy="565" r="2.6"/>
+    <circle cx="356" cy="635" r="2.6"/><circle cx="444" cy="635" r="2.6"/>
+  </g>
+  <!-- hem band -->
+  <path d="M318 666q82 24 164 0l2 22q-84 26-168 0Z" fill="url(#gold)" opacity=".92"/>
+  <path d="M326 677q74 22 148 0" fill="none" stroke="#0F3D3E" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- measuring tape draped over shoulder -->
+  <path d="M330 276q-26 96 8 168 30 64 104 70" fill="none" stroke="#F7EFDA" stroke-width="17" stroke-linecap="round"/>
+  <path d="M330 276q-26 96 8 168 30 64 104 70" fill="none" stroke="#0F3D3E" stroke-opacity=".38" stroke-width="17" stroke-dasharray="2 19" stroke-linecap="butt"/>
+  <path d="M330 276q-26 96 8 168 30 64 104 70" fill="none" stroke="#D99A2B" stroke-width="2"/>
+  <rect x="436" y="500" width="30" height="20" rx="4" transform="rotate(14 451 510)" fill="url(#gold)"/>
+
+  <!-- mannequin neck + finial -->
+  <path d="M386 246v-30q14-10 28 0v30q-14 10-28 0Z" fill="#E9DFC9" stroke="#C9B992" stroke-width="2"/>
+  <path d="M400 216v-22" stroke="#0F3D3E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="400" cy="184" r="11" fill="url(#gold)"/>
+  <circle cx="400" cy="184" r="4" fill="#0F3D3E"/>
+
+  <!-- needle + thread -->
+  <path d="M556 330q52 26 34 74-14 38-56 34" fill="none" stroke="#D99A2B" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <path d="M548 318l26-20" stroke="#9AA39E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="552" cy="315" r="4.5" fill="none" stroke="#9AA39E" stroke-width="2.4"/>
+
+  <!-- eight-point stars -->
+  <g fill="#D99A2B" opacity=".8">
+    <path d="M206 330l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+    <path d="M594 470l3.4 9.4 9.4 3.4-9.4 3.4L594 496l-3.4-9.8-9.4-3.4 9.4-3.4Z"/>
+    <path d="M252 596l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3Z"/>
+  </g>
 </svg>

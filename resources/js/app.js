@@ -3,7 +3,7 @@ import 'preline';
 // Dark mode: persisted for guests; account preference arrives via meta/script.
 const applyTheme = () => {
     const stored = localStorage.getItem('khayati-theme');
-    const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = stored === 'dark'; // light by default, like the approved demo
     document.documentElement.classList.toggle('dark', dark);
 };
 applyTheme();
@@ -150,6 +150,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.addEventListener('click', (e) => { if (!root.contains(e.target)) menu.classList.add('hidden'); });
         root.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.classList.add('hidden'); });
+    });
+
+    // Animated modals (native <dialog>)
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-menu-panel]').forEach(m => m.classList.add('hidden'));
+            const dialog = document.getElementById(btn.dataset.openModal);
+            if (dialog && !dialog.open) dialog.showModal();
+        });
+    });
+    document.querySelectorAll('dialog.kh-modal[data-open-on-load]').forEach((d) => { if (!d.open) d.showModal(); });
+    document.querySelectorAll('dialog.kh-modal').forEach((dialog) => {
+        dialog.querySelectorAll('[data-close-modal]').forEach((btn) =>
+            btn.addEventListener('click', () => dialog.close()));
+        dialog.addEventListener('click', (e) => {
+            const r = dialog.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+        });
+    });
+
+    // Photo upload preview (styled button, native control hidden)
+    document.querySelectorAll('[data-photo-field]').forEach((field) => {
+        const input = field.querySelector('[data-photo-input]');
+        const img = field.querySelector('[data-photo-preview]');
+        const empty = field.querySelector('[data-photo-empty]');
+        const name = field.querySelector('[data-photo-name]');
+        input?.addEventListener('change', () => {
+            const file = input.files?.[0];
+            if (!file) return;
+            if (name) name.textContent = file.name;
+            if (img) { img.src = URL.createObjectURL(file); img.classList.remove('hidden'); }
+            empty?.classList.add('hidden');
+        });
     });
 
     // Mobile nav

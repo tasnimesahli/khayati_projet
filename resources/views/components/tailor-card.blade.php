@@ -7,7 +7,7 @@
          data-rating="{{ $profile->average_rating ?? 0 }}"
          data-reviews="{{ $profile->reviews_count }}"
          data-name="{{ mb_strtolower($profile->shop_name ?: $tailor->name) }}"
-         class="overflow-hidden rounded-[14px] border border-line bg-white transition hover:border-emerald-atelier dark:border-[#24484A] dark:bg-[#0F2B2C] dark:hover:border-stone-100">
+         class="overflow-hidden rounded-[14px] border border-line bg-white transition hover:border-emerald-atelier dark:border-[#2E4A45] dark:bg-[#162624] dark:hover:border-stone-100">
     <a href="{{ route('tailors.show', $profile->slug) }}" aria-label="{{ $profile->shop_name ?: $tailor->name }}" class="block">
         <img src="{{ asset('images/hero-arch-garment.svg') }}" alt="" class="aspect-[4/3] w-full object-cover">
     </a>
@@ -28,7 +28,7 @@
         </div>
         <div class="mb-2 flex items-center justify-between gap-2">
             @if ($profile->specialty)
-                <span class="rounded-full bg-stone-soft px-[11px] py-[3px] text-[0.78rem] font-semibold text-emerald-atelier dark:bg-[#123334] dark:text-stone-100">{{ $profile->specialty }}</span>
+                <span class="rounded-full bg-stone-soft px-[11px] py-[3px] text-[0.78rem] font-semibold text-emerald-atelier dark:bg-[#1A2E2B] dark:text-stone-100">{{ $profile->specialty }}</span>
             @else
                 <span></span>
             @endif

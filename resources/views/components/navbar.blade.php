@@ -5,10 +5,10 @@
         ? ($user->isTailor() && $user->tailorProfile ? route('tailors.show', $user->tailorProfile->slug) : route('client.profile'))
         : null;
 @endphp
-<header class="sticky top-0 z-40 border-b border-line bg-white dark:border-[#24484A] dark:bg-[#0A1F20]">
+<header class="sticky top-0 z-40 border-b border-line bg-white dark:border-[#2E4A45] dark:bg-[#0E1B1A]">
     <nav class="mx-auto flex h-16 max-w-[1240px] items-center gap-4 px-4 sm:px-6" aria-label="Khayati">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5">
-            <span class="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-stone-soft dark:bg-[#123334]">
+            <span class="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-stone-soft dark:bg-[#1A2E2B]">
                 <img src="{{ asset('images/khayati-mark.svg') }}" alt="" class="h-6 w-6 dark:hidden">
                 <img src="{{ asset('images/khayati-mark-dark.svg') }}" alt="" class="hidden h-6 w-6 dark:block">
             </span>
@@ -32,7 +32,7 @@
             @endauth
         </div>
         <div class="ms-auto flex items-center gap-2.5 lg:ms-0">
-            <form method="POST" action="{{ route('locale.update') }}" class="hidden items-center rounded-full border border-line p-[3px] dark:border-[#24484A] md:flex" aria-label="{{ __('app.language') }}">
+            <form method="POST" action="{{ route('locale.update') }}" class="hidden items-center rounded-full border border-line p-[3px] dark:border-[#2E4A45] md:flex" aria-label="{{ __('app.language') }}">
                 @csrf
                 @foreach (['fr' => 'FR', 'ar' => 'عر', 'en' => 'EN'] as $code => $label)
                     <button type="submit" name="locale" value="{{ $code }}"
@@ -40,11 +40,11 @@
                 @endforeach
             </form>
             <button type="button" data-theme-toggle aria-label="{{ __('app.theme') }}"
-                    class="hidden h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 transition hover:border-emerald-atelier hover:text-emerald-atelier dark:border-[#24484A] dark:text-stone-200 md:flex">
+                    class="hidden h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 transition hover:border-emerald-atelier hover:text-emerald-atelier dark:border-[#2E4A45] dark:text-stone-200 md:flex">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             </button>
             @auth
-                <a href="{{ route('notifications.index') }}" class="relative flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 transition hover:border-emerald-atelier hover:text-emerald-atelier dark:border-[#24484A] dark:text-stone-200" aria-label="{{ __('notifications.title') }}">
+                <a href="{{ route('notifications.index') }}" class="relative flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 transition hover:border-emerald-atelier hover:text-emerald-atelier dark:border-[#2E4A45] dark:text-stone-200" aria-label="{{ __('notifications.title') }}">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
                     @if ($unread)
                         <span class="absolute -end-0.5 -top-0.5 min-w-4 rounded-full bg-saffron px-1 text-center text-[10px] font-bold leading-4 text-emerald-deep">{{ $unread > 99 ? '99+' : $unread }}</span>
@@ -63,7 +63,7 @@
             </button>
         </div>
     </nav>
-    <div data-mobile-nav class="hidden border-t border-line px-6 pb-[22px] pt-3.5 dark:border-[#24484A] lg:hidden">
+    <div data-mobile-nav class="hidden border-t border-line px-6 pb-[22px] pt-3.5 dark:border-[#2E4A45] lg:hidden">
         <div class="flex flex-col">
             <a href="{{ route('home') }}" class="nav-link py-3 !text-base">{{ __('app.nav_home') }}</a>
             <a href="{{ route('tailors.index') }}" class="nav-link py-3 !text-base">{{ __('demo.discover_tailors') }}</a>
@@ -87,7 +87,7 @@
                 <a href="{{ route('login') }}" class="nav-link py-3 !text-base">{{ __('auth.login') }}</a>
             @endauth
             <div class="flex items-center gap-3 pt-3">
-                <form method="POST" action="{{ route('locale.update') }}" class="flex items-center rounded-full border border-line p-[3px] dark:border-[#24484A]" aria-label="{{ __('app.language') }}">
+                <form method="POST" action="{{ route('locale.update') }}" class="flex items-center rounded-full border border-line p-[3px] dark:border-[#2E4A45]" aria-label="{{ __('app.language') }}">
                     @csrf
                     @foreach (['fr' => 'FR', 'ar' => 'عر', 'en' => 'EN'] as $code => $label)
                         <button type="submit" name="locale" value="{{ $code }}"
@@ -95,7 +95,7 @@
                     @endforeach
                 </form>
                 <button type="button" data-theme-toggle aria-label="{{ __('app.theme') }}"
-                        class="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 dark:border-[#24484A] dark:text-stone-200">
+                        class="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-stone-600 dark:border-[#2E4A45] dark:text-stone-200">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 </button>
             </div>

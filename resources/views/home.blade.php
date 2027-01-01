@@ -13,7 +13,7 @@
             <h1 class="font-display mb-5 mt-[22px] text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-emerald-atelier dark:text-white sm:text-[3.1rem]">{{ __('demo.hero_title') }}</h1>
             <p class="mb-8 max-w-[480px] text-[1.08rem] text-muted dark:text-stone-300">{{ __('demo.hero_text') }}</p>
         </div>
-        <img src="{{ asset('images/hero-arch-garment.svg') }}" alt="" class="hero-float mx-auto w-full max-w-[380px] rounded-[18px] border border-line dark:border-[#24484A] lg:ms-auto lg:me-0 lg:max-w-[460px]">
+        <img src="{{ asset('images/hero-arch-garment.svg') }}" alt="" class="hero-float mx-auto w-full max-w-[380px] rounded-[18px] border border-line dark:border-[#2E4A45] lg:ms-auto lg:me-0 lg:max-w-[460px]">
     </div>
 
     <div class="mt-11 flex flex-wrap gap-2.5">
@@ -31,7 +31,7 @@
 </section>
 
 <section class="mx-auto max-w-6xl px-6 py-6" aria-labelledby="recommended-title">
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-7 dark:border-[#24484A]">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-7 dark:border-[#2E4A45]">
         <h2 id="recommended-title" class="section-title">{{ __('demo.recommended_title') }}</h2>
         <a href="{{ route('tailors.index') }}" class="btn-ghost btn-sm">{{ __('discovery.view_all') }}</a>
     </div>
@@ -49,13 +49,13 @@
 </section>
 
 <section class="mx-auto max-w-6xl px-6 py-6" aria-labelledby="categories-title">
-    <div class="mb-11 border-t border-line pt-7 dark:border-[#24484A]">
+    <div class="mb-11 border-t border-line pt-7 dark:border-[#2E4A45]">
         <h2 id="categories-title" class="section-title">{{ __('demo.categories_title') }}</h2>
     </div>
     <div class="flex flex-wrap gap-3" aria-label="{{ __('demo.categories') }}">
         @foreach ($categories as $category)
             <button type="button" data-filter-category="{{ $category }}" aria-pressed="false"
-                    class="min-w-[150px] flex-1 rounded-[14px] border border-stone-soft bg-stone-soft px-[18px] py-6 text-start transition hover:border-emerald-atelier hover:bg-white aria-pressed:border-emerald-atelier aria-pressed:bg-white dark:border-[#123334] dark:bg-[#123334] dark:hover:border-stone-100 dark:hover:bg-[#0F2B2C]">
+                    class="min-w-[150px] flex-1 rounded-[14px] border border-stone-soft bg-stone-soft px-[18px] py-6 text-start transition hover:border-emerald-atelier hover:bg-white aria-pressed:border-emerald-atelier aria-pressed:bg-white dark:border-[#1A2E2B] dark:bg-[#1A2E2B] dark:hover:border-stone-100 dark:hover:bg-[#162624]">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A5F14" stroke-width="1.8" aria-hidden="true" class="mb-3"><path d="M12 3v3M12 6 4 10l2 5 3-1v7h6v-7l3 1 2-5-8-4Z"/></svg>
                 <strong class="block text-base font-bold text-emerald-atelier dark:text-white">{{ $category }}</strong>
                 <span class="text-[0.84rem] text-muted dark:text-stone-400">{{ __('demo.cat_'.strtolower($category)) }}</span>
@@ -66,7 +66,7 @@
 </div>
 
 <section class="mx-auto max-w-6xl px-6 py-6" aria-labelledby="how-title">
-    <div class="mb-11 border-t border-line pt-7 dark:border-[#24484A]">
+    <div class="mb-11 border-t border-line pt-7 dark:border-[#2E4A45]">
         <h2 id="how-title" class="section-title">{{ __('discovery.how_title') }}</h2>
     </div>
     <div class="grid gap-8 md:grid-cols-3 md:gap-10">
@@ -97,7 +97,7 @@
 
 @if ($latestReviews->isNotEmpty())
 <section class="mx-auto max-w-6xl px-6 py-6" aria-labelledby="reviews-title">
-    <div class="mb-11 border-t border-line pt-7 dark:border-[#24484A]">
+    <div class="mb-11 border-t border-line pt-7 dark:border-[#2E4A45]">
         <h2 id="reviews-title" class="section-title">{{ __('demo.reviews_heading') }}</h2>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
@@ -118,7 +118,7 @@
 @endif
 
 <section class="mx-auto max-w-6xl px-6 pb-6 pt-6">
-    <div class="flex flex-wrap items-center justify-between gap-8 rounded-[18px] bg-stone-soft px-[22px] py-8 dark:bg-[#123334] sm:p-12">
+    <div class="flex flex-wrap items-center justify-between gap-8 rounded-[18px] bg-stone-soft px-[22px] py-8 dark:bg-[#1A2E2B] sm:p-12">
         <div>
             <h2 class="font-display max-w-[520px] text-[1.7rem] font-bold leading-[1.2] text-emerald-atelier dark:text-white">{{ __('demo.tailor_cta_title') }}</h2>
             <p class="mt-2 max-w-[520px] text-muted dark:text-stone-300">{{ __('demo.tailor_cta_text') }}</p>
