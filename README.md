@@ -6,9 +6,12 @@ Built with Laravel, Blade, Tailwind CSS, Preline UI and MySQL. Arabic/French/Eng
 
 ## Status
 
-Stage 2 — auth & accounts (register/login/reset, profile/avatar, settings,
-in-app notifications UI) on top of Stage 1 union database and Stage 0
-foundations. Development preview uses demo data only; this is not production.
+Stage 8 — verified legacy migration tooling for both the repo workshop and
+ZIP marketplace schemas, tested with synthetic fixtures only. Marketplace,
+workshop/CRM, tracking, in-app notifications, and Arabic/French/English RTL
+are implemented on `rebuild/laravel`. Development preview uses demo data
+only; no real customer data has been imported and this is not production.
+See `docs/STAGE8_MIGRATION.md` before any future data migration.
 
 ## Demo login (local only)
 
