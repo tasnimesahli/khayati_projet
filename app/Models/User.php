@@ -54,6 +54,14 @@ class User extends Authenticatable
         if (! $this->avatar_path) { return null; }
         return str_starts_with($this->avatar_path, 'http') ? $this->avatar_path : asset('storage/'.$this->avatar_path);
     }
+    public function phoneDigits(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->phone);
+        if (str_starts_with($digits, '00')) { $digits = substr($digits, 2); }
+        return strlen($digits) >= 8 ? $digits : null;
+    }
+    public function whatsappUrl(): ?string { return $this->phoneDigits() ? 'https://wa.me/'.$this->phoneDigits() : null; }
+    public function callUrl(): ?string { return $this->phoneDigits() ? 'tel:+'.$this->phoneDigits() : null; }
     public function isTailor(): bool { return $this->role === self::ROLE_TAILOR; }
     public function isClient(): bool { return $this->role === self::ROLE_CLIENT; }
 

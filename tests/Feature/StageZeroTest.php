@@ -1,8 +1,11 @@
 <?php
 namespace Tests\Feature;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 class StageZeroTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_loads_in_french_by_default(): void
     {
         $this->get('/')->assertOk()->assertSee('Khayati')->assertSee('lang="fr"', false)->assertSee('dir="ltr"', false);

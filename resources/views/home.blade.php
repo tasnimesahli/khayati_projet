@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('meta_description', __('discovery.meta_home'))
 @section('content')
 <section class="mx-auto max-w-6xl px-4 py-14 sm:py-20 grid gap-10 lg:grid-cols-2 items-center">
     <div>
@@ -6,6 +7,10 @@
         <h1 class="font-display mt-5 text-4xl sm:text-5xl font-semibold leading-tight text-emerald-atelier dark:text-ivory">{{ __('app.hero_title') }}</h1>
         <div class="stitch w-40 my-6" aria-hidden="true"></div>
         <p class="text-base sm:text-lg opacity-80 max-w-xl">{{ __('app.hero_text') }}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+            <a href="{{ route('tailors.index') }}" class="btn-primary">{{ __('discovery.explore') }}</a>
+            <a href="{{ route('tailors.search') }}" class="btn-ghost">{{ __('discovery.search') }}</a>
+        </div>
         <p class="mt-6 text-sm font-semibold tracking-wide">{{ __('app.languages') }}</p>
     </div>
     <div class="rounded-t-[10rem] rounded-b-3xl bg-emerald-atelier text-ivory p-8 sm:p-10 shadow-xl">
@@ -14,14 +19,59 @@
         <p class="mt-2 opacity-85">{{ __('app.stage_text') }}</p>
     </div>
 </section>
-<section class="mx-auto max-w-6xl px-4 pb-16 grid gap-5 md:grid-cols-2">
-    <article class="rounded-3xl border border-emerald-atelier/15 bg-white/60 dark:bg-white/5 p-7">
-        <h2 class="font-display text-2xl text-emerald-atelier dark:text-saffron">{{ __('app.marketplace') }}</h2>
-        <p class="mt-2 opacity-80">{{ __('app.marketplace_text') }}</p>
-    </article>
-    <article class="rounded-3xl border border-emerald-atelier/15 bg-white/60 dark:bg-white/5 p-7">
-        <h2 class="font-display text-2xl text-emerald-atelier dark:text-saffron">{{ __('app.workshop') }}</h2>
-        <p class="mt-2 opacity-80">{{ __('app.workshop_text') }}</p>
-    </article>
+
+<section class="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="featured-title">
+    <div class="flex flex-wrap items-end gap-4">
+        <div>
+            <h2 id="featured-title" class="font-display text-3xl sm:text-4xl text-emerald-atelier dark:text-ivory">{{ __('discovery.featured') }}</h2>
+            <p class="mt-2 opacity-75">{{ __('discovery.featured_intro') }}</p>
+        </div>
+        <a href="{{ route('tailors.index') }}" class="btn-ghost sm:ms-auto">{{ __('discovery.view_all') }}</a>
+    </div>
+    <div class="stitch w-40 my-6" aria-hidden="true"></div>
+    @if ($featuredTailors->isEmpty())
+        <p class="card opacity-80">{{ __('discovery.empty_text') }}</p>
+    @else
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ($featuredTailors as $tailor)
+                <x-tailor-card :tailor="$tailor" />
+            @endforeach
+        </div>
+    @endif
+</section>
+
+<section class="bg-emerald-atelier text-ivory" aria-labelledby="how-title">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+        <h2 id="how-title" class="font-display text-3xl sm:text-4xl">{{ __('discovery.how_title') }}</h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+            @foreach ([1, 2, 3] as $step)
+                <article class="rounded-3xl border border-ivory/15 bg-white/5 p-7">
+                    <p class="font-display text-4xl text-saffron">0{{ $step }}</p>
+                    <h3 class="font-display mt-3 text-2xl">{{ __('discovery.how_'.$step.'_title') }}</h3>
+                    <p class="mt-2 opacity-85">{{ __('discovery.how_'.$step.'_text') }}</p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="why-title">
+    <h2 id="why-title" class="font-display text-3xl sm:text-4xl text-emerald-atelier dark:text-ivory">{{ __('discovery.why_title') }}</h2>
+    <div class="stitch w-40 my-6" aria-hidden="true"></div>
+    <div class="grid gap-5 md:grid-cols-3">
+        @foreach ([1, 2, 3] as $item)
+            <article class="card">
+                <h3 class="font-display text-2xl text-emerald-atelier dark:text-saffron">{{ __('discovery.why_'.$item.'_title') }}</h3>
+                <p class="mt-2 opacity-80">{{ __('discovery.why_'.$item.'_text') }}</p>
+            </article>
+        @endforeach
+    </div>
+    <div class="card mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div>
+            <h3 class="font-display text-2xl">{{ __('discovery.tracking_title') }}</h3>
+            <p class="mt-1 opacity-80">{{ __('discovery.tracking_text') }}</p>
+        </div>
+        <a href="{{ route('tailors.index') }}" class="btn-primary sm:ms-auto shrink-0">{{ __('discovery.explore') }}</a>
+    </div>
 </section>
 @endsection

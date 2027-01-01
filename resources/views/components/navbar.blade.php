@@ -10,6 +10,8 @@
         </a>
         <div class="ms-auto flex items-center gap-2 sm:gap-4 text-sm font-medium">
             <a href="{{ route('home') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_home') }}</a>
+            <a href="{{ route('tailors.index') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_explore') }}</a>
+            <a href="{{ route('tailors.search') }}" class="hidden lg:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_search') }}</a>
             @auth
                 <a href="{{ route('notifications.index') }}" class="relative px-2 py-1" aria-label="{{ __('notifications.title') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
                     @if (auth()->user()->unreadNotifications()->count()) <span class="absolute -top-1 -end-1 rounded-full bg-clay text-white text-[10px] font-bold px-1.5">{{ auth()->user()->unreadNotifications()->count() }}</span> @endif

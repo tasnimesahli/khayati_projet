@@ -7,10 +7,14 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TailorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/locale', [HomeController::class, 'updateLocale'])->name('locale.update');
+Route::get('/tailors', [TailorController::class, 'index'])->name('tailors.index');
+Route::get('/tailors/search', [TailorController::class, 'search'])->name('tailors.search');
+Route::get('/tailors/{slug}', [TailorController::class, 'show'])->name('tailors.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');

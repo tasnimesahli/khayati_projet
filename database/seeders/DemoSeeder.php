@@ -36,15 +36,19 @@ class DemoSeeder extends Seeder
             ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@demo.khayati.test', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
             ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@demo.khayati.test', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
             ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@demo.khayati.test', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
-        ])->map(function (array $data) use ($password) {
+            ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@demo.khayati.test', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
+            ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@demo.khayati.test', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
+            ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@demo.khayati.test', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
+        ])->values()->map(function (array $data, int $index) use ($password) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
                 ['name' => $data['name'], 'username' => $data['username'], 'password' => $password,
-                 'phone' => '+212600000000', 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
+                 'phone' => '+21260000000'.($index + 1), 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
             );
             $user->tailorProfile()->updateOrCreate([], [
                 'slug' => $data['slug'], 'shop_name' => $data['shop'], 'city' => $data['city'],
-                'specialty' => $data['specialty'], 'bio' => 'Atelier de démonstration Khayati.',
+                'specialty' => $data['specialty'],
+                'bio' => 'Atelier de démonstration Khayati à '.$data['city'].' — '.$data['specialty'].'. Pièces sur mesure, finitions soignées et rendez-vous de mesures.',
             ]);
 
             return $user;
@@ -53,6 +57,8 @@ class DemoSeeder extends Seeder
         $clients = collect([
             ['name' => 'Demo Client Nadia', 'email' => 'nadia@demo.khayati.test'],
             ['name' => 'Demo Client Omar', 'email' => 'omar@demo.khayati.test'],
+            ['name' => 'Demo Client Lina', 'email' => 'lina@demo.khayati.test'],
+            ['name' => 'Demo Client Karim', 'email' => 'karim@demo.khayati.test'],
         ])->map(function (array $data) use ($password) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
@@ -69,11 +75,15 @@ class DemoSeeder extends Seeder
         });
 
         foreach ($tailors as $i => $tailor) {
-            PortfolioItem::updateOrCreate(
-                ['tailor_id' => $tailor->id, 'title' => 'Pièce de démonstration '.($i + 1)],
-                ['image_path' => 'https://placehold.co/800x1000/0F3D3E/FAF6EF?text=Khayati+Demo',
-                 'caption' => 'Portfolio de démonstration', 'sort_order' => $i]
-            );
+            foreach ([1, 2] as $piece) {
+                PortfolioItem::updateOrCreate(
+                    ['tailor_id' => $tailor->id, 'title' => 'Pièce de démonstration '.($i + 1).'.'.$piece],
+                    ['image_path' => 'images/demo-portfolio-'.((($i + $piece - 1) % 3) + 1).'.svg',
+                     'caption' => 'Portfolio de démonstration — '.$tailor->tailorProfile->specialty,
+                     'description' => 'Image SVG de démonstration, aucune photo réelle.',
+                     'sort_order' => $piece]
+                );
+            }
         }
 
         $crmClient = TailorClient::updateOrCreate(
@@ -108,15 +118,29 @@ class DemoSeeder extends Seeder
             ['description' => 'Je souhaite un caftan pour une cérémonie (démo).']
         );
 
-        Review::firstOrCreate(
-            ['client_id' => $clients[1]->id, 'tailor_id' => $tailors[0]->id],
-            ['stars' => 5, 'comment' => 'Travail soigné (avis de démonstration).']
-        );
-        $profile = $tailors[0]->tailorProfile;
-        $profile->update([
-            'average_rating' => $tailors[0]->receivedReviews()->avg('stars'),
-            'reviews_count' => $tailors[0]->receivedReviews()->count(),
-        ]);
+        $demoReviews = [
+            [1, 0, 5, 'Travail soigné (avis de démonstration).'],
+            [2, 0, 5, 'Coupe impeccable et délais respectés (démo).'],
+            [3, 0, 4, 'Très bel atelier, je recommande (démo).'],
+            [0, 1, 5, 'Djellaba parfaite (avis de démonstration).'],
+            [2, 1, 4, 'Bon accueil et finitions propres (démo).'],
+            [1, 2, 4, 'Robe élégante, essayage agréable (démo).'],
+            [3, 3, 5, 'Mesures précises (avis de démonstration).'],
+            [0, 4, 5, 'Takchita magnifique (avis de démonstration).'],
+            [1, 5, 3, 'Correct, délais un peu longs (démo).'],
+        ];
+        foreach ($demoReviews as [$clientIndex, $tailorIndex, $stars, $comment]) {
+            Review::updateOrCreate(
+                ['client_id' => $clients[$clientIndex]->id, 'tailor_id' => $tailors[$tailorIndex]->id],
+                ['stars' => $stars, 'comment' => $comment]
+            );
+        }
+        foreach ($tailors as $tailor) {
+            $tailor->tailorProfile->update([
+                'average_rating' => $tailor->receivedReviews()->avg('stars'),
+                'reviews_count' => $tailor->receivedReviews()->count(),
+            ]);
+        }
 
         if (! $tailors[0]->notifications()->where('data->event', 'request.received')->exists()) {
             $tailors[0]->notify(new TailoringRequestReceived(

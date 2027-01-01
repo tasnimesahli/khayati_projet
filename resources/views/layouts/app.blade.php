@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @auth <meta name="theme-url" content="{{ route('settings.theme') }}"> @endauth
-    <title>{{ config('app.name', 'Khayati') }} — {{ __('app.tagline') }}</title>
+    <meta name="description" content="@yield('meta_description', __('discovery.meta_home'))">
+    <title>@hasSection('title')@yield('title') — @endif{{ config('app.name', 'Khayati') }} — {{ __('app.tagline') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
