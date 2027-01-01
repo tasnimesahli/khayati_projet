@@ -119,7 +119,8 @@ class StageOneDatabaseTest extends TestCase
         $counts = [User::count(), Order::count(), TailorClient::count()];
         $this->seed(KhayatiSeeder::class);
         $this->assertSame($counts, [User::count(), Order::count(), TailorClient::count()]);
-        $this->assertSame(6, User::tailors()->count());
+        $this->assertSame(10, User::tailors()->count());
+        $this->assertSame(15, User::clients()->count());
         $this->assertEquals(1200, Order::where('order_code', 'KHY-1001')->first()->balance);
     }
 }

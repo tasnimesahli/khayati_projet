@@ -42,16 +42,20 @@ class KhayatiSeeder extends Seeder
             ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
             ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
             ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
+            ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
+            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
+            ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
+            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
         ])->values()->map(function (array $data, int $index) use ($password) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
                 ['name' => $data['name'], 'username' => $data['username'], 'password' => $password,
-                 'phone' => '+21260000000'.($index + 1), 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
+                 'phone' => '+2126000000'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT), 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
             );
             $user->tailorProfile()->updateOrCreate([], [
                 'slug' => $data['slug'], 'shop_name' => $data['shop'], 'city' => $data['city'],
                 'specialty' => $data['specialty'],
-                'bio' => $data['shop'].' à '.$data['city'].' — '.$data['specialty'].' sur mesure. Finitions soignées, broderie traditionnelle et rendez-vous de mesures à l’atelier.',
+                'bio' => $data['shop'].' à '.$data['city'].' — '.(8 + $index * 2).' ans d’expérience en '.$data['specialty'].' sur mesure. Style '.($index % 2 ? 'moderne aux finitions épurées' : 'traditionnel, broderie main et sfifa').', essayages et rendez-vous de mesures à l’atelier.',
                 'address' => $data['quartier'].', '.$data['city'],
                 'highlights' => collect(explode('&', $data['specialty']))->map(fn ($h) => trim($h))->all(),
             ]);
@@ -64,17 +68,31 @@ class KhayatiSeeder extends Seeder
             ['name' => 'Omar Benjelloun', 'first' => 'Omar', 'last' => 'Benjelloun', 'email' => 'omar@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Agdal, Rabat'],
             ['name' => 'Lina Amrani', 'first' => 'Lina', 'last' => 'Amrani', 'email' => 'lina@khayati.ma', 'city' => 'Marrakech', 'address' => 'Quartier Guéliz, Marrakech'],
             ['name' => 'Karim Tazi', 'first' => 'Karim', 'last' => 'Tazi', 'email' => 'karim@khayati.ma', 'city' => 'Fes', 'address' => 'Quartier Atlas, Fes'],
-        ])->map(function (array $data) use ($password) {
+            ['name' => 'Yasmine El Amrani', 'first' => 'Yasmine', 'last' => 'El Amrani', 'email' => 'yasmine@khayati.ma', 'city' => 'Casablanca', 'address' => 'Quartier Gauthier, Casablanca'],
+            ['name' => 'Hamza Bennis', 'first' => 'Hamza', 'last' => 'Bennis', 'email' => 'hamza@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Souissi, Rabat'],
+            ['name' => 'Salma Rami', 'first' => 'Salma', 'last' => 'Rami', 'email' => 'salma.rami@khayati.ma', 'city' => 'Agadir', 'address' => 'Quartier Talborjt, Agadir'],
+            ['name' => 'Anas El Idrissi', 'first' => 'Anas', 'last' => 'El Idrissi', 'email' => 'anas@khayati.ma', 'city' => 'Tanger', 'address' => 'Quartier Marshan, Tanger'],
+            ['name' => 'Imane Benali', 'first' => 'Imane', 'last' => 'Benali', 'email' => 'imane@khayati.ma', 'city' => 'Marrakech', 'address' => 'Quartier Hivernage, Marrakech'],
+            ['name' => 'Reda Alaoui', 'first' => 'Reda', 'last' => 'Alaoui', 'email' => 'reda@khayati.ma', 'city' => 'Meknes', 'address' => 'Quartier Hamria, Meknes'],
+            ['name' => 'Hajar Berrada', 'first' => 'Hajar', 'last' => 'Berrada', 'email' => 'hajar@khayati.ma', 'city' => 'Oujda', 'address' => 'Quartier Lazaret, Oujda'],
+            ['name' => 'Sofia Chraibi', 'first' => 'Sofia', 'last' => 'Chraibi', 'email' => 'sofia@khayati.ma', 'city' => 'Kenitra', 'address' => 'Quartier Bir Rami, Kenitra'],
+            ['name' => 'Mehdi Tazi', 'first' => 'Mehdi', 'last' => 'Tazi', 'email' => 'mehdi.tazi@khayati.ma', 'city' => 'Mohammedia', 'address' => 'Quartier Alia, Mohammedia'],
+            ['name' => 'Nour El Houda', 'first' => 'Nour', 'last' => 'El Houda', 'email' => 'nour@khayati.ma', 'city' => 'Casablanca', 'address' => 'Quartier Bourgogne, Casablanca'],
+            ['name' => 'Bilal Mansouri', 'first' => 'Bilal', 'last' => 'Mansouri', 'email' => 'bilal@khayati.ma', 'city' => 'Rabat', 'address' => 'Quartier Hassan, Rabat'],
+        ])->values()->map(function (array $data, int $index) use ($password) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
-                ['name' => $data['name'], 'first_name' => $data['first'], 'last_name' => $data['last'], 'city' => $data['city'], 'password' => $password, 'phone' => '+212611111111',
+                ['name' => $data['name'], 'first_name' => $data['first'], 'last_name' => $data['last'], 'city' => $data['city'], 'password' => $password, 'phone' => '+2126111111'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
                  'role' => User::ROLE_CLIENT, 'locale' => 'fr']
             );
             $user->clientProfile()->updateOrCreate([], ['address' => $data['address'], 'gender' => 'prefer_not_say']);
-            Measurement::updateOrCreate(['client_id' => $user->id], [
-                'chest' => 96, 'waist' => 80, 'hips' => 100, 'shoulders' => 44,
-                'sleeve' => 62, 'neck' => 38, 'length' => 140,
-            ]);
+            if ($index < 12) {
+                Measurement::updateOrCreate(['client_id' => $user->id], [
+                    'chest' => 88 + $index * 2, 'waist' => 72 + $index, 'hips' => 94 + $index,
+                    'shoulders' => 40 + ($index % 6), 'sleeve' => 58 + ($index % 7),
+                    'neck' => 34 + ($index % 5), 'length' => 132 + $index,
+                ]);
+            }
 
             return $user;
         });
@@ -86,10 +104,20 @@ class KhayatiSeeder extends Seeder
             [['Djellaba de printemps', 'Djellaba légère en coton mélangé, finitions sfifa.'], ['Djellaba traditionnelle', 'Djellaba en mlifa, broderie main sur le plastron.']],
             [['Takchita royale', 'Takchita brodée, ceinture travaillée et traîne légère.'], ['Takchita en brocart', 'Takchita en brocart, aakad main et doublure soie.']],
             [['Costume de cérémonie', 'Costume deux pièces, revers satin et coupe ajustée.'], ['Costume en lin', 'Costume en lin respirant, finitions main.']],
+            [['Caftan en crêpe', 'Caftan en crêpe de soie, broderie fine et ceinture assortie.'], ['Robe caftan', 'Robe caftan moderne, manches travaillées main.']],
+            [['Djellaba en mlifa', 'Djellaba en mlifa, plastron brodé et capuche doublée.'], ['Retouches soignées', 'Ourlets, reprises et ajustements de coupe en atelier.']],
+            [['Takchita en velours', 'Takchita en velours, mdamma brodée et aakad dorés.'], ['Caftan de fête', 'Caftan de fête, sfifa main et doublure satin.']],
+            [['Robe de cérémonie', 'Robe de cérémonie, taille marquée et traîne légère.'], ['Robe retouchée', 'Robe ajustée sur mesure après essayage à l’atelier.']],
+        ];
+        $extraPieces = [
+            ['Pièce signature', 'Création signature de l’atelier, finitions main et tissu noble.'],
+            ['Tenue de cérémonie', 'Tenue de cérémonie sur mesure, essayage inclus.'],
+            ['Coupe sur mesure', 'Coupe réalisée aux mesures, broderie traditionnelle.'],
+            ['Collection atelier', 'Pièce de la collection de l’atelier, détails cousus main.'],
         ];
         foreach ($tailors as $i => $tailor) {
-            foreach ([1, 2] as $piece) {
-                [$title, $description] = $pieces[$i][$piece - 1];
+            foreach (range(1, 3 + ($i % 4)) as $piece) {
+                [$title, $description] = $piece <= 2 ? $pieces[$i][$piece - 1] : $extraPieces[$piece - 3];
                 PortfolioItem::updateOrCreate(
                     ['tailor_id' => $tailor->id, 'title' => $title],
                     ['image_path' => 'images/portfolio-'.((($i + $piece - 1) % 3) + 1).'.svg',
@@ -148,17 +176,71 @@ class KhayatiSeeder extends Seeder
              'gender' => 'male', 'shoulders' => '46', 'chest' => '100', 'waist' => '86',
              'linked_user_id' => null]
         );
-        CodeSequence::updateOrCreate(['sequence_key' => 'order_code'], ['next_value' => 1003]);
+
+        // More CRM cards (linked + manual) and orders across every status.
+        $extraCards = [];
+        foreach ([[1, 1], [4, 2], [6, 3], [8, 6]] as [$ci, $ti]) {
+            $extraCards[] = TailorClient::updateOrCreate(
+                ['tailor_id' => $tailors[$ti]->id, 'email' => $clients[$ci]->email],
+                ['name' => $clients[$ci]->name, 'phone' => $clients[$ci]->phone, 'city' => $clients[$ci]->city,
+                 'gender' => 'prefer_not_say', 'shoulders' => '43', 'chest' => '94', 'waist' => '76',
+                 'hips' => '99', 'sleeves' => '61', 'neck' => '37', 'total_length' => '142',
+                 'linked_user_id' => $clients[$ci]->id]
+            );
+        }
+        foreach ([[7, 'Khadija El Amrani', 'khadija.elamrani@khayati.ma', 'Agadir'], [9, 'Sami Berrada', 'sami.berrada@khayati.ma', 'Tanger']] as [$ti, $name, $email, $city]) {
+            TailorClient::updateOrCreate(
+                ['tailor_id' => $tailors[$ti]->id, 'email' => $email],
+                ['name' => $name, 'phone' => '+2126333333'.str_pad((string) $ti, 2, '0', STR_PAD_LEFT), 'city' => $city,
+                 'gender' => 'prefer_not_say', 'shoulders' => '44', 'chest' => '96', 'waist' => '80',
+                 'linked_user_id' => null]
+            );
+        }
+        $extraOrders = [
+            ['KHY-1003', 'TRK-1003-KHAY03', 1, 0, 'Djellaba', 'pending', 900, 300, 14, 'Djellaba en laine fine, capuche et sfifa assorties.'],
+            ['KHY-1004', 'TRK-1004-KHAY04', 2, 1, 'Robe', 'in_progress', 1600, 800, 7, 'Robe de soirée fluide, broderie légère sur le corsage.'],
+            ['KHY-1005', 'TRK-1005-KHAY05', 6, 2, 'Caftan', 'completed', 2100, 1500, 2, 'Caftan en crêpe de soie, prêt pour essayage final.'],
+            ['KHY-1006', 'TRK-1006-KHAY06', 8, 3, 'Takchita', 'delivered', 2600, 2600, -5, 'Takchita en velours livrée, mdamma brodée main.'],
+            ['KHY-1007', 'TRK-1007-KHAY07', 3, 0, 'Djellaba', 'in_progress', 750, 250, 9, 'Djellaba légère de printemps, finitions sfifa.'],
+        ];
+        foreach ($extraOrders as [$code, $tracking, $ti, $cardIndex, $type, $status, $price, $advance, $days, $description]) {
+            $extraOrder = Order::updateOrCreate(
+                ['order_code' => $code],
+                ['tailor_id' => $tailors[$ti]->id, 'tailor_client_id' => $extraCards[$cardIndex]->id,
+                 'tracking_code' => $tracking, 'clothing_type' => $type, 'description' => $description,
+                 'measurements_snapshot' => $extraCards[$cardIndex]->measurementsSnapshot(),
+                 'status' => $status, 'price' => $price, 'advance_payment' => $advance, 'currency' => 'MAD',
+                 'delivery_date' => now()->addDays($days)->toDateString(),
+                 'delivered_at' => $status === 'delivered' ? now()->addDays($days) : null]
+            );
+            OrderStatusHistory::firstOrCreate(
+                ['order_id' => $extraOrder->id, 'to_status' => $status],
+                ['from_status' => 'pending', 'changed_by_user_id' => $tailors[$ti]->id, 'created_at' => now()->subDay()]
+            );
+        }
+        CodeSequence::updateOrCreate(['sequence_key' => 'order_code'], ['next_value' => 1008]);
 
         $request = TailoringRequest::firstOrCreate(
             ['client_id' => $clients[0]->id, 'tailor_id' => $tailors[0]->id, 'status' => 'pending'],
             ['first_name' => 'Nadia', 'last_name' => 'El Fassi', 'city' => 'Casablanca',
-             'phone' => '+212611111111', 'desired_date' => now()->addDays(30)->toDateString(),
+             'phone' => '+212611111101', 'desired_date' => now()->addDays(30)->toDateString(),
              'garment_type' => 'Caftan',
              'description' => 'Je souhaite un caftan brodé pour une cérémonie, avec essayage à l’atelier.',
              'measurements' => ['shoulders' => 44, 'chest' => 96, 'waist' => 80, 'hips' => 100,
                  'sleeve' => 62, 'neck' => 38, 'length' => 140, 'notes' => null]]
         );
+
+        foreach ([[4, 4, 'pending', 'Takchita'], [5, 6, 'pending', 'Caftan'], [7, 1, 'accepted', 'Costume'], [9, 9, 'declined', 'Robe']] as [$ci, $ti, $status, $garment]) {
+            TailoringRequest::firstOrCreate(
+                ['client_id' => $clients[$ci]->id, 'tailor_id' => $tailors[$ti]->id, 'status' => $status],
+                ['first_name' => $clients[$ci]->first_name, 'last_name' => $clients[$ci]->last_name,
+                 'city' => $clients[$ci]->city, 'phone' => $clients[$ci]->phone,
+                 'desired_date' => now()->addDays(21)->toDateString(), 'garment_type' => $garment,
+                 'description' => $garment.' sur mesure pour une cérémonie familiale, essayage à l’atelier.',
+                 'measurements' => ['shoulders' => 43, 'chest' => 94, 'waist' => 76, 'hips' => 99,
+                     'sleeve' => 61, 'neck' => 37, 'length' => 142, 'notes' => null]]
+            );
+        }
 
         $reviews = [
             [1, 0, 5, 'Travail soigné.'],
@@ -170,6 +252,21 @@ class KhayatiSeeder extends Seeder
             [3, 3, 5, 'Mesures précises.'],
             [0, 4, 5, 'Takchita magnifique.'],
             [1, 5, 3, 'Correct, délais un peu longs.'],
+            [4, 0, 5, 'Broderie magnifique, on sent le travail main.'],
+            [6, 0, 4, 'Essayage agréable et conseils de tissu précieux.'],
+            [5, 1, 5, 'Costume impeccable, tombé parfait.'],
+            [8, 2, 5, 'Robe livrée avant la date prévue.'],
+            [10, 3, 4, 'Djellaba confortable, finitions propres.'],
+            [12, 4, 5, 'Takchita splendide pour mon mariage.'],
+            [13, 5, 4, 'Bonne coupe, atelier accueillant.'],
+            [14, 6, 5, 'Caftan en crêpe superbe, je recommande vivement.'],
+            [7, 7, 4, 'Retouches rapides et soignées.'],
+            [9, 8, 5, 'Mdamma brodée magnifique, travail sérieux.'],
+            [11, 9, 5, 'Robe ajustée parfaitement après essayage.'],
+            [3, 6, 4, 'Accueil chaleureux, délais respectés.'],
+            [6, 8, 5, 'Finitions haut de gamme, prix honnête.'],
+            [10, 9, 4, 'Très satisfaite de ma robe de cérémonie.'],
+            [14, 2, 5, 'Caftan en soie magnifique, merci pour les conseils.'],
         ];
         foreach ($reviews as [$clientIndex, $tailorIndex, $stars, $comment]) {
             Review::updateOrCreate(
