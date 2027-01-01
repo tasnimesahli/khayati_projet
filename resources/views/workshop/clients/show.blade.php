@@ -19,7 +19,7 @@
                 <dd class="mt-1">{{ $client->city ? \App\Support\Cities::label($client->city) : '—' }}</dd></div>
             <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.address') }}</dt><dd class="mt-1">{{ $client->address ?: '—' }}</dd></div>
         </dl>
-        <h2 class="mt-6 text-lg font-bold">{{ __('demo.my_measurements') }}</h2>
+        <h2 class="mt-6 text-lg font-bold text-emerald-atelier dark:text-[#F4F0E6]">{{ __('demo.my_measurements') }}</h2>
         <dl class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             @foreach (['shoulders','chest','waist','hips','sleeves','neck','total_length'] as $field)
                 <div class="rounded-2xl bg-stone-soft px-3 py-2 dark:bg-white/5">
@@ -31,7 +31,7 @@
         @if ($client->notes)<p class="mt-4 whitespace-pre-line text-sm text-stone-600 dark:text-stone-300">{{ $client->notes }}</p>@endif
     </div>
 
-    <h2 class="mt-8 text-xl font-bold">{{ __('demo.dashboard_orders') }}</h2>
+    <h2 class="mt-8 text-xl font-bold text-emerald-atelier dark:text-[#F4F0E6]">{{ __('demo.dashboard_orders') }}</h2>
     @if ($client->orders->isEmpty())
         <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_orders') }}</p>
     @else
@@ -61,12 +61,13 @@
     @endif
 
     <div class="card mt-8">
-        <h2 class="text-lg font-bold">{{ __('workshop.link_title') }}</h2>
+        <h2 class="text-lg font-bold text-emerald-atelier dark:text-[#F4F0E6]">{{ __('workshop.link_title') }}</h2>
+        <p class="mt-2 text-sm text-stone-600 dark:text-[#B9C4BC]">{{ __('workshop.link_intro') }}</p>
         @if ($client->linkedUser)
-            <p class="mt-2 text-sm">{{ __('workshop.linked_to') }} : {{ $client->linkedUser->name }} (<span dir="ltr">{{ $client->linkedUser->email }}</span>)</p>
+            <p class="mt-3 text-sm font-semibold text-ink dark:text-[#F4F0E6]">{{ __('workshop.linked_to', ['name' => $client->linkedUser->name, 'email' => $client->linkedUser->email]) }}</p>
             <form method="POST" action="{{ route('clients.unlink', $client) }}" class="mt-4">
                 @csrf @method('DELETE')
-                <button class="btn-ghost">{{ __('workshop.unlink') }}</button>
+                <button class="btn-ghost">{{ __('workshop.unlink_button') }}</button>
             </form>
         @else
             <form method="POST" action="{{ route('clients.link', $client) }}" class="mt-4 space-y-3">
@@ -78,7 +79,7 @@
                     <input type="checkbox" name="confirm_link" value="1" required class="mt-1 accent-emerald-atelier">
                     {{ __('workshop.link_confirm') }}
                 </label>
-                <button class="btn-primary">{{ __('workshop.link') }}</button>
+                <button class="btn-primary">{{ __('workshop.link_button') }}</button>
             </form>
         @endif
         <form method="POST" action="{{ route('clients.destroy', $client) }}" class="mt-6 border-t border-stone-200 pt-5 dark:border-white/10"
