@@ -3,7 +3,7 @@ namespace App\Services;
 use App\Models\PortfolioItem;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use App\Support\PublicUploads;
 class PortfolioService
 {
     public function create(User $tailor, UploadedFile $image, array $data): PortfolioItem
@@ -37,11 +37,8 @@ class PortfolioService
 
     private function deleteLocalFile(PortfolioItem $item): void
     {
-        // External URLs and bundled demo/brand assets are never deleted from disk.
-        if (! str_starts_with($item->image_path, 'http://')
-            && ! str_starts_with($item->image_path, 'https://')
-            && ! str_starts_with($item->image_path, 'images/')) {
-            Storage::disk('public')->delete($item->image_path);
-        }
+        // Only uploads this app stored under portfolio/ are unlinked;
+        // external URLs, bundled assets and traversal paths are kept.
+        PublicUploads::deleteIfOwned($item->image_path);
     }
 }

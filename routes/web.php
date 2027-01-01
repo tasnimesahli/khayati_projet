@@ -19,7 +19,7 @@ use App\Http\Controllers\TrackingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::post('/locale', [HomeController::class, 'updateLocale'])->name('locale.update');
+Route::post('/locale', [HomeController::class, 'updateLocale'])->middleware('throttle:30,1')->name('locale.update');
 Route::get('/tailors', [TailorController::class, 'index'])->name('tailors.index');
 Route::get('/tailors/search', [TailorController::class, 'search'])->name('tailors.search');
 Route::get('/tailors/{slug}', [TailorController::class, 'show'])->name('tailors.show');
@@ -42,7 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/settings/password', [PasswordController::class, 'update'])->name('settings.password.update');
     Route::put('/settings/preferences', [SettingsController::class, 'preferences'])->name('settings.preferences');
-    Route::post('/settings/theme', [SettingsController::class, 'theme'])->name('settings.theme');
+    Route::post('/settings/theme', [SettingsController::class, 'theme'])->middleware('throttle:30,1')->name('settings.theme');
     Route::delete('/settings/account', [SettingsController::class, 'destroy'])->name('settings.destroy');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');

@@ -5,6 +5,7 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use App\Services\CodeSequenceService;
 use App\Services\OrderService;
+use App\Support\LikePattern;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,11 +21,12 @@ class OrderController extends Controller
         $search = trim((string) $request->query('q', ''));
         $orders = $request->user()->orders()->with('tailorClient:id,name')
             ->when(in_array($status, Order::STATUSES, true), fn ($q) => $q->where('status', $status))
-            ->when($search !== '', fn ($q) => $q->where(fn ($inner) => $inner
-                ->where('order_code', 'like', "%{$search}%")
-                ->orWhere('tracking_code', 'like', "%{$search}%")
-                ->orWhere('clothing_type', 'like', "%{$search}%")
-                ->orWhereHas('tailorClient', fn ($c) => $c->where('name', 'like', "%{$search}%"))))
+            ->when($search !== '', fn ($q) => $q->where(fn ($inner) => LikePattern::whereContains(
+                LikePattern::whereContains(
+                    LikePattern::whereContains($inner, 'order_code', $search),
+                    'tracking_code', $search, 'or'),
+                'clothing_type', $search, 'or')
+                ->orWhereHas('tailorClient', fn ($c) => LikePattern::whereContains($c, 'name', $search))))
             ->latest()->paginate(12)->withQueryString();
         return view('workshop.orders.index', compact('orders', 'status', 'search'));
     }

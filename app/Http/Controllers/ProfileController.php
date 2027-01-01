@@ -1,8 +1,8 @@
 <?php
 namespace App\Http\Controllers;
+use App\Support\PublicUploads;
 use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Models\TailorProfile;
 class ProfileController extends Controller
@@ -13,7 +13,7 @@ class ProfileController extends Controller
         $user = $request->user();
         if ($request->hasFile('avatar')) {
             if ($user->avatar_path && ! str_starts_with($user->avatar_path, 'http')) {
-                Storage::disk('public')->delete($user->avatar_path);
+                PublicUploads::deleteIfOwned($user->avatar_path);
             }
             $data['avatar_path'] = $request->file('avatar')->store('avatars', 'public');
         }

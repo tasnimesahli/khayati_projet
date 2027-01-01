@@ -29,3 +29,13 @@ html[dir='rtl'] .font-display { font-family: var(--font-arabic); }
   .card { @apply rounded-3xl border border-emerald-atelier/15 bg-white/60 dark:bg-white/5 p-6 sm:p-8 shadow-sm; }
   .error { @apply text-sm text-clay mt-1 font-medium; }
 }
+
+/* Stage 9 accessibility: visible keyboard focus everywhere, calmer motion. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

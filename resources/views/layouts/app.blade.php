@@ -15,8 +15,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-ivory text-ink antialiased dark:bg-ink dark:text-ivory min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-emerald-atelier focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ivory">{{ __('app.skip_to_content') }}</a>
     <x-navbar />
-    <main class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 outline-none">
         @if (session('status')) <div class="mx-auto max-w-6xl px-4 pt-5"><p class="rounded-2xl bg-emerald-atelier text-ivory px-5 py-3 text-sm font-semibold" role="status">{{ session('status') }}</p></div> @endif
         @yield('content')
     </main>

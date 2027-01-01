@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\TailorProfile;
 use App\Models\User;
 use App\Support\Cities;
+use App\Support\LikePattern;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -30,11 +31,10 @@ class TailorDiscoveryService
 
         $term = trim((string) ($filters['q'] ?? ''));
         if ($term !== '') {
-            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
-            $query->where(function (Builder $inner) use ($like) {
-                $inner->where('users.name', 'like', $like)
-                    ->orWhere('tailor_profiles.shop_name', 'like', $like)
-                    ->orWhere('tailor_profiles.specialty', 'like', $like);
+            $query->where(function (Builder $inner) use ($term) {
+                LikePattern::whereContains($inner, 'users.name', $term);
+                LikePattern::whereContains($inner, 'tailor_profiles.shop_name', $term, 'or');
+                LikePattern::whereContains($inner, 'tailor_profiles.specialty', $term, 'or');
             });
         }
 

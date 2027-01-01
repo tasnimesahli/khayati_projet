@@ -5,6 +5,7 @@ use App\Http\Requests\StoreTailorClientRequest;
 use App\Http\Requests\UpdateTailorClientRequest;
 use App\Models\TailorClient;
 use App\Services\TailorClientService;
+use App\Support\LikePattern;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -16,10 +17,11 @@ class TailorClientController extends Controller
         $search = trim((string) $request->query('q', ''));
         $clients = $request->user()->tailorClients()->with('linkedUser:id,name,email')
             ->withCount('orders')
-            ->when($search !== '', fn ($q) => $q->where(fn ($inner) => $inner
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('phone', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")))
+            ->when($search !== '', fn ($q) => $q->where(fn ($inner) => LikePattern::whereContains(
+                LikePattern::whereContains(
+                    LikePattern::whereContains($inner, 'name', $search),
+                    'phone', $search, 'or'),
+                'email', $search, 'or')))
             ->latest()->paginate(12)->withQueryString();
         return view('workshop.clients.index', compact('clients', 'search'));
     }

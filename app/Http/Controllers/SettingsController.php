@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers;
+use App\Support\PublicUploads;
 use App\Support\Cities;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 class SettingsController extends Controller
@@ -39,7 +39,7 @@ class SettingsController extends Controller
         $request->validate(['password' => ['required','current_password']]);
         $user = $request->user();
         if ($user->avatar_path && ! str_starts_with($user->avatar_path, 'http')) {
-            Storage::disk('public')->delete($user->avatar_path);
+            PublicUploads::deleteIfOwned($user->avatar_path);
         }
         Auth::guard('web')->logout();
         $user->delete(); // FK cascades + notification cleanup in User::booted

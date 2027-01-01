@@ -6,12 +6,14 @@ Built with Laravel, Blade, Tailwind CSS, Preline UI and MySQL. Arabic/French/Eng
 
 ## Status
 
-Stage 8 — verified legacy migration tooling for both the repo workshop and
-ZIP marketplace schemas, tested with synthetic fixtures only. Marketplace,
-workshop/CRM, tracking, in-app notifications, and Arabic/French/English RTL
-are implemented on `rebuild/laravel`. Development preview uses demo data
-only; no real customer data has been imported and this is not production.
-See `docs/STAGE8_MIGRATION.md` before any future data migration.
+Stage 9 — security hardening and QA (headers, throttling, authorization
+matrices, XSS/SQLi/upload tests, accessibility pass; see
+`docs/STAGE9_HARDENING.md`). Marketplace, workshop/CRM, tracking, in-app
+notifications, Arabic/French/English RTL, and verified legacy migration
+tooling (synthetic fixtures only) are implemented on `rebuild/laravel`.
+Development preview uses demo data only; no real customer data has been
+imported and this is not production. See `docs/STAGE8_MIGRATION.md` before
+any future data migration.
 
 ## Demo login (local only)
 
