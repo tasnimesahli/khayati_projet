@@ -9,9 +9,17 @@
             </span>
         </a>
         <div class="ms-auto flex items-center gap-2 sm:gap-4 text-sm font-medium">
-            <span class="hidden md:inline text-emerald-atelier dark:text-ivory">{{ __('app.nav_home') }}</span>
-            <span class="hidden md:inline opacity-60">{{ __('app.nav_explore') }}</span>
-            <span class="hidden lg:inline opacity-60">{{ __('app.nav_track') }}</span>
+            <a href="{{ route('home') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_home') }}</a>
+            @auth
+                <a href="{{ route('notifications.index') }}" class="relative px-2 py-1" aria-label="{{ __('notifications.title') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                    @if (auth()->user()->unreadNotifications()->count()) <span class="absolute -top-1 -end-1 rounded-full bg-clay text-white text-[10px] font-bold px-1.5">{{ auth()->user()->unreadNotifications()->count() }}</span> @endif
+                </a>
+                <a href="{{ route('settings.index') }}" class="hidden sm:inline hover:text-clay">{{ auth()->user()->name }}</a>
+                <form method="POST" action="{{ route('logout') }}">@csrf <button class="btn-ghost !px-3 !py-1 text-xs">{{ __('auth.logout') }}</button></form>
+            @else
+                <a href="{{ route('login') }}" class="hover:text-clay">{{ __('auth.login') }}</a>
+                <a href="{{ route('register') }}" class="btn-primary !px-4 !py-1.5 text-xs">{{ __('auth.register') }}</a>
+            @endauth
             <form method="POST" action="{{ route('locale.update') }}" class="flex items-center gap-1" aria-label="Language">
                 @csrf
                 @foreach (['fr' => 'FR', 'ar' => 'عر', 'en' => 'EN'] as $code => $label)

@@ -19,3 +19,13 @@ body { font-family: var(--font-sans); }
 .font-display { font-family: var(--font-display); }
 html[dir='rtl'] .font-display { font-family: var(--font-arabic); }
 .stitch { background-image: linear-gradient(to right, var(--color-saffron) 55%, transparent 45%); background-size: 14px 2px; background-repeat: repeat-x; height: 2px; }
+
+@layer components {
+  .field { @apply w-full rounded-xl border border-emerald-atelier/25 bg-white/80 dark:bg-white/5 px-3.5 py-2.5 text-sm outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30; }
+  .label { @apply block text-sm font-semibold mb-1.5; }
+  .btn-primary { @apply inline-flex items-center justify-center rounded-full bg-emerald-atelier text-ivory px-5 py-2.5 text-sm font-bold hover:bg-saffron hover:text-ink transition; }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-full border border-emerald-atelier/30 px-4 py-2 text-sm font-semibold hover:border-saffron transition; }
+  .btn-danger { @apply inline-flex items-center justify-center rounded-full bg-clay text-white px-5 py-2.5 text-sm font-bold hover:opacity-90 transition; }
+  .card { @apply rounded-3xl border border-emerald-atelier/15 bg-white/60 dark:bg-white/5 p-6 sm:p-8 shadow-sm; }
+  .error { @apply text-sm text-clay mt-1 font-medium; }
+}

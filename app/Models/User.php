@@ -49,6 +49,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function avatarUrl(): ?string
+    {
+        if (! $this->avatar_path) { return null; }
+        return str_starts_with($this->avatar_path, 'http') ? $this->avatar_path : asset('storage/'.$this->avatar_path);
+    }
     public function isTailor(): bool { return $this->role === self::ROLE_TAILOR; }
     public function isClient(): bool { return $this->role === self::ROLE_CLIENT; }
 

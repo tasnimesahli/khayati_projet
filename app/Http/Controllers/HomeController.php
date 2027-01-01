@@ -10,6 +10,7 @@ class HomeController extends Controller
     {
         $validated = $request->validate(['locale' => ['required', 'in:fr,ar,en']]);
         $request->session()->put('locale', $validated['locale']);
+        $request->user()?->update(['locale' => $validated['locale']]);
         return redirect()->back();
     }
 }

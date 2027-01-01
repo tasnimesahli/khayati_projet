@@ -1,11 +1,48 @@
 <?php
 return [
-    'request_received' => ['title' => 'Nouvelle demande', 'body' => 'Vous avez reçu une nouvelle demande de couture.'],
-    'request_accepted' => ['title' => 'request_accepted', 'body' => 'request_accepted'],
-    'request_declined' => ['title' => 'request_declined', 'body' => 'request_declined'],
-    'review_received' => ['title' => 'review_received', 'body' => 'review_received'],
-    'order_status_changed' => ['title' => 'order_status_changed', 'body' => 'order_status_changed'],
-    'order_updated' => ['title' => 'order_updated', 'body' => 'order_updated'],
-    'order_ready' => ['title' => 'order_ready', 'body' => 'order_ready'],
-    'account_welcome' => ['title' => 'account_welcome', 'body' => 'account_welcome'],
+    'title' => 'Notifications',
+    'empty' => 'Aucune notification pour le moment.',
+    'mark_all' => 'Tout marquer comme lu',
+    'all_read' => 'Toutes les notifications sont lues.',
+    'unread' => 'Non lue',
+    'request' => [
+        'received' => [
+            'title' => 'Nouvelle demande',
+            'body' => ':client_name vous a envoyé une demande de couture.',
+        ],
+        'accepted' => [
+            'title' => 'Demande acceptée',
+            'body' => ':tailor_name a accepté votre demande.',
+        ],
+        'declined' => [
+            'title' => 'Demande refusée',
+            'body' => ':tailor_name a refusé votre demande.',
+        ],
+    ],
+    'review' => [
+        'received' => [
+            'title' => 'Nouvel avis',
+            'body' => ':client_name a laissé un avis de :stars étoiles.',
+        ],
+    ],
+    'order' => [
+        'status_changed' => [
+            'title' => 'Commande mise à jour',
+            'body' => 'La commande :order_code est maintenant :status.',
+        ],
+        'updated' => [
+            'title' => 'Commande modifiée',
+            'body' => 'Des informations de la commande :order_code ont été mises à jour.',
+        ],
+        'ready' => [
+            'title' => 'Commande prête',
+            'body' => 'Votre commande :order_code est prête.',
+        ],
+    ],
+    'account' => [
+        'welcome' => [
+            'title' => 'Bienvenue chez Khayati',
+            'body' => 'Bonjour :name, votre compte est prêt.',
+        ],
+    ],
 ];

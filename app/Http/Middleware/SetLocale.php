@@ -9,7 +9,7 @@ class SetLocale
     public const SUPPORTED = ['fr', 'ar', 'en'];
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->session()->get('locale', config('app.locale', 'fr'));
+        $locale = $request->session()->get('locale') ?? $request->user()?->locale ?? config('app.locale', 'fr');
         if (! in_array($locale, self::SUPPORTED, true)) { $locale = 'fr'; }
         App::setLocale($locale);
         return $next($request);
