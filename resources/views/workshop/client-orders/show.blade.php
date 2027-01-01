@@ -80,7 +80,7 @@
     @endif
 
     @if ($order->status === 'delivered' && $order->tailor?->tailorProfile)
-        <div class="card mt-8">
+        <div class="card mt-8" id="avis">
             <h2 class="text-lg font-bold">{{ $ownReview ? __('demo.edit_review') : __('demo.leave_review') }}</h2>
             <div class="mt-4">
                 @include('partials.review-form', ['slug' => $order->tailor->tailorProfile->slug, 'ownReview' => $ownReview])

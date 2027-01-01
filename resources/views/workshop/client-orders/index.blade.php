@@ -21,7 +21,12 @@
                         <td dir="ltr">{{ $order->tracking_code }}</td>
                         <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
                         <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
-                        <td><a href="{{ route('client.orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a></td>
+                        <td><div class="flex flex-wrap gap-2">
+                            <a href="{{ route('client.orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a>
+                            @if ($order->status === 'delivered')
+                                <a href="{{ route('client.orders.show', $order) }}#avis" class="btn-primary !px-3 !py-1.5">{{ __('demo.leave_review') }}</a>
+                            @endif
+                        </div></td>
                     </tr>
                 @endforeach
                 </tbody>
