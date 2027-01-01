@@ -2,7 +2,11 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ClientProfileController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\TailoringRequestController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
@@ -38,4 +42,26 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
+
+    Route::get('/requests', [TailoringRequestController::class, 'index'])->name('requests.index');
+    Route::get('/requests/{tailoringRequest}', [TailoringRequestController::class, 'show'])->name('requests.show');
+    Route::patch('/requests/{tailoringRequest}/status', [TailoringRequestController::class, 'update'])
+        ->middleware('role:tailor')->name('requests.update');
+    Route::post('/tailors/{slug}/requests', [TailoringRequestController::class, 'store'])
+        ->middleware(['role:client', 'throttle:10,1'])->name('requests.store');
+    Route::post('/tailors/{slug}/reviews', [ReviewController::class, 'store'])
+        ->middleware(['role:client', 'throttle:10,1'])->name('reviews.store');
+
+    Route::middleware('role:tailor')->group(function () {
+        Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
+        Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
+        Route::put('/portfolio/{portfolioItem}', [PortfolioController::class, 'update'])->name('portfolio.update');
+        Route::delete('/portfolio/{portfolioItem}', [PortfolioController::class, 'destroy'])->name('portfolio.destroy');
+    });
+
+    Route::middleware('role:client')->group(function () {
+        Route::get('/my-profile', [ClientProfileController::class, 'show'])->name('client.profile');
+        Route::put('/my-profile', [ClientProfileController::class, 'update'])->name('client.profile.update');
+        Route::put('/my-profile/measurements', [ClientProfileController::class, 'updateMeasurements'])->name('measurements.update');
+    });
 });

@@ -13,6 +13,12 @@
             <a href="{{ route('tailors.index') }}" class="hidden md:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_explore') }}</a>
             <a href="{{ route('tailors.search') }}" class="hidden lg:inline text-emerald-atelier dark:text-ivory hover:text-clay">{{ __('app.nav_search') }}</a>
             @auth
+                <a href="{{ route('requests.index') }}" class="hidden md:inline hover:text-clay">{{ __('marketplace.nav_requests') }}</a>
+                @if (auth()->user()->isClient())
+                    <a href="{{ route('client.profile') }}" class="hidden lg:inline hover:text-clay">{{ __('marketplace.nav_my_profile') }}</a>
+                @else
+                    <a href="{{ route('portfolio.index') }}" class="hidden lg:inline hover:text-clay">{{ __('marketplace.nav_portfolio') }}</a>
+                @endif
                 <a href="{{ route('notifications.index') }}" class="relative px-2 py-1" aria-label="{{ __('notifications.title') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
                     @if (auth()->user()->unreadNotifications()->count()) <span class="absolute -top-1 -end-1 rounded-full bg-clay text-white text-[10px] font-bold px-1.5">{{ auth()->user()->unreadNotifications()->count() }}</span> @endif
                 </a>

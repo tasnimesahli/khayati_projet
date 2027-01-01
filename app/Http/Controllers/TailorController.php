@@ -34,7 +34,14 @@ class TailorController extends Controller
             ->paginate(5, ['*'], 'reviews_page')
             ->withQueryString();
 
-        return view('tailors.show', compact('tailor', 'portfolio', 'reviews'));
+        $ownReview = auth()->user()?->isClient()
+            ? $tailor->receivedReviews()->where('client_id', auth()->id())->latest()->first()
+            : null;
+        $hasPendingRequest = auth()->user()?->isClient()
+            ? $tailor->receivedRequests()->where('client_id', auth()->id())->where('status', 'pending')->exists()
+            : false;
+
+        return view('tailors.show', compact('tailor', 'portfolio', 'reviews', 'ownReview', 'hasPendingRequest'));
     }
 
     private function listing(Request $request, string $mode): View

@@ -61,12 +61,12 @@ class StageTwoAuthTest extends TestCase
         $user = User::factory()->tailor()->create(['email'=>'login@test.example','username'=>'login-name',
             'password'=>Hash::make('password123')]);
         $this->post('/login', ['identifier'=>'login@test.example','password'=>'password123'])
-            ->assertRedirect(route('settings.index'));
+            ->assertRedirect(route('requests.index'));
         $this->assertAuthenticatedAs($user);
         $this->post('/logout')->assertRedirect(route('home'));
         $this->assertGuest();
         $this->post('/login', ['identifier'=>'login-name','password'=>'password123','remember'=>'1'])
-            ->assertRedirect(route('settings.index'));
+            ->assertRedirect(route('requests.index'));
         $this->assertAuthenticatedAs($user);
         $this->assertNotNull($user->fresh()->remember_token);
     }
@@ -166,6 +166,6 @@ class StageTwoAuthTest extends TestCase
         $this->get('/settings')->assertRedirect(route('login'));
         $this->get('/notifications')->assertRedirect(route('login'));
         $client = User::factory()->create(['role'=>'client']);
-        $this->actingAs($client)->get('/login')->assertRedirect(route('settings.index'));
+        $this->actingAs($client)->get('/login')->assertRedirect(route('requests.index'));
     }
 }

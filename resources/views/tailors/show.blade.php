@@ -68,6 +68,40 @@
                     <nav class="mt-6" aria-label="Pagination">{{ $reviews->links() }}</nav>
                 @endif
             </section>
+            <section class="mt-10 card" aria-labelledby="review-form-title">
+                <h2 id="review-form-title" class="font-display text-2xl">{{ __('marketplace.review_title') }}</h2>
+                @guest
+                    <p class="mt-2 text-sm opacity-80">{{ __('marketplace.review_guest') }}</p>
+                    <a href="{{ route('login') }}" class="btn-ghost mt-4">{{ __('discovery.login') }}</a>
+                @else
+                    @if (auth()->user()->isTailor())
+                        <p class="mt-2 text-sm opacity-80">{{ __('marketplace.review_tailor') }}</p>
+                    @elseif ($ownReview)
+                        <p class="mt-3 text-sm font-bold">{{ __('marketplace.review_own') }}</p>
+                        <p class="text-saffron" aria-label="{{ __('discovery.rating_out_of', ['rating' => $ownReview->stars]) }}">{{ str_repeat('★', $ownReview->stars) }}{{ str_repeat('☆', 5 - $ownReview->stars) }}</p>
+                        @if ($ownReview->comment)<p class="mt-1 opacity-85">{{ $ownReview->comment }}</p>@endif
+                    @else
+                        <form method="POST" action="{{ route('reviews.store', $profile->slug) }}" class="mt-4 space-y-4">
+                            @csrf
+                            <fieldset>
+                                <legend class="label">{{ __('marketplace.review_stars') }}</legend>
+                                <div class="flex gap-2" role="radiogroup" aria-label="{{ __('marketplace.review_stars') }}">
+                                    @foreach (range(5, 1) as $star)
+                                        <label class="cursor-pointer rounded-full border border-emerald-atelier/25 px-3 py-1.5 text-sm font-bold hover:border-saffron has-[:checked]:bg-saffron has-[:checked]:text-ink">
+                                            <input type="radio" name="stars" value="{{ $star }}" required class="sr-only" @checked(old('stars') == $star)>{{ $star }} ★
+                                        </label>
+                                    @endforeach
+                                </div>
+                                @error('stars')<p class="error">{{ $message }}</p>@enderror
+                            </fieldset>
+                            <div><label class="label" for="review-comment">{{ __('marketplace.review_comment') }}</label>
+                                <textarea id="review-comment" name="comment" rows="3" placeholder="{{ __('marketplace.review_placeholder') }}" class="field">{{ old('comment') }}</textarea>
+                                @error('comment')<p class="error">{{ $message }}</p>@enderror</div>
+                            <button class="btn-primary">{{ __('marketplace.review_submit') }}</button>
+                        </form>
+                    @endif
+                @endguest
+            </section>
         </div>
 
         <aside class="space-y-5 lg:sticky lg:top-24 self-start">
@@ -76,7 +110,10 @@
                     <section class="card border-saffron/50">
                         <h2 class="font-display text-xl">{{ __('discovery.owner_title') }}</h2>
                         <p class="mt-2 text-sm opacity-80">{{ __('discovery.owner_text') }}</p>
-                        <a href="{{ route('settings.index') }}" class="btn-primary mt-4">{{ __('discovery.edit_profile') }}</a>
+                        <div class="mt-4 flex flex-wrap gap-3">
+                            <a href="{{ route('settings.index') }}" class="btn-primary">{{ __('discovery.edit_profile') }}</a>
+                            <a href="{{ route('portfolio.index') }}" class="btn-ghost">{{ __('marketplace.portfolio_manage') }}</a>
+                        </div>
                     </section>
                 @endif
             @endauth
@@ -90,7 +127,24 @@
                         <a href="{{ route('login') }}" class="btn-ghost">{{ __('discovery.login') }}</a>
                     </div>
                 @else
-                    <p class="mt-2 text-sm opacity-80">{{ auth()->user()->isClient() ? __('discovery.request_client') : __('discovery.request_tailor') }}</p>
+                    @if (auth()->user()->isTailor())
+                        <p class="mt-2 text-sm opacity-80">{{ __('discovery.request_tailor') }}</p>
+                    @elseif ($hasPendingRequest)
+                        <p class="mt-2 text-sm opacity-80">{{ __('marketplace.request_duplicate_pending') }}</p>
+                        <a href="{{ route('requests.index') }}" class="btn-ghost mt-4">{{ __('marketplace.nav_requests') }}</a>
+                    @else
+                        <details class="mt-3" @if ($errors->has('description')) open @endif>
+                            <summary class="btn-primary cursor-pointer list-none">{{ __('marketplace.request_send') }}</summary>
+                            <form method="POST" action="{{ route('requests.store', $profile->slug) }}" class="mt-4 space-y-3">
+                                @csrf
+                                <div><label class="label" for="request-description">{{ __('marketplace.request_description') }}</label>
+                                    <textarea id="request-description" name="description" rows="4" required minlength="10" maxlength="2000"
+                                              placeholder="{{ __('marketplace.request_placeholder') }}" class="field">{{ old('description') }}</textarea>
+                                    @error('description')<p class="error">{{ $message }}</p>@enderror</div>
+                                <button class="btn-primary w-full">{{ __('marketplace.request_send') }}</button>
+                            </form>
+                        </details>
+                    @endif
                 @endguest
 
                 @if ($tailor->whatsappUrl() || $tailor->callUrl())
