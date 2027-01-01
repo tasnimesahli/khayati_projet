@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', __('auth.login'))
+@section('meta_description', __('app.meta_auth'))
 @section('content')
 <section class="mx-auto max-w-md px-4 py-14">
  <div class="card">

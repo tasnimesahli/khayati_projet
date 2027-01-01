@@ -31,7 +31,7 @@ class StageFiveWorkshopTest extends TestCase
         Order::factory()->create(['tailor_id' => $tailor->id, 'tailor_client_id' => $card->id, 'status' => 'completed', 'price' => 2000, 'advance_payment' => 2000]);
         TailoringRequest::factory()->create(['tailor_id' => $tailor->id, 'status' => 'pending']);
         $this->actingAs($tailor)->get(route('dashboard'))->assertOk()
-            ->assertSee('Tableau de bord')->assertSee('3,000.00')->assertSee('750.00');
+            ->assertSee('Tableau de bord')->assertSee('3.000,00')->assertSee('750,00');
         $this->actingAs($this->client())->get(route('dashboard'))->assertForbidden();
         $this->actingAs($this->client())->get(route('clients.index'))->assertForbidden();
         $this->actingAs($this->client())->get(route('orders.index'))->assertForbidden();

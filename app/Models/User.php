@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Notifications\ResetPasswordNotification;
 use InvalidArgumentException;
 
 #[Fillable(['name', 'username', 'email', 'password', 'phone', 'role', 'avatar_path', 'locale', 'theme'])]
@@ -62,6 +63,12 @@ class User extends Authenticatable
     }
     public function whatsappUrl(): ?string { return $this->phoneDigits() ? 'https://wa.me/'.$this->phoneDigits() : null; }
     public function callUrl(): ?string { return $this->phoneDigits() ? 'tel:+'.$this->phoneDigits() : null; }
+    /** Send the localized Khayati password-reset email instead of the framework default. */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+
     public function isTailor(): bool { return $this->role === self::ROLE_TAILOR; }
     public function isClient(): bool { return $this->role === self::ROLE_CLIENT; }
 

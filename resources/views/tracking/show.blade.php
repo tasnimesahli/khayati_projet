@@ -105,9 +105,9 @@
                 <div class="card">
                     <h2 class="font-display text-2xl">{{ __('tracking.money') }}</h2>
                     <dl class="mt-4 space-y-2 text-sm">
-                        <div class="flex justify-between"><dt>{{ __('tracking.price') }}</dt><dd class="font-bold">{{ number_format((float) $order->price, 2) }} {{ __('workshop.currency') }}</dd></div>
-                        <div class="flex justify-between"><dt>{{ __('tracking.advance') }}</dt><dd class="font-bold">{{ number_format((float) $order->advance_payment, 2) }} {{ __('workshop.currency') }}</dd></div>
-                        <div class="flex justify-between border-t border-emerald-atelier/10 pt-2"><dt>{{ __('tracking.balance') }}</dt><dd class="font-bold text-clay">{{ number_format((float) $order->balance, 2) }} {{ __('workshop.currency') }}</dd></div>
+                        <div class="flex justify-between"><dt>{{ __('tracking.price') }}</dt><dd class="font-bold">{{ \App\Support\Format::money((float) $order->price) }}</dd></div>
+                        <div class="flex justify-between"><dt>{{ __('tracking.advance') }}</dt><dd class="font-bold">{{ \App\Support\Format::money((float) $order->advance_payment) }}</dd></div>
+                        <div class="flex justify-between border-t border-emerald-atelier/10 pt-2"><dt>{{ __('tracking.balance') }}</dt><dd class="font-bold text-clay">{{ \App\Support\Format::money((float) $order->balance) }}</dd></div>
                     </dl>
                 </div>
 
@@ -115,7 +115,7 @@
                     <h2 class="font-display text-2xl">{{ __('tracking.atelier') }}</h2>
                     <p class="font-display mt-3 text-xl text-emerald-atelier dark:text-ivory">{{ $profile?->shop_name ?: $order->tailor?->name }}</p>
                     @if ($profile?->city)
-                        <p class="mt-1 text-sm opacity-75">{{ $profile->city }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
+                        <p class="mt-1 text-sm opacity-75">{{ \App\Support\Cities::label($profile->city) }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
                     @endif
                     <div class="mt-5 flex flex-wrap gap-2">
                         @if ($order->tailor?->whatsappUrl())

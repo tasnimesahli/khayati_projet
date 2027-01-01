@@ -8,7 +8,7 @@
                 <a class="hover:text-clay" href="{{ route('tailors.show', $profile->slug) }}">{{ $profile->shop_name ?: $tailor->name }}</a>
             </h3>
             <p class="text-sm opacity-75">{{ $tailor->name }}</p>
-            <p class="mt-1 text-sm font-semibold text-clay">{{ $profile->city }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
+            <p class="mt-1 text-sm font-semibold text-clay">{{ \App\Support\Cities::label($profile->city) }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
         </div>
     </div>
     <x-rating-stars :rating="$profile->average_rating" :count="$profile->reviews_count" />

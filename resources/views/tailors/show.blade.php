@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @php($profile = $tailor->tailorProfile)
-@section('title', ($profile->shop_name ?: $tailor->name).' — '.$profile->city)
+@section('title', ($profile->shop_name ?: $tailor->name).' — '.\App\Support\Cities::label($profile->city))
 @section('meta_description', $profile->bio ?: __('discovery.meta_explore'))
 @section('content')
 <section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-    <a href="{{ route('tailors.index') }}" class="text-sm font-semibold text-clay hover:underline">← {{ __('discovery.explore') }}</a>
+    <a href="{{ route('tailors.index') }}" class="text-sm font-semibold text-clay hover:underline"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('discovery.explore') }}</a>
 
     <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
@@ -12,7 +12,7 @@
                 <div class="flex flex-col sm:flex-row gap-6">
                     <x-tailor-avatar :tailor="$tailor" size="h-32 w-32 text-4xl shrink-0" />
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-[0.25em] text-clay">{{ $profile->city }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.25em] text-clay">{{ \App\Support\Cities::label($profile->city) }}@if ($profile->specialty) · {{ $profile->specialty }}@endif</p>
                         <h1 class="font-display mt-2 text-4xl font-semibold text-emerald-atelier dark:text-ivory">{{ $profile->shop_name ?: $tailor->name }}</h1>
                         <p class="mt-1 opacity-75">{{ $tailor->name }}</p>
                         <div class="mt-3"><x-rating-stars :rating="$profile->average_rating" :count="$profile->reviews_count" /></div>
@@ -65,7 +65,7 @@
                             </article>
                         @endforeach
                     </div>
-                    <nav class="mt-6" aria-label="Pagination">{{ $reviews->links() }}</nav>
+                    <nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $reviews->links() }}</nav>
                 @endif
             </section>
             <section class="mt-10 card" aria-labelledby="review-form-title">

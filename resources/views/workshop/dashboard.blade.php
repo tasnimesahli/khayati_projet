@@ -9,11 +9,11 @@
   <a class="btn-primary" href="{{ route('orders.create') }}">{{ __('workshop.new_order') }}</a></div>
  </div>
  <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-  @foreach ([['stat_clients',$stats['clients'],route('clients.index')],['stat_orders',$stats['orders'],route('orders.index')],['stat_active',$stats['active'],route('orders.index',['status'=>'in_progress'])],['stat_pending_requests',$stats['pending_requests'],route('requests.index')],['stat_completed',$stats['completed'],route('orders.index',['status'=>'completed'])],['stat_delivered',$stats['delivered'],route('orders.index',['status'=>'delivered'])],['stat_revenue',number_format($stats['revenue'],2).' '.__('workshop.currency'),route('orders.index')],['stat_outstanding',number_format($stats['outstanding'],2).' '.__('workshop.currency'),route('orders.index')]] as [$label,$value,$url])
+  @foreach ([['stat_clients',$stats['clients'],route('clients.index')],['stat_orders',$stats['orders'],route('orders.index')],['stat_active',$stats['active'],route('orders.index',['status'=>'in_progress'])],['stat_pending_requests',$stats['pending_requests'],route('requests.index')],['stat_completed',$stats['completed'],route('orders.index',['status'=>'completed'])],['stat_delivered',$stats['delivered'],route('orders.index',['status'=>'delivered'])],['stat_revenue',\App\Support\Format::money($stats['revenue']),route('orders.index')],['stat_outstanding',\App\Support\Format::money($stats['outstanding']),route('orders.index')]] as [$label,$value,$url])
    <a href="{{ $url }}" class="card !p-5 hover:border-saffron transition"><p class="text-xs font-bold uppercase tracking-wide opacity-60">{{ __('workshop.'.$label) }}</p><p class="font-display text-3xl mt-2 text-emerald-atelier dark:text-ivory">{{ $value }}</p></a>
   @endforeach
  </div>
- <p class="mt-4 text-sm opacity-75">{{ __('workshop.stat_collected') }} : <strong>{{ number_format($stats['collected'],2) }} {{ __('workshop.currency') }}</strong></p>
+ <p class="mt-4 text-sm opacity-75">{{ __('workshop.stat_collected') }} : <strong>{{ \App\Support\Format::money($stats['collected']) }}</strong></p>
  <div class="mt-10 grid lg:grid-cols-2 gap-6">
   <div class="card">
    <div class="flex justify-between items-center"><h2 class="font-display text-2xl">{{ __('workshop.recent_orders') }}</h2><a class="text-sm font-bold hover:text-clay" href="{{ route('orders.index') }}">{{ __('workshop.view_all') }}</a></div>
@@ -21,7 +21,7 @@
     <a href="{{ route('orders.show',$order) }}" class="flex items-center gap-3 py-3 border-b border-emerald-atelier/10 last:border-0">
      <span class="flex-1 min-w-0"><strong class="block truncate">{{ $order->order_code }} · {{ $order->clothing_type }}</strong><span class="text-sm opacity-70">{{ $order->tailorClient?->name }}</span></span>
      @include('workshop.partials.status-badge',['status'=>$order->status])
-     <span class="text-sm font-bold">{{ number_format($order->balance,2) }} {{ __('workshop.currency') }}</span></a>
+     <span class="text-sm font-bold">{{ \App\Support\Format::money($order->balance) }}</span></a>
    @empty <p class="opacity-75 mt-4">{{ __('workshop.no_orders') }}</p> @endforelse
   </div>
   <div class="card">

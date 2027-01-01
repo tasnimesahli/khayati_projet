@@ -33,7 +33,7 @@
                 <a href="{{ route('login') }}" class="hover:text-clay">{{ __('auth.login') }}</a>
                 <a href="{{ route('register') }}" class="btn-primary !px-4 !py-1.5 text-xs">{{ __('auth.register') }}</a>
             @endauth
-            <form method="POST" action="{{ route('locale.update') }}" class="flex items-center gap-1" aria-label="Language">
+            <form method="POST" action="{{ route('locale.update') }}" class="flex items-center gap-1" aria-label="{{ __('app.language') }}">
                 @csrf
                 @foreach (['fr' => 'FR', 'ar' => 'عر', 'en' => 'EN'] as $code => $label)
                     <button type="submit" name="locale" value="{{ $code }}" @class(['px-2 py-1 rounded-full border text-xs font-semibold', 'bg-emerald-atelier text-ivory border-emerald-atelier' => app()->getLocale() === $code, 'border-emerald-atelier/30 hover:border-saffron' => app()->getLocale() !== $code])>{{ $label }}</button>

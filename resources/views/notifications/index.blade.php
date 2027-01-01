@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', __('notifications.title'))
+@section('meta_description', __('app.meta_notifications'))
 @section('content')
 <section class="mx-auto max-w-3xl px-4 py-12">
  <div class="flex items-center justify-between gap-4">
@@ -23,13 +25,13 @@
      <p class="text-xs opacity-60 mt-2">{{ $notification->created_at->diffForHumans() }}@if(! $notification->read_at) · {{ __('notifications.unread') }}@endif</p>
     </div>
     <form method="POST" action="{{ route('notifications.read', $notification) }}">@csrf
-     <button class="btn-ghost !px-3 !py-1.5 text-xs" aria-label="{{ __('notifications.title') }}">→</button>
+     <button class="btn-ghost !px-3 !py-1.5 text-xs" aria-label="{{ __('notifications.title') }}"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">→</span></button>
     </form>
    </article>
   @empty
    <div class="card text-center opacity-80">{{ __('notifications.empty') }}</div>
   @endforelse
  </div>
- <div class="mt-6">{{ $notifications->links() }}</div>
+ <nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $notifications->links() }}</nav>
 </section>
 @endsection

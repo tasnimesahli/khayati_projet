@@ -3,7 +3,7 @@
 @section('content')
 @php($other = auth()->id() === $tailoringRequest->client_id ? $tailoringRequest->tailor : $tailoringRequest->client)
 <section class="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-    <a href="{{ route('requests.index') }}" class="text-sm font-semibold text-clay hover:underline">← {{ __('marketplace.back_requests') }}</a>
+    <a href="{{ route('requests.index') }}" class="text-sm font-semibold text-clay hover:underline"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('marketplace.back_requests') }}</a>
     <div class="card mt-6">
         <div class="flex flex-wrap items-center gap-3">
             <h1 class="font-display text-3xl text-emerald-atelier dark:text-ivory">{{ __('marketplace.request_detail') }}</h1>

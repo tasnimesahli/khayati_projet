@@ -11,8 +11,8 @@
    @include('workshop.partials.status-badge',['status'=>$order->status])</div>
    <p class="text-sm opacity-75 mt-1">{{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}
    @if($order->delivery_date)· {{ __('workshop.delivery_date') }} {{ $order->delivery_date->translatedFormat('d M Y') }}@endif</p></div>
-   <span class="text-sm"><span class="opacity-60">{{ __('workshop.balance') }}</span> <strong>{{ number_format($order->balance,2) }} {{ __('workshop.currency') }}</strong></span>
+   <span class="text-sm"><span class="opacity-60">{{ __('workshop.balance') }}</span> <strong>{{ \App\Support\Format::money($order->balance) }}</strong></span>
    <a class="btn-ghost shrink-0" href="{{ route('client.orders.show',$order) }}">{{ __('workshop.view') }}</a>
-  </article>@endforeach</div><nav class="mt-6">{{ $orders->links() }}</nav>@endif
+  </article>@endforeach</div><nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $orders->links() }}</nav>@endif
 </section>
 @endsection

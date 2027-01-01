@@ -27,7 +27,7 @@
                 </article>
             @endforeach
         </div>
-        <nav class="mt-6" aria-label="Pagination">{{ $requests->links() }}</nav>
+        <nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $requests->links() }}</nav>
     @endif
 </section>
 @endsection

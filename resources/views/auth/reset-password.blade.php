@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', __('auth.reset'))
+@section('meta_description', __('app.meta_auth'))
 @section('content')
 <section class="mx-auto max-w-md px-4 py-14"><div class="card">
  <h1 class="font-display text-3xl text-emerald-atelier dark:text-ivory">{{ __('auth.reset') }}</h1>

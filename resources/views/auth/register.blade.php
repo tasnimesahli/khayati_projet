@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', __('auth.register'))
+@section('meta_description', __('app.meta_auth'))
 @section('content')
 <section class="mx-auto max-w-2xl px-4 py-12">
  <div class="card">
@@ -39,7 +41,7 @@
      <div><label class="label" for="city">{{ __('auth.city') }}</label>
       <select id="city" name="city" class="field">
        <option value="">—</option>
-       @foreach ($cities as $city)<option value="{{ $city }}" @selected(old('city') === $city)>{{ $city }}</option>@endforeach
+       @foreach ($cities as $city)<option value="{{ $city }}" @selected(old('city') === $city)>{{ \App\Support\Cities::label($city) }}</option>@endforeach
       </select>
       @error('city')<p class="error">{{ $message }}</p>@enderror</div>
      <div><label class="label" for="specialty">{{ __('auth.specialty') }}</label>

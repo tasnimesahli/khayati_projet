@@ -115,7 +115,6 @@ return [
     'no_snapshot' => 'No measurements were on the card when the order was created.',
     'order_delete_confirm' => 'Permanently delete this order?',
     'money' => 'Amounts',
-    'currency' => 'DH',
     'my_orders' => 'My orders',
     'my_orders_intro' => 'Workshop orders linked to your account.',
     'my_orders_empty' => 'No orders are linked to your account yet.',

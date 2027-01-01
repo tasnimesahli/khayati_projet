@@ -2,7 +2,7 @@
 @section('title', $client->name)
 @section('content')
 <section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
- <a class="text-sm font-bold hover:text-clay" href="{{ route('clients.index') }}">← {{ __('workshop.back_clients') }}</a>
+ <a class="text-sm font-bold hover:text-clay" href="{{ route('clients.index') }}"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('workshop.back_clients') }}</a>
  <div class="flex flex-wrap items-end justify-between gap-4 mt-4"><div>
   <h1 class="font-display text-4xl text-emerald-atelier dark:text-ivory">{{ $client->name }}</h1><div class="stitch w-32 my-5"></div></div>
   <div class="flex gap-2"><a class="btn-ghost" href="{{ route('clients.edit',$client) }}">{{ __('workshop.edit') }}</a>
@@ -29,9 +29,9 @@
      <span class="flex-1 min-w-0"><strong class="block truncate">{{ $order->order_code }} · {{ $order->clothing_type }}</strong>
      <span class="text-sm opacity-70">{{ $order->created_at->translatedFormat('d M Y') }}@if($order->delivery_date) · {{ __('workshop.delivery_date') }} {{ $order->delivery_date->translatedFormat('d M Y') }}@endif</span></span>
      @include('workshop.partials.status-badge',['status'=>$order->status])
-     <span class="text-sm font-bold">{{ number_format($order->balance,2) }} {{ __('workshop.currency') }}</span></a>
+     <span class="text-sm font-bold">{{ \App\Support\Format::money($order->balance) }}</span></a>
    @empty <p class="opacity-75 mt-4">{{ __('workshop.no_orders') }}</p> @endforelse
-   <nav class="mt-4">{{ $orders->links() }}</nav>
+   <nav class="mt-4" aria-label="{{ __('app.pagination') }}">{{ $orders->links() }}</nav>
   </div>
  </div>
  <div class="card mt-6"><h2 class="font-display text-2xl">{{ __('workshop.link_title') }}</h2>

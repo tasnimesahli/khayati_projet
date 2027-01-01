@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('title', __('app.nav_home'))
 @section('meta_description', __('discovery.meta_home'))
 @section('content')
 <section class="mx-auto max-w-6xl px-4 py-14 sm:py-20 grid gap-10 lg:grid-cols-2 items-center">
@@ -14,7 +15,7 @@
         <p class="mt-6 text-sm font-semibold tracking-wide">{{ __('app.languages') }}</p>
     </div>
     <div class="rounded-t-[10rem] rounded-b-3xl bg-emerald-atelier text-ivory p-8 sm:p-10 shadow-xl">
-        <img src="{{ asset('images/khayati-logo-dark.svg') }}" alt="Khayati — The Dress Form" class="w-full max-w-sm mx-auto">
+        <img src="{{ asset('images/khayati-logo-dark.svg') }}" alt="Khayati" class="w-full max-w-sm mx-auto">
         <h2 class="font-display text-2xl mt-8">{{ __('app.stage') }}</h2>
         <p class="mt-2 opacity-85">{{ __('app.stage_text') }}</p>
     </div>

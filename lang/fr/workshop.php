@@ -115,7 +115,6 @@ return [
     'no_snapshot' => 'Aucune mesure enregistrée sur la carte au moment de la création.',
     'order_delete_confirm' => 'Supprimer définitivement cette commande ?',
     'money' => 'Montants',
-    'currency' => 'DH',
     'my_orders' => 'Mes commandes',
     'my_orders_intro' => 'Commandes de votre atelier liées à votre compte.',
     'my_orders_empty' => 'Aucune commande liée à votre compte pour le moment.',

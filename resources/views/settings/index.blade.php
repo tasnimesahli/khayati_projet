@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', __('auth.settings'))
+@section('meta_description', __('app.meta_settings'))
 @section('content')
 <section class="mx-auto max-w-3xl px-4 py-12 space-y-6">
  <div class="flex items-center gap-4">
@@ -39,7 +41,7 @@
      <div><label class="label" for="city">{{ __('auth.city') }}</label>
       <select id="city" name="city" required class="field">
        @foreach ($cities as $city)
-        <option value="{{ $city }}" @selected(old('city', $user->tailorProfile?->city) === $city)>{{ $city }}</option>
+        <option value="{{ $city }}" @selected(old('city', $user->tailorProfile?->city) === $city)>{{ \App\Support\Cities::label($city) }}</option>
        @endforeach
       </select>
       @error('city')<p class="error">{{ $message }}</p>@enderror</div>

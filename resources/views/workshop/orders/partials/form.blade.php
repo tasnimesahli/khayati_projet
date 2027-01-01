@@ -21,7 +21,7 @@
  <div><label class="label" for="advance_payment">{{ __('workshop.advance') }} *</label>
   <input id="advance_payment" type="number" step="0.01" min="0" name="advance_payment" class="field" required value="{{ old('advance_payment',$order?->advance_payment ?? 0) }}">
   @error('advance_payment')<p class="error">{{ $message }}</p>@enderror
-  @if($order)<p class="text-sm mt-2">{{ __('workshop.balance') }} : <strong>{{ number_format($order->balance,2) }} {{ __('workshop.currency') }}</strong></p>@endif</div>
+  @if($order)<p class="text-sm mt-2">{{ __('workshop.balance') }} : <strong>{{ \App\Support\Format::money($order->balance) }}</strong></p>@endif</div>
  <div class="sm:col-span-2"><label class="label" for="description">{{ __('workshop.description') }}</label>
   <textarea id="description" name="description" rows="3" class="field" maxlength="5000">{{ old('description',$order?->description) }}</textarea></div>
  <div class="sm:col-span-2"><label class="label" for="client_comment">{{ __('workshop.client_comment') }}</label>

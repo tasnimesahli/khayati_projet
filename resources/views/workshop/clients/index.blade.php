@@ -18,6 +18,6 @@
    <div class="flex gap-2 mt-5"><a class="btn-primary !px-4 !py-1.5 text-xs" href="{{ route('clients.show',$client) }}">{{ __('workshop.view') }}</a>
    <a class="btn-ghost !px-4 !py-1.5 text-xs" href="{{ route('orders.create',['client'=>$client->id]) }}">{{ __('workshop.new_order') }}</a></div>
   </article>@endforeach</div>
-  <nav class="mt-6">{{ $clients->links() }}</nav>@endif
+  <nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $clients->links() }}</nav>@endif
 </section>
 @endsection

@@ -18,7 +18,7 @@
             <select id="city" name="city" class="field">
                 <option value="">{{ __('discovery.all_cities') }}</option>
                 @foreach ($cities as $city)
-                    <option value="{{ $city }}" @selected(($filters['city'] ?? '') === $city)>{{ $city }}</option>
+                    <option value="{{ $city }}" @selected(($filters['city'] ?? '') === $city)>{{ \App\Support\Cities::label($city) }}</option>
                 @endforeach
             </select>
         </div>
@@ -36,7 +36,7 @@
             <select id="min_rating" name="min_rating" class="field">
                 <option value="">{{ __('discovery.any_rating') }}</option>
                 @foreach ([3, 4, 4.5] as $rating)
-                    <option value="{{ $rating }}" @selected((string) ($filters['min_rating'] ?? '') === (string) $rating)>{{ number_format($rating, 1) }}+</option>
+                    <option value="{{ $rating }}" @selected((string) ($filters['min_rating'] ?? '') === (string) $rating)>{{ \App\Support\Format::rating($rating) }}+</option>
                 @endforeach
             </select>
         </div>
@@ -69,7 +69,7 @@
                 <x-tailor-card :tailor="$tailor" />
             @endforeach
         </div>
-        <nav class="mt-10" aria-label="Pagination">{{ $tailors->links() }}</nav>
+        <nav class="mt-10" aria-label="{{ __('app.pagination') }}">{{ $tailors->links() }}</nav>
     @endif
 </section>
 @endsection
