@@ -26,11 +26,11 @@ linked client account only (CRM-only clients have no account); `account.welcome`
 Payload stores translation keys + params + related type/id + named action route + actor id.
 `read_at = NULL` means unread. No email/SMS channels. UI in Stage 2, event wiring Stages 4–5.
 
-## Demo data
-`DemoSeeder` is idempotent, refuses production, and seeds demo tailors/clients,
-CRM card, order `KHY-1001` (tracking `TRK-1001-DEMO01`), request, review,
-portfolio items, and a sample notification. Demo login password is read from the
-local `DEMO_USER_PASSWORD` environment value; when unset, demo accounts receive a
+## Initial data
+`KhayatiSeeder` is idempotent, refuses production, and seeds initial tailors/clients,
+CRM card, order `KHY-1001` (tracking `TRK-1001-KHAY01`), request, review,
+portfolio items, and a sample notification. Initial login password is read from the
+local `SEED_USER_PASSWORD` environment value; when unset, initial accounts receive a
 random unusable password. Set it only in the local `.env` (never commit it), then
 re-run `php artisan db:seed` before Stage 2 login testing.
 

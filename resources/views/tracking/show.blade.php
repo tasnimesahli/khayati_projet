@@ -50,7 +50,7 @@
                                 'border-saffron bg-saffron text-ink' => $index === $currentIndex,
                                 'border-stone-300 text-stone-400 dark:border-white/20' => $index > $currentIndex,
                             ])>{{ $index < $currentIndex ? '✓' : $index + 1 }}</span>
-                            <span @class(['mt-2 block text-xs font-semibold', 'text-stone-400' => $index > $currentIndex])>{{ __('demo.order_status_'.$status) }}</span>
+                            <span @class(['mt-2 block text-xs font-semibold', 'text-stone-400' => $index > $currentIndex])>{{ __('site.order_status_'.$status) }}</span>
                         </li>
                     @endforeach
                 </ol>
@@ -90,7 +90,7 @@
                             <li class="flex gap-3 text-sm">
                                 <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-saffron"></span>
                                 <span>
-                                    <strong>{{ __('demo.order_status_'.$history->to_status) }}</strong>
+                                    <strong>{{ __('site.order_status_'.$history->to_status) }}</strong>
                                     <span class="block text-stone-400">{{ $history->created_at?->translatedFormat('d M Y H:i') }}</span>
                                 </span>
                             </li>

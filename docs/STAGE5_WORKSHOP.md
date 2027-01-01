@@ -1,7 +1,7 @@
 # Stage 5 — Workshop (dashboard, client cards, orders)
 
 Implemented on `rebuild/laravel` per the approved final plan. Legacy files and
-`master` untouched. Demo data only.
+`master` untouched. Initial data only.
 
 ## Delivered
 

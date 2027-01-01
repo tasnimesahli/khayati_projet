@@ -14,7 +14,7 @@ class StageSixTrackingTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function makeOrder(string $trackingCode = 'TRK-1001-DEMO01', array $overrides = []): Order
+    private function makeOrder(string $trackingCode = 'TRK-1001-KHAY01', array $overrides = []): Order
     {
         $tailor = User::factory()->tailor()->create([
             'name' => 'Yasmine Tailor',
@@ -85,7 +85,7 @@ class StageSixTrackingTest extends TestCase
     {
         $this->makeOrder();
 
-        $this->get(route('tracking.show', ['code' => ' trk-1001 - demo01 ']))
+        $this->get(route('tracking.show', ['code' => ' trk-1001 - khay01 ']))
             ->assertOk()
             ->assertSee('Caftan brodé')
             ->assertSee('Broderie dorée sur velours.')
@@ -117,7 +117,7 @@ class StageSixTrackingTest extends TestCase
     {
         $this->makeOrder();
 
-        $this->get(route('tracking.show', ['code' => 'TRK-1001-DEMO01']))
+        $this->get(route('tracking.show', ['code' => 'TRK-1001-KHAY01']))
             ->assertOk()
             ->assertDontSee('Private Client Name')
             ->assertDontSee('private-client@test.example')
@@ -160,7 +160,7 @@ class StageSixTrackingTest extends TestCase
         $this->makeOrder();
 
         $this->withSession(['locale' => 'ar'])
-            ->get(route('tracking.show', ['code' => 'TRK-1001-DEMO01']))
+            ->get(route('tracking.show', ['code' => 'TRK-1001-KHAY01']))
             ->assertOk()
             ->assertSee('dir="rtl"', false)
             ->assertSee('تتبع طلبي')

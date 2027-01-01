@@ -11,19 +11,19 @@
                 </a>
                 <p class="max-w-[260px] text-[0.9rem] text-muted dark:text-stone-400">{{ __('app.footer') }}</p>
             </div>
-            <nav aria-label="{{ __('demo.discover_tailors') }}">
-                <h3 class="mb-4 text-[0.92rem] font-bold text-emerald-atelier dark:text-white">{{ __('demo.discover_tailors') }}</h3>
-                <a href="{{ route('tailors.index') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('demo.discover_tailors') }}</a>
+            <nav aria-label="{{ __('site.discover_tailors') }}">
+                <h3 class="mb-4 text-[0.92rem] font-bold text-emerald-atelier dark:text-white">{{ __('site.discover_tailors') }}</h3>
+                <a href="{{ route('tailors.index') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('site.discover_tailors') }}</a>
                 @if (! auth()->check() || auth()->user()->isClient())
                     <a href="{{ route('tracking.show') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('app.nav_track') }}</a>
                 @endif
                 <a href="{{ route('home') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('app.nav_home') }}</a>
             </nav>
-            <nav aria-label="{{ __('demo.settings') }}">
-                <h3 class="mb-4 text-[0.92rem] font-bold text-emerald-atelier dark:text-white">{{ __('demo.settings') }}</h3>
+            <nav aria-label="{{ __('site.settings') }}">
+                <h3 class="mb-4 text-[0.92rem] font-bold text-emerald-atelier dark:text-white">{{ __('site.settings') }}</h3>
                 @auth
-                    <a href="{{ auth()->user()->isTailor() && auth()->user()->tailorProfile ? route('tailors.show', auth()->user()->tailorProfile->slug) : route('client.profile') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('demo.my_profile') }}</a>
-                    <a href="{{ route('settings.index') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('demo.settings') }}</a>
+                    <a href="{{ auth()->user()->isTailor() && auth()->user()->tailorProfile ? route('tailors.show', auth()->user()->tailorProfile->slug) : route('client.profile') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('site.my_profile') }}</a>
+                    <a href="{{ route('settings.index') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('site.settings') }}</a>
                 @else
                     <a href="{{ route('login') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('auth.login') }}</a>
                     <a href="{{ route('register') }}" class="mb-1 block py-1 text-[0.9rem] text-muted hover:text-emerald-atelier dark:text-stone-400 dark:hover:text-white">{{ __('auth.register') }}</a>

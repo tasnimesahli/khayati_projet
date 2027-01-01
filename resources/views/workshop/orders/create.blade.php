@@ -1,8 +1,8 @@
 @extends('layouts.app')
-@section('title', __('demo.add_order'))
+@section('title', __('site.add_order'))
 @section('content')
 <section class="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-    <h1 class="section-title">{{ __('demo.add_order') }}</h1>
+    <h1 class="section-title">{{ __('site.add_order') }}</h1>
     <form method="POST" action="{{ route('orders.store') }}" class="card mt-8">
         @csrf
         @include('workshop.orders.partials.form')

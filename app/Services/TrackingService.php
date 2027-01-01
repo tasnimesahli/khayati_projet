@@ -9,7 +9,7 @@ class TrackingService
 {
     /**
      * Normalize a user-entered tracking code: case-insensitive and
-     * whitespace-tolerant (e.g. " trk-1001 - demo01 " -> "TRK-1001-DEMO01").
+     * whitespace-tolerant (e.g. " trk-1001 - khay01 " -> "TRK-1001-KHAY01").
      */
     public function normalize(?string $code): string
     {

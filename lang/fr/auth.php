@@ -60,5 +60,4 @@ return [
     'avatar' => 'Photo de profil',
     'no_account' => 'Pas encore de compte ?',
     'have_account' => 'Déjà un compte ?',
-    'demo_note' => 'Aperçu démo — données de démonstration uniquement.',
 ];

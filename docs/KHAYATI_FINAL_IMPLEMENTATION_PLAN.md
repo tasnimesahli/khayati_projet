@@ -1,7 +1,7 @@
 # Khayati — Final Pre-Implementation Plan (Laravel Union Scope)
 
 - **Date:** 2027-01-01
-- **Status:** Approved by Tasnime on 2027-01-01 with decisions: protected-tunnel preview (Option B, demo data only, not production), default language French with Arabic/French/English switcher, email verification not enforced in v1, demo data only for now (no real customer import), in-app notifications included in v1 (no email/SMS), other optional features excluded. Stage 0 implementation authorized.
+- **Status:** Approved by Tasnime on 2027-01-01 with decisions: protected-tunnel preview (Option B, initial data only, not production), default language French with Arabic/French/English switcher, email verification not enforced in v1, initial data only for now (no real customer import), in-app notifications included in v1 (no email/SMS), other optional features excluded. Stage 0 implementation authorized.
 - **Repository:** `tasnimesahli/khayati_projet`; work branch `rebuild/laravel` (from `master` @ `bdbd080`); `master` will not be modified.
 - **Sources audited:** GitHub repo (workshop/CRM model) and `projet_khayativ1.zip` (marketplace model). See `KHAYATI_REPOSITORY_AUDIT.md`.
 - **Approved and preserved:** Union Scope (Marketplace + Workshop/CRM), Atelier Moderne visual identity, The Dress Form logo, legacy project untouched until the new app is fully tested and removal is explicitly approved.
@@ -424,7 +424,7 @@ Tailors landing after login go to `dashboard`; clients to `tailors.index` (explo
 
 ## 7. Data migration plan
 
-**Open question (D8):** which dataset is real — a live MySQL dump Tasnime provides, the repo seed, the ZIP seed, or demo-only? Implementation can proceed with demo seeders; **real-data migration cannot be finalized until D8 is answered.** Demo accounts with documented shared passwords are never migrated as usable production logins.
+**Open question (D8):** which dataset is real — a live MySQL dump Tasnime provides, the repo seed, the ZIP seed, or initial-only? Implementation can proceed with initial seeders; **real-data migration cannot be finalized until D8 is answered.** Initial accounts with documented shared passwords are never migrated as usable production logins.
 
 Rules for whichever source(s) are confirmed:
 
@@ -437,13 +437,13 @@ Rules for whichever source(s) are confirmed:
 7. Images: local files copied into Laravel storage with an old→new path log; external URLs preserved; committed orphan uploads (tailor ids 3–4) reported and preserved pending D8 decision, not deleted.
 8. New fields start NULL/default (locale, theme, shoulders/sleeve, slug generated, rating cache recomputed). No invented data.
 9. Verification before cutover: row counts per table, ID ranges, status counts, per-tailor rating averages, orphan FK checks, image-path checks, sample records, migrated login. Import-issues log for manual resolution.
-10. Cutover only after a brief write freeze + final import + verification; rollback = keep serving legacy. Demo seeders/factories run locally only, never against migrated production data. Dumps/backups/sensitive data are never pushed to GitHub.
+10. Cutover only after a brief write freeze + final import + verification; rollback = keep serving legacy. Initial seeders/factories run locally only, never against migrated production data. Dumps/backups/sensitive data are never pushed to GitHub.
 
 ## 8. GitHub and repository layout plan
 
 - Work only on `rebuild/laravel`. `master` is never modified, merged into, or deleted. No force-push. No branch deletion.
 - **Layout (D11 recommendation):** Laravel application at repository root, coexisting with legacy `back_end/`, `front_end/`, `database/` during the rebuild. Legacy folders are removed only in a later cleanup that Tasnime explicitly approves after testing. Note: the Laravel `database/` folder name collides with the legacy `database/khayati.sql`; the legacy SQL file is preserved during coexistence (Laravel migrations live in `database/migrations/`), and the collision is resolved explicitly in the approved cleanup, never by silent overwrite.
-- **Push mechanics:** the GitHub connector pushes UTF-8 text snapshots in single commits — no file deletions, no binary files. Consequences: logo and icons ship as SVG; no PNG/JPG assets are committed (demo images are seeded/referenced, not pushed); each stage's file set is selected explicitly and verified against the branch head before pushing; divergence stops the push for reconciliation.
+- **Push mechanics:** the GitHub connector pushes UTF-8 text snapshots in single commits — no file deletions, no binary files. Consequences: logo and icons ship as SVG; no PNG/JPG assets are committed (initial images are seeded/referenced, not pushed); each stage's file set is selected explicitly and verified against the branch head before pushing; divergence stops the push for reconciliation.
 - **First commit is `.gitignore`** (`.env*` except `.env.example`, `vendor/`, `node_modules/`, storage uploads/logs, DB dumps/backups, sync metadata, IDE files) before any Laravel files, so secrets can never slip in.
 - Each stage: implement → test → one clear commit → push → verify branch head → report SHA + push status + preview checkpoint. No merge to `master` without explicit approval.
 
@@ -454,14 +454,14 @@ Safeguards every stage: `rebuild/laravel` only, no force-push, no secrets/backup
 | Stage | Deliverables | Tests | Preview checkpoint | Commit |
 |---|---|---|---|---|
 | 0 Foundations | `.gitignore`; Laravel skeleton at root; Tailwind + Preline; Atelier Moderne tokens; Dress Form SVG set; base layout/navbar/footer/components; dark mode; locale middleware + EN/FR/AR scaffolding + RTL; local dev environment (PHP/Composer/DB) and preview setup per §10 decision | App boots, home placeholder renders in 3 locales + RTL + dark | Branded shell visible | `chore: scaffold Laravel app with Atelier Moderne design system` |
-| 1 Database & models | All migrations (§2, incl. `notifications`), models/relationships, factories, demo seeders, importer skeleton + verification tooling | Migration up/down, relationships, seed integrity | Demo data browsable via tests/tinker | `feat(db): union schema, models, factories and legacy importer` |
+| 1 Database & models | All migrations (§2, incl. `notifications`), models/relationships, factories, initial seeders, importer skeleton + verification tooling | Migration up/down, relationships, seed integrity | Initial data browsable via tests/tinker | `feat(db): union schema, models, factories and legacy importer` |
 | 2 Auth & accounts | Register (client/tailor, username/shop), login username-or-email + remember-me, logout, forgot/reset, change password, profile edit + avatar, settings, password-confirmed deletion, notifications UI (bell/list/mark-read) | Auth flows, role guards, deletion warnings | Register/login both roles | `feat(auth): client and tailor accounts with profile and settings` |
 | 3 Public discovery | Landing (featured from DB), explore, search/filter, tailor profile, WhatsApp/call, request entry | Discovery queries, filters, privacy of contact data | Public site walkthrough | `feat(discovery): landing, explore, search and tailor profiles` |
 | 4 Marketplace | Requests send/accept/decline + lists with notifications, reviews submission (+ tailor notification), portfolio CRUD, client profile + measurements | Policy/ownership negative tests, review uniqueness | Client↔tailor request flow | `feat(marketplace): requests, reviews, portfolio and measurements` |
 | 5 Workshop | Dashboard, CRM client cards CRUD + detail/history, orders CRUD, atomic codes, status workflow + history, balance, order notifications to linked client accounts, next-code preview | Order rules, code uniqueness, money checks | Tailor workshop walkthrough | `feat(workshop): dashboard, client cards and orders` |
-| 6 Tracking | Public track-by-code, timeline, billing, comment, contact, rate limiting, privacy shaping | Privacy fields absent, throttling, legacy codes | Track a demo order | `feat(tracking): public order tracking by code` |
+| 6 Tracking | Public track-by-code, timeline, billing, comment, contact, rate limiting, privacy shaping | Privacy fields absent, throttling, legacy codes | Track a initial order | `feat(tracking): public order tracking by code` |
 | 7 i18n completion | Full EN/FR/AR strings, Arabic RTL pass page-by-page, localized statuses/dates/currency | Locale switching, RTL checklist | Switch all 3 languages | `feat(i18n): Arabic/French/English with RTL` |
-| 8 Data migration | Importer run against confirmed source (D8) on staging; verification report; issues log | Counts/averages/orphans/login verification | Migrated demo/staging data review | `feat(migration): verified legacy data importer` (code only) |
+| 8 Data migration | Importer run against confirmed source (D8) on staging; verification report; issues log | Counts/averages/orphans/login verification | Migrated initial/staging data review | `feat(migration): verified legacy data importer` (code only) |
 | 9 Hardening & QA | Full test suite, security pass, accessibility, responsive/dark/RTL checklist | Phase 5 suite green | Full manual test pass | `test: full feature and authorization coverage` |
 | 10 Cutover readiness | Deployment notes, backup/rollback procedure, legacy-cleanup proposal for approval | Rollback rehearsal | Final review | `docs: deployment and rollback readiness` |
 
@@ -471,19 +471,19 @@ No merge to `master`, production deployment, or legacy deletion is part of these
 
 ## 10. Live development preview — assessment and options
 
-**Verified environment facts:** the development VM runs Ubuntu 24.04 with Node 24 present; PHP, Composer, and MySQL are not yet installed, but root/apt access and internet are available, so PHP/Composer plus MySQL/MariaDB (or SQLite for demo) can be installed and configured during Stage 0 after plan approval. Laravel can run inside the VM with `artisan serve` + Vite; code changes appear on browser refresh, and Vite HMR updates CSS/JS assets live. Muse can test navigation, forms, authentication, and dashboards locally via automated tests and screenshots.
+**Verified environment facts:** the development VM runs Ubuntu 24.04 with Node 24 present; PHP, Composer, and MySQL are not yet installed, but root/apt access and internet are available, so PHP/Composer plus MySQL/MariaDB (or SQLite for initial) can be installed and configured during Stage 0 after plan approval. Laravel can run inside the VM with `artisan serve` + Vite; code changes appear on browser refresh, and Vite HMR updates CSS/JS assets live. Muse can test navigation, forms, authentication, and dashboards locally via automated tests and screenshots.
 
 **Honest limitation:** no documented built-in public URL or port-forwarding exists for a Laravel server running in this VM. There is currently **no preview URL**, and no application code exists yet (per instruction, code starts only after this plan is approved). Giving Tasnime a browser-accessible URL requires one of:
 
 | Option | What it gives | Trade-offs | Approval needed |
 |---|---|---|---|
 | **A. Screenshots/recordings + test reports in chat (recommended to start)** | Visual progress after every stage, fully private, zero exposure | Tasnime cannot click through personally | None beyond plan approval |
-| **B. Temporary access-protected tunnel** | Real browser URL Tasnime can open and test (forms, auth, dashboards) | URL is reachable from the internet unless protected; must use demo data only, strong basic-auth/password gate and IP restrictions where the tunnel supports them, short-lived links rotated per stage, server stopped when not testing | **Explicit approval** for the tunnel service and exposure |
-| **C. Staging deployment** (e.g. a hosting account) | Stable shareable URL, closest to production | Needs an account/service, credentials handling, ongoing cost/effort; still demo data only, not production | **Explicit approval** + account choice |
+| **B. Temporary access-protected tunnel** | Real browser URL Tasnime can open and test (forms, auth, dashboards) | URL is reachable from the internet unless protected; must use initial data only, strong basic-auth/password gate and IP restrictions where the tunnel supports them, short-lived links rotated per stage, server stopped when not testing | **Explicit approval** for the tunnel service and exposure |
+| **C. Staging deployment** (e.g. a hosting account) | Stable shareable URL, closest to production | Needs an account/service, credentials handling, ongoing cost/effort; still initial data only, not production | **Explicit approval** + account choice |
 
-**Recommendation:** start with Option A from Stage 0 (screenshots of every stage in EN/FR/AR, light/dark, mobile/desktop + test results + commit SHA). If Tasnime wants hands-on testing, approve Option B with the protections above; the preview then runs on demo data only, is kept separate from GitHub pushes (pushing code never deploys), and is never treated as production or public launch.
+**Recommendation:** start with Option A from Stage 0 (screenshots of every stage in EN/FR/AR, light/dark, mobile/desktop + test results + commit SHA). If Tasnime wants hands-on testing, approve Option B with the protections above; the preview then runs on initial data only, is kept separate from GitHub pushes (pushing code never deploys), and is never treated as production or public launch.
 
-**Persistence caveats:** a dev server process does not survive VM restarts/deployments by itself; Stage 0 will include a restart script (and, if approved, a supervised service) so the preview can be brought back with one step. The demo database and uploaded demo files will live in the persistent workspace so data survives restarts. Secrets stay in a local `.env` that is git-ignored and never shown in chat or commits.
+**Persistence caveats:** a dev server process does not survive VM restarts/deployments by itself; Stage 0 will include a restart script (and, if approved, a supervised service) so the preview can be brought back with one step. The initial database and uploaded initial files will live in the persistent workspace so data survives restarts. Secrets stay in a local `.env` that is git-ignored and never shown in chat or commits.
 
 Answers to Tasnime's five questions: (1) Yes, Laravel can run on a live dev server inside the VM after Stage 0 setup. (2) A browser-accessible URL for Tasnime is possible only via Option B or C, with explicit approval. (3) Yes — refresh shows code changes; Vite HMR updates assets automatically. (4) Yes — navigation, forms, auth, and dashboards are testable, by Muse locally and by Tasnime personally under Option B/C. (5) The server can be kept running during implementation sessions, with the restart caveat above.
 
@@ -507,8 +507,8 @@ Answers to Tasnime's five questions: (1) Yes, Laravel can run on a live dev serv
 
 **Still needing Tasnime's answer (can be given with plan approval or later where noted):**
 
-1. **D8 real data source — decided for now:** demo data only; no real customer data import. Revisit before any Stage 8 migration/cutover.
-2. **Preview option — decided:** B, temporary protected tunnel, demo data only, access-protected, not production/public launch.
+1. **D8 real data source — decided for now:** initial data only; no real customer data import. Revisit before any Stage 8 migration/cutover.
+2. **Preview option — decided:** B, temporary protected tunnel, initial data only, access-protected, not production/public launch.
 3. **Default language — decided:** French, with Arabic/French/English switcher.
 4. **Email verification — decided:** column included, not enforced in v1.
 5. **Optional features (§3.3B) — decided:** in-app notifications approved for v1; all other optional features deferred.
@@ -522,7 +522,7 @@ Answers to Tasnime's five questions: (1) Yes, Laravel can run on a live dev serv
 - Install/configure the local dev environment (PHP, Composer, database, Node tooling) inside the VM.
 - Commit and push each tested stage to `rebuild/laravel` with the messages in §9, reporting tests, SHA, push status, and preview checkpoint after each stage.
 - Apply the D2–D7/D9/D10/D11 defaults and §3.3A technical necessities.
-- Use demo data for development and preview; keep legacy code, ZIP, and `master` untouched.
+- Use initial data for development and preview; keep legacy code, ZIP, and `master` untouched.
 
 **Still requiring separate explicit approval:**
 

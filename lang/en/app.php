@@ -10,7 +10,7 @@ return [
     'stage' => 'All of Khayati, in one atelier',
     'skip_to_content' => 'Skip to main content',
     'stage_text' => 'Marketplace, workshop / CRM and public tracking by code, in French, Arabic RTL and English.',
-    'demo' => 'Clients · Tailors · Workshops',
+    'tagline' => 'Clients · Tailors · Workshops',
     'marketplace' => 'Marketplace',
     'marketplace_text' => 'Discover a tailor, send a request, reviews and WhatsApp.',
     'workshop' => 'Workshop / CRM',

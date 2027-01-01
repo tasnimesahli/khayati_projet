@@ -16,19 +16,19 @@
         </a>
         <div class="mx-auto hidden items-center gap-[26px] lg:flex">
             <a href="{{ route('home') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('home')])>{{ __('app.nav_home') }}</a>
-            <a href="{{ route('tailors.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('tailors.*')])>{{ __('demo.discover_tailors') }}</a>
+            <a href="{{ route('tailors.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('tailors.*')])>{{ __('site.discover_tailors') }}</a>
             @if (! $user || $user->isClient())
                 <a href="{{ route('tracking.show') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('tracking.*')])>{{ __('app.nav_track') }}</a>
             @endif
             @auth
                 @if ($user->isTailor())
-                    <a href="{{ route('dashboard') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('dashboard', 'orders.*', 'clients.*')])>{{ __('demo.atelier') }}</a>
-                    <a href="{{ route('requests.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('requests.*')])>{{ __('demo.dashboard_requests') }}</a>
+                    <a href="{{ route('dashboard') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('dashboard', 'orders.*', 'clients.*')])>{{ __('site.atelier') }}</a>
+                    <a href="{{ route('requests.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('requests.*')])>{{ __('site.dashboard_requests') }}</a>
                 @else
-                    <a href="{{ route('requests.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('requests.*')])>{{ __('demo.my_requests') }}</a>
-                    <a href="{{ route('client.orders.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('client.orders.*')])>{{ __('demo.my_orders') }}</a>
+                    <a href="{{ route('requests.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('requests.*')])>{{ __('site.my_requests') }}</a>
+                    <a href="{{ route('client.orders.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('client.orders.*')])>{{ __('site.my_orders') }}</a>
                 @endif
-                <a href="{{ route('settings.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('settings.*')])>{{ __('demo.settings') }}</a>
+                <a href="{{ route('settings.index') }}" @class(['nav-link py-1.5', 'nav-link-active' => request()->routeIs('settings.*')])>{{ __('site.settings') }}</a>
             @endauth
         </div>
         <div class="ms-auto flex items-center gap-2.5 lg:ms-0">
@@ -50,14 +50,14 @@
                         <span class="absolute -end-0.5 -top-0.5 min-w-4 rounded-full bg-saffron px-1 text-center text-[10px] font-bold leading-4 text-emerald-deep">{{ $unread > 99 ? '99+' : $unread }}</span>
                     @endif
                 </a>
-                <a href="{{ $profileUrl }}" aria-label="{{ __('demo.my_profile') }}" class="shrink-0">
+                <a href="{{ $profileUrl }}" aria-label="{{ __('site.my_profile') }}" class="shrink-0">
                     <x-user-avatar :user="$user" size="h-9 w-9 text-xs" :ring="true" />
                 </a>
             @else
                 <a href="{{ route('login') }}" class="btn-ghost btn-sm hidden md:inline-flex">{{ __('auth.login') }}</a>
                 <a href="{{ route('register') }}" class="btn-primary btn-sm !px-3.5 !py-2 !text-[0.83rem] md:!px-4 md:!py-[7px] md:!text-[0.85rem]">{{ __('auth.register') }}</a>
             @endauth
-            <button type="button" data-mobile-nav-button aria-expanded="false" aria-label="{{ __('demo.menu') }}"
+            <button type="button" data-mobile-nav-button aria-expanded="false" aria-label="{{ __('site.menu') }}"
                     class="p-2 text-emerald-atelier dark:text-stone-100 lg:hidden">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -66,22 +66,22 @@
     <div data-mobile-nav class="hidden border-t border-line px-6 pb-[22px] pt-3.5 dark:border-[#2E4A45] lg:hidden">
         <div class="flex flex-col">
             <a href="{{ route('home') }}" class="nav-link py-3 !text-base">{{ __('app.nav_home') }}</a>
-            <a href="{{ route('tailors.index') }}" class="nav-link py-3 !text-base">{{ __('demo.discover_tailors') }}</a>
+            <a href="{{ route('tailors.index') }}" class="nav-link py-3 !text-base">{{ __('site.discover_tailors') }}</a>
             @if (! $user || $user->isClient())
                 <a href="{{ route('tracking.show') }}" class="nav-link py-3 !text-base">{{ __('app.nav_track') }}</a>
             @endif
             @auth
                 @if ($user->isTailor())
-                    <a href="{{ route('dashboard') }}" class="nav-link py-3 !text-base">{{ __('demo.atelier') }}</a>
-                    <a href="{{ route('requests.index') }}" class="nav-link py-3 !text-base">{{ __('demo.dashboard_requests') }}</a>
-                    <a href="{{ route('orders.index') }}" class="nav-link py-3 !text-base">{{ __('demo.dashboard_orders') }}</a>
-                    <a href="{{ route('clients.index') }}" class="nav-link py-3 !text-base">{{ __('demo.dashboard_clients') }}</a>
+                    <a href="{{ route('dashboard') }}" class="nav-link py-3 !text-base">{{ __('site.atelier') }}</a>
+                    <a href="{{ route('requests.index') }}" class="nav-link py-3 !text-base">{{ __('site.dashboard_requests') }}</a>
+                    <a href="{{ route('orders.index') }}" class="nav-link py-3 !text-base">{{ __('site.dashboard_orders') }}</a>
+                    <a href="{{ route('clients.index') }}" class="nav-link py-3 !text-base">{{ __('site.dashboard_clients') }}</a>
                 @else
-                    <a href="{{ route('requests.index') }}" class="nav-link py-3 !text-base">{{ __('demo.my_requests') }}</a>
-                    <a href="{{ route('client.orders.index') }}" class="nav-link py-3 !text-base">{{ __('demo.my_orders') }}</a>
+                    <a href="{{ route('requests.index') }}" class="nav-link py-3 !text-base">{{ __('site.my_requests') }}</a>
+                    <a href="{{ route('client.orders.index') }}" class="nav-link py-3 !text-base">{{ __('site.my_orders') }}</a>
                 @endif
-                <a href="{{ $profileUrl }}" class="nav-link py-3 !text-base">{{ __('demo.my_profile') }}</a>
-                <a href="{{ route('settings.index') }}" class="nav-link py-3 !text-base">{{ __('demo.settings') }}</a>
+                <a href="{{ $profileUrl }}" class="nav-link py-3 !text-base">{{ __('site.my_profile') }}</a>
+                <a href="{{ route('settings.index') }}" class="nav-link py-3 !text-base">{{ __('site.settings') }}</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-link py-3 !text-base">{{ __('auth.logout') }}</button></form>
             @else
                 <a href="{{ route('login') }}" class="nav-link py-3 !text-base">{{ __('auth.login') }}</a>

@@ -1,15 +1,15 @@
 @extends('layouts.app')
-@section('title', __('demo.atelier'))
+@section('title', __('site.atelier'))
 @section('content')
 <section class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h1 class="section-title">{{ __('demo.atelier') }}</h1>
-            <p class="mt-2 text-stone-600 dark:text-stone-300">{{ __('demo.hello') }}, {{ auth()->user()->name }} — {{ auth()->user()->tailorProfile?->shop_name }}</p>
+            <h1 class="section-title">{{ __('site.atelier') }}</h1>
+            <p class="mt-2 text-stone-600 dark:text-stone-300">{{ __('site.hello') }}, {{ auth()->user()->name }} — {{ auth()->user()->tailorProfile?->shop_name }}</p>
         </div>
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('orders.create') }}" class="btn-primary">+ {{ __('demo.add_order') }}</a>
-            <a href="{{ route('clients.create') }}" class="btn-ghost">+ {{ __('demo.add_client') }}</a>
+            <a href="{{ route('orders.create') }}" class="btn-primary">+ {{ __('site.add_order') }}</a>
+            <a href="{{ route('clients.create') }}" class="btn-ghost">+ {{ __('site.add_client') }}</a>
         </div>
     </div>
 
@@ -24,13 +24,13 @@
         ] as [$label, $value])
             <div class="card text-center">
                 <dd class="text-xl font-bold text-emerald-atelier dark:text-white" dir="ltr">{{ $value }}</dd>
-                <dt class="mt-1 text-xs font-semibold text-stone-500 dark:text-stone-400">{{ __('demo.'.$label) }}</dt>
+                <dt class="mt-1 text-xs font-semibold text-stone-500 dark:text-stone-400">{{ __('site.'.$label) }}</dt>
             </div>
         @endforeach
     </dl>
 
     @if ($pendingModifications->isNotEmpty())
-        <h2 class="mt-10 text-xl font-bold">{{ __('demo.modification_requests') }}</h2>
+        <h2 class="mt-10 text-xl font-bold">{{ __('site.modification_requests') }}</h2>
         <div class="mt-4 space-y-3">
             @foreach ($pendingModifications as $modification)
                 <article class="card flex flex-wrap items-center gap-4">
@@ -41,11 +41,11 @@
                     </div>
                     <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                         @csrf @method('PATCH')<input type="hidden" name="decision" value="accepted">
-                        <button class="btn-primary btn-sm">{{ __('demo.accept') }}</button>
+                        <button class="btn-primary btn-sm">{{ __('site.accept') }}</button>
                     </form>
                     <form method="POST" action="{{ route('orders.modification.respond', $modification) }}">
                         @csrf @method('PATCH')<input type="hidden" name="decision" value="declined">
-                        <button class="btn-danger btn-sm">{{ __('demo.decline') }}</button>
+                        <button class="btn-danger btn-sm">{{ __('site.decline') }}</button>
                     </form>
                 </article>
             @endforeach
@@ -53,18 +53,18 @@
     @endif
 
     <div class="mt-10 flex items-center justify-between gap-4">
-        <h2 class="text-xl font-bold">{{ __('demo.dashboard_orders') }}</h2>
-        <a href="{{ route('orders.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_orders') }}</a>
+        <h2 class="text-xl font-bold">{{ __('site.dashboard_orders') }}</h2>
+        <a href="{{ route('orders.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('site.view_all_orders') }}</a>
     </div>
     @if ($ordersTable->isEmpty())
-        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_orders') }}</p>
+        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('site.empty_orders') }}</p>
     @else
         <div class="table-wrap mt-5">
             <table class="table">
                 <thead><tr>
-                    <th>{{ __('demo.code') }}</th><th>{{ __('demo.client') }}</th><th>{{ __('demo.garment') }}</th>
-                    <th>{{ __('demo.price') }}</th><th>{{ __('demo.advance') }}</th><th>{{ __('demo.balance') }}</th>
-                    <th>{{ __('demo.status') }}</th><th>{{ __('demo.delivery') }}</th><th>{{ __('demo.actions') }}</th>
+                    <th>{{ __('site.code') }}</th><th>{{ __('site.client') }}</th><th>{{ __('site.garment') }}</th>
+                    <th>{{ __('site.price') }}</th><th>{{ __('site.advance') }}</th><th>{{ __('site.balance') }}</th>
+                    <th>{{ __('site.status') }}</th><th>{{ __('site.delivery') }}</th><th>{{ __('site.actions') }}</th>
                 </tr></thead>
                 <tbody>@foreach ($ordersTable as $order)
                         <tr>
@@ -77,12 +77,12 @@
                             <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
                             <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
                             <td><div class="flex gap-2">
-                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
-                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
+                                <a href="{{ route('orders.show', $order) }}" class="btn-ghost btn-sm">{{ __('site.view') }}</a>
+                                <a href="{{ route('orders.edit', $order) }}" class="btn-ghost btn-sm">{{ __('site.edit') }}</a>
                                 <form method="POST" action="{{ route('orders.destroy', $order) }}"
-                                      onsubmit="return confirm(@js(__('demo.delete_order_confirm')))">
+                                      onsubmit="return confirm(@js(__('site.delete_order_confirm')))">
                                     @csrf @method('DELETE')
-                                    <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
+                                    <button class="btn-danger btn-sm">{{ __('site.delete') }}</button>
                                 </form>
                             </div></td>
                         </tr>@endforeach</tbody>
@@ -91,34 +91,34 @@
     @endif
 
     <div class="mt-10 flex items-center justify-between gap-4">
-        <h2 class="text-xl font-bold">{{ __('demo.dashboard_clients') }}</h2>
-        <a href="{{ route('clients.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_clients') }}</a>
+        <h2 class="text-xl font-bold">{{ __('site.dashboard_clients') }}</h2>
+        <a href="{{ route('clients.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('site.view_all_clients') }}</a>
     </div>
     @if ($clientsTable->isEmpty())
-        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_clients') }}</p>
+        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('site.empty_clients') }}</p>
     @else
         <div class="table-wrap mt-5">
             <table class="table">
                 <thead><tr>
-                    <th>{{ __('demo.client') }}</th><th>{{ __('demo.phone') }}</th><th>{{ __('demo.city') }}</th>
-                    <th>{{ __('demo.my_measurements') }}</th><th>{{ __('demo.dashboard_orders') }}</th><th>{{ __('demo.actions') }}</th>
+                    <th>{{ __('site.client') }}</th><th>{{ __('site.phone') }}</th><th>{{ __('site.city') }}</th>
+                    <th>{{ __('site.my_measurements') }}</th><th>{{ __('site.dashboard_orders') }}</th><th>{{ __('site.actions') }}</th>
                 </tr></thead>
                 <tbody>
                 @foreach ($clientsTable as $client)
                     <tr>
                         <td><span class="font-bold">{{ $client->name }}</span>
-                            <span class="badge ms-2">{{ $client->isManual() ? __('demo.manual_client') : __('demo.linked_account') }}</span></td>
+                            <span class="badge ms-2">{{ $client->isManual() ? __('site.manual_client') : __('site.linked_account') }}</span></td>
                         <td dir="ltr">{{ $client->phone ?: '—' }}</td>
                         <td>{{ $client->city ? \App\Support\Cities::label($client->city) : '—' }}</td>
                         <td class="max-w-56 truncate text-stone-500 dark:text-stone-400">{{ collect(['shoulders','chest','waist','hips','sleeves','neck','total_length'])->map(fn ($f) => $client->{$f})->filter()->implode(' · ') ?: '—' }}</td>
                         <td>{{ $client->orders_count }}</td>
                         <td><div class="flex gap-2">
-                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
-                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost btn-sm">{{ __('demo.edit') }}</a>
+                            <a href="{{ route('clients.show', $client) }}" class="btn-ghost btn-sm">{{ __('site.view') }}</a>
+                            <a href="{{ route('clients.edit', $client) }}" class="btn-ghost btn-sm">{{ __('site.edit') }}</a>
                             <form method="POST" action="{{ route('clients.destroy', $client) }}"
-                                  onsubmit="return confirm(@js(__('demo.delete_client_confirm')))">
+                                  onsubmit="return confirm(@js(__('site.delete_client_confirm')))">
                                 @csrf @method('DELETE')
-                                <button class="btn-danger btn-sm">{{ __('demo.delete') }}</button>
+                                <button class="btn-danger btn-sm">{{ __('site.delete') }}</button>
                             </form>
                         </div></td>
                     </tr>
@@ -129,27 +129,27 @@
     @endif
 
     <div class="mt-10 flex items-center justify-between gap-4">
-        <h2 class="text-xl font-bold">{{ __('demo.dashboard_requests') }}</h2>
-        <a href="{{ route('requests.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('demo.view_all_requests') }}</a>
+        <h2 class="text-xl font-bold">{{ __('site.dashboard_requests') }}</h2>
+        <a href="{{ route('requests.index') }}" class="text-sm font-bold text-emerald-atelier hover:underline dark:text-saffron">{{ __('site.view_all_requests') }}</a>
     </div>
     @if ($requestsTable->isEmpty())
-        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('demo.empty_requests') }}</p>
+        <p class="card mt-4 text-stone-500 dark:text-stone-400">{{ __('site.empty_requests') }}</p>
     @else
         <div class="table-wrap mt-5">
             <table class="table">
                 <thead><tr>
-                    <th>{{ __('demo.client') }}</th><th>{{ __('demo.garment') }}</th><th>{{ __('demo.status') }}</th>
-                    <th>{{ __('demo.desired') }}</th><th>{{ __('demo.actions') }}</th>
+                    <th>{{ __('site.client') }}</th><th>{{ __('site.garment') }}</th><th>{{ __('site.status') }}</th>
+                    <th>{{ __('site.desired') }}</th><th>{{ __('site.actions') }}</th>
                 </tr></thead>
                 <tbody>
                 @foreach ($requestsTable as $item)
                     <tr>
                         <td class="font-bold">{{ $item->clientFullName() }}</td>
                         <td>{{ $item->garment_type ?: '—' }}</td>
-                        <td><span class="badge">{{ __('demo.status_'.$item->status) }}</span>
-                            @if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('demo.request_modified_badge') }}</span>@endif</td>
+                        <td><span class="badge">{{ __('site.status_'.$item->status) }}</span>
+                            @if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('site.request_modified_badge') }}</span>@endif</td>
                         <td>{{ $item->desired_date?->translatedFormat('d M Y') ?: '—' }}</td>
-                        <td><a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a></td>
+                        <td><a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('site.view') }}</a></td>
                     </tr>
                 @endforeach
                 </tbody>

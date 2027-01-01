@@ -1,6 +1,6 @@
 # Stage 3 — Public discovery
 
-Delivered on `rebuild/laravel` (demo data only, French default, AR/FR/EN + RTL):
+Delivered on `rebuild/laravel` (initial data only, French default, AR/FR/EN + RTL):
 
 - Landing (`home`): hero, featured tailors from the database ordered by cached
   rating/review count, how-it-works, why-choose, and a tracking note. Public
@@ -18,8 +18,8 @@ Delivered on `rebuild/laravel` (demo data only, French default, AR/FR/EN + RTL):
   to Settings. Portfolio management and request submission are Stage 4, so the
   profile shows honest explanatory CTAs (register/login for guests, WhatsApp
   contact for clients) instead of a non-functional request form.
-- Demo seeder enriched idempotently: 6 demo tailors, 2 SVG portfolio pieces
-  each (bundled text assets, no binaries), demo reviews with cached ratings
+- Initial seeder enriched idempotently: 6 initial tailors, 2 SVG portfolio pieces
+  each (bundled text assets, no binaries), initial reviews with cached ratings
   refreshed for every tailor.
 - Atelier Moderne styling, dark mode, responsive layout, accessible labels,
   SEO meta description per page; preview gate/noindex unchanged.

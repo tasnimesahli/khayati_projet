@@ -6,7 +6,7 @@ use App\Models\PortfolioItem;
 use App\Models\Review;
 use App\Models\TailorProfile;
 use App\Models\User;
-use Database\Seeders\DemoSeeder;
+use Database\Seeders\KhayatiSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -98,7 +98,7 @@ class StageThreeDiscoveryTest extends TestCase
         $tailor = $this->makeTailor(['email' => 'private@example.test', 'phone' => '+212 (612) 345-678']);
         PortfolioItem::factory()->create([
             'tailor_id' => $tailor->id,
-            'image_path' => 'images/demo-portfolio-1.svg',
+            'image_path' => 'images/portfolio-1.svg',
             'title' => 'Caftan Brodé',
             'caption' => 'Pièce test',
         ]);
@@ -150,16 +150,16 @@ class StageThreeDiscoveryTest extends TestCase
             ->assertOk()->assertSee('Découvrir les tailleurs')->assertDontSee('Rechercher');
     }
 
-    public function test_demo_seeder_is_idempotent_and_enriches_discovery(): void
+    public function test_khayati_seeder_is_idempotent_and_enriches_discovery(): void
     {
-        $this->seed(DemoSeeder::class);
+        $this->seed(KhayatiSeeder::class);
         $counts = [User::count(), PortfolioItem::count(), Review::count()];
-        $this->seed(DemoSeeder::class);
+        $this->seed(KhayatiSeeder::class);
 
         $this->assertSame($counts, [User::count(), PortfolioItem::count(), Review::count()]);
         $this->assertGreaterThanOrEqual(6, User::tailors()->count());
         $this->get(route('tailors.index'))->assertOk()->assertSee('Atelier Salma');
         $this->get(route('tailors.show', 'atelier-salma-casablanca'))
-            ->assertOk()->assertSee('Pièce de démonstration 1.1');
+            ->assertOk()->assertSee('Caftan brodé doré');
     }
 }

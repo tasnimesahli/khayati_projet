@@ -1,6 +1,6 @@
 # Stage 4 — Marketplace
 
-Implemented on `rebuild/laravel` (demo data only):
+Implemented on `rebuild/laravel` (initial data only):
 
 - **Tailoring requests**: clients send a request from the tailor profile
   (description validated, one pending request per client/tailor), sent/received
@@ -16,7 +16,7 @@ Implemented on `rebuild/laravel` (demo data only):
 - **Portfolio**: tailors upload validated images (JPG/PNG/WebP/GIF, 4 MB) to
   the public storage disk with title/caption/description/sort order, edit them,
   replace the image, or delete their own items (local file cleaned up; external
-  demo URLs and bundled assets are never deleted from disk).
+  initial URLs and bundled assets are never deleted from disk).
 - **Client profile & measurements**: personal information and numeric
   centimetre measurements (shoulders, chest, waist, hips, sleeve, neck,
   length, notes) persist to MySQL/MariaDB.

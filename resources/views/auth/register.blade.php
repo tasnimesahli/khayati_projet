@@ -21,39 +21,39 @@
                 @error('role')<p class="error">{{ $message }}</p>@enderror
             </fieldset>
             <div class="grid gap-4 sm:grid-cols-2">
-                <div><label class="label" for="first_name">{{ __('demo.first_name') }}</label>
+                <div><label class="label" for="first_name">{{ __('site.first_name') }}</label>
                     <input id="first_name" name="first_name" maxlength="80" autocomplete="given-name" class="field" value="{{ old('first_name') }}"></div>
-                <div><label class="label" for="last_name">{{ __('demo.last_name') }}</label>
+                <div><label class="label" for="last_name">{{ __('site.last_name') }}</label>
                     <input id="last_name" name="last_name" maxlength="80" autocomplete="family-name" class="field" value="{{ old('last_name') }}"></div>
-                <div><label class="label" for="name">{{ __('demo.full_name') }} *</label>
+                <div><label class="label" for="name">{{ __('site.full_name') }} *</label>
                     <input id="name" name="name" required autocomplete="name" class="field" value="{{ old('name') }}">
                     @error('name')<p class="error">{{ $message }}</p>@enderror</div>
-                <div><label class="label" for="email">{{ __('demo.email') }} *</label>
+                <div><label class="label" for="email">{{ __('site.email') }} *</label>
                     <input id="email" type="email" name="email" required autocomplete="email" class="field" dir="ltr" value="{{ old('email') }}">
                     @error('email')<p class="error">{{ $message }}</p>@enderror</div>
-                <div><label class="label" for="phone">{{ __('demo.phone') }}</label>
+                <div><label class="label" for="phone">{{ __('site.phone') }}</label>
                     <input id="phone" name="phone" autocomplete="tel" class="field" dir="ltr" value="{{ old('phone') }}"></div>
-                <x-dropdown name="city" :label="__('demo.city')"
+                <x-dropdown name="city" :label="__('site.city')"
                             :options="array_merge([['value' => '', 'label' => '—']], collect($cities)->map(fn ($c) => ['value' => $c, 'label' => \App\Support\Cities::label($c)])->all())"
                             :selected="old('city', '')" />
             </div>
             <div data-role-fields="tailor" class="space-y-4 rounded-3xl bg-stone-soft p-4 dark:bg-white/5">
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="label" for="username">{{ __('demo.username') }}</label>
+                    <div><label class="label" for="username">{{ __('site.username') }}</label>
                         <input id="username" name="username" autocomplete="username" class="field" dir="ltr" value="{{ old('username') }}"></div>
-                    <div><label class="label" for="shop_name">{{ __('demo.shop_name') }}</label>
+                    <div><label class="label" for="shop_name">{{ __('site.shop_name') }}</label>
                         <input id="shop_name" name="shop_name" class="field" value="{{ old('shop_name') }}"></div>
-                    <div><label class="label" for="specialty">{{ __('demo.specialty') }}</label>
+                    <div><label class="label" for="specialty">{{ __('site.specialty') }}</label>
                         <input id="specialty" name="specialty" class="field" value="{{ old('specialty') }}"></div>
                 </div>
-                <div><label class="label" for="bio">{{ __('demo.bio') }}</label>
+                <div><label class="label" for="bio">{{ __('site.bio') }}</label>
                     <textarea id="bio" name="bio" rows="3" class="field">{{ old('bio') }}</textarea></div>
             </div>
             <div data-role-fields="client" class="space-y-4 rounded-3xl bg-stone-soft p-4 dark:bg-white/5">
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="label" for="address">{{ __('demo.address') }}</label>
+                    <div><label class="label" for="address">{{ __('site.address') }}</label>
                         <input id="address" name="address" autocomplete="street-address" class="field" value="{{ old('address') }}"></div>
-                    <x-dropdown name="gender" :label="__('demo.gender')"
+                    <x-dropdown name="gender" :label="__('site.gender')"
                                 :options="array_merge([['value' => '', 'label' => '—']], collect(['female','male','other','prefer_not_say'])->map(fn ($g) => ['value' => $g, 'label' => __('auth.'.$g)])->all())"
                                 :selected="old('gender', '')" />
                 </div>

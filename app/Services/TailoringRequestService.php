@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Approved demo workflow: complete request form, pending edit/cancel,
+ * Approved workflow: complete request form, pending edit/cancel,
  * accept -> pre-filled order + CRM card + tracking-code notification.
  */
 class TailoringRequestService

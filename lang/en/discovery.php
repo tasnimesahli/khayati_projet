@@ -63,5 +63,4 @@ return [
     'request_tailor' => 'You are signed in as a tailor. Client requests are reserved for client accounts.',
     'create_client_account' => 'Create a client account',
     'login' => 'Log in',
-    'demo_badge' => 'Demo data',
 ];

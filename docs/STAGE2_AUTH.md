@@ -7,7 +7,7 @@ Implemented on `rebuild/laravel`:
   canonical city list, auto-login, in-app welcome notification.
 - Login by username **or** email, real remember-me, rate limiting (5 attempts),
   session regeneration, logout.
-- Forgot/reset password via the Laravel password broker. Demo mailer is `log`
+- Forgot/reset password via the Laravel password broker. Initial mailer is `log`
   (auth necessity only; no email/SMS notification feature). Change password
   in settings with current-password confirmation.
 - Profile edit for both roles, validated avatar upload (jpg/png/webp/gif,
@@ -25,11 +25,11 @@ Implemented on `rebuild/laravel`:
 - After login/registration users land on Settings: dashboard (Stage 5) and
   requests (Stage 4) do not exist yet, so no placeholder pages are shown.
 
-## Demo login (local only)
+## Initial login (local only)
 
-Demo accounts are created by `DemoSeeder` (e.g. `salma@demo.khayati.test` /
-username `salma-atelier`, `nadia@demo.khayati.test`). Their password comes
-from the local `DEMO_USER_PASSWORD` value in your `.env` (see `.env.example`);
+Initial accounts are created by `KhayatiSeeder` (e.g. `salma@khayati.ma` /
+username `salma-atelier`, `nadia@khayati.ma`). Their password comes
+from the local `SEED_USER_PASSWORD` value in your `.env` (see `.env.example`);
 when unset, seeded accounts get a random unusable password. Set it locally,
-then run `php artisan db:seed --class=DemoSeeder`. Never set or commit a real
-password; demo data must never run in production.
+then run `php artisan db:seed --class=KhayatiSeeder`. Never set or commit a real
+password; initial data must never run in production.

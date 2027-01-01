@@ -10,7 +10,7 @@ return [
     'stage' => 'Tout Khayati, en un seul atelier',
     'skip_to_content' => 'Aller au contenu principal',
     'stage_text' => 'Marketplace, atelier / CRM et suivi public par code, en français, arabe RTL et anglais.',
-    'demo' => 'Clients · Tailleurs · Ateliers',
+    'tagline' => 'Clients · Tailleurs · Ateliers',
     'marketplace' => 'Marketplace',
     'marketplace_text' => 'Découvrir un tailleur, envoyer une demande, avis et WhatsApp.',
     'workshop' => 'Atelier / CRM',

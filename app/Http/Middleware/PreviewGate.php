@@ -4,7 +4,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 /**
- * Access gate for the temporary protected development preview (demo data only).
+ * Access gate for the temporary protected development preview (development only).
  * Enabled only via local .env values; never enabled with committed credentials.
  */
 class PreviewGate

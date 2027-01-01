@@ -9,7 +9,7 @@ use App\Models\TailoringRequest;
 use App\Models\User;
 use App\Notifications\TailoringRequestReceived;
 use App\Services\CodeSequenceService;
-use Database\Seeders\DemoSeeder;
+use Database\Seeders\KhayatiSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -48,9 +48,9 @@ class StageOneDatabaseTest extends TestCase
 
     public function test_unique_email_and_username(): void
     {
-        User::factory()->tailor()->create(['email' => 'a@demo.test', 'username' => 'atelier-a']);
+        User::factory()->tailor()->create(['email' => 'a@khayati.ma', 'username' => 'atelier-a']);
         $this->expectException(QueryException::class);
-        User::factory()->tailor()->create(['email' => 'b@demo.test', 'username' => 'atelier-a']);
+        User::factory()->tailor()->create(['email' => 'b@khayati.ma', 'username' => 'atelier-a']);
     }
 
     public function test_order_balance_is_generated_and_money_rules_enforced(): void
@@ -113,11 +113,11 @@ class StageOneDatabaseTest extends TestCase
         $this->assertSame(0, $tailor->fresh()->unreadNotifications()->count());
     }
 
-    public function test_demo_seeder_is_idempotent(): void
+    public function test_khayati_seeder_is_idempotent(): void
     {
-        $this->seed(DemoSeeder::class);
+        $this->seed(KhayatiSeeder::class);
         $counts = [User::count(), Order::count(), TailorClient::count()];
-        $this->seed(DemoSeeder::class);
+        $this->seed(KhayatiSeeder::class);
         $this->assertSame($counts, [User::count(), Order::count(), TailorClient::count()]);
         $this->assertSame(6, User::tailors()->count());
         $this->assertEquals(1200, Order::where('order_code', 'KHY-1001')->first()->balance);

@@ -26,7 +26,7 @@ No new business features; fixes stay inside the approved union scope.
 4. **Upload deletion trusted stored paths.** Avatar/portfolio deletion now
    goes through `App\Support\PublicUploads::deleteIfOwned()`, which unlinks
    only `avatars/`/`portfolio/` paths without traversal — external URLs,
-   bundled brand/demo assets and legacy-imported paths are never deleted.
+   bundled brand/initial assets and legacy-imported paths are never deleted.
 5. **Accessibility gaps.** Added a translated skip-to-content link,
    `id="main-content"` landmark target, global `:focus-visible` outline,
    and `prefers-reduced-motion` handling. Audit confirmed: viewport meta,

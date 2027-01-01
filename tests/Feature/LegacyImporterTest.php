@@ -25,8 +25,8 @@ class LegacyImporterTest extends TestCase
     {
         $report = app(LegacyImporter::class)->analyze('repo', [
             'tailors' => [
-                ['id' => 1, 'email' => 'a@demo.test', 'username' => 'atelier-a'],
-                ['id' => 2, 'email' => 'A@demo.test', 'username' => 'atelier-b'],
+                ['id' => 1, 'email' => 'a@khayati.ma', 'username' => 'atelier-a'],
+                ['id' => 2, 'email' => 'A@khayati.ma', 'username' => 'atelier-b'],
             ],
             'clients' => [['id' => 1, 'tailor_id' => 1], ['id' => 2, 'tailor_id' => 99]],
             'commandes' => [
@@ -54,8 +54,8 @@ class LegacyImporterTest extends TestCase
     {
         $report = app(LegacyImporter::class)->analyze('zip', [
             'users' => [
-                ['id' => 1, 'email' => 'c@demo.test', 'role' => 'client'],
-                ['id' => 2, 'email' => 't@demo.test', 'role' => 'admin'],
+                ['id' => 1, 'email' => 'c@khayati.ma', 'role' => 'client'],
+                ['id' => 2, 'email' => 't@khayati.ma', 'role' => 'admin'],
             ],
             'requests' => [['id' => 1, 'client_id' => 1, 'tailor_id' => 42, 'status' => 'seen']],
             'ratings_reviews' => [['id' => 1, 'client_id' => 1, 'tailor_id' => 2, 'stars' => 9]],

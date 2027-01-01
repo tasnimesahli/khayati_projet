@@ -19,5 +19,5 @@
                   placeholder="{{ __('marketplace.review_placeholder') }}" class="field">{{ old('comment', $ownReview?->comment) }}</textarea>
         @error('comment')<p class="error">{{ $message }}</p>@enderror
     </div>
-    <button class="btn-primary">{{ $ownReview ? __('demo.edit_review') : __('marketplace.review_submit') }}</button>
+    <button class="btn-primary">{{ $ownReview ? __('site.edit_review') : __('marketplace.review_submit') }}</button>
 </form>

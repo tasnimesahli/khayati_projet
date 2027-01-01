@@ -2,20 +2,20 @@
 @section('title', $isTailor ? __('marketplace.requests_received') : __('marketplace.requests_sent'))
 @section('content')
 <section class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
-    <h1 class="section-title">{{ $isTailor ? __('marketplace.requests_received') : __('demo.my_requests') }}</h1>
+    <h1 class="section-title">{{ $isTailor ? __('marketplace.requests_received') : __('site.my_requests') }}</h1>
     <p class="mt-3 text-stone-600 dark:text-stone-300">{{ $isTailor ? __('marketplace.requests_intro_received') : __('marketplace.requests_intro_sent') }}</p>
 
     @if ($requests->isEmpty())
-        <p class="card mt-8 text-stone-500 dark:text-stone-400">{{ __('demo.empty_requests') }}</p>
+        <p class="card mt-8 text-stone-500 dark:text-stone-400">{{ __('site.empty_requests') }}</p>
     @else
         <div class="table-wrap mt-8">
             <table class="table">
                 <thead><tr>
-                    <th>{{ $isTailor ? __('demo.client') : __('demo.atelier') }}</th>
-                    <th>{{ __('demo.garment') }}</th>
-                    <th>{{ __('demo.status') }}</th>
-                    <th>{{ __('demo.desired') }}</th>
-                    <th>{{ __('demo.actions') }}</th>
+                    <th>{{ $isTailor ? __('site.client') : __('site.atelier') }}</th>
+                    <th>{{ __('site.garment') }}</th>
+                    <th>{{ __('site.status') }}</th>
+                    <th>{{ __('site.desired') }}</th>
+                    <th>{{ __('site.actions') }}</th>
                 </tr></thead>
                 <tbody>
                 @foreach ($requests as $item)
@@ -30,18 +30,18 @@
                             </div>
                         </td>
                         <td>{{ $item->garment_type ?: '—' }}</td>
-                        <td><div class="flex flex-wrap gap-1.5"><span @class(['badge', '!bg-saffron/25' => $item->status === 'pending', '!bg-emerald-atelier !text-white' => $item->status === 'accepted', '!bg-clay/15 !text-clay' => in_array($item->status, ['declined', 'cancelled'])])>{{ __('demo.status_'.$item->status) }}</span>
-@if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('demo.request_modified_badge') }}</span>@endif</div></td>
+                        <td><div class="flex flex-wrap gap-1.5"><span @class(['badge', '!bg-saffron/25' => $item->status === 'pending', '!bg-emerald-atelier !text-white' => $item->status === 'accepted', '!bg-clay/15 !text-clay' => in_array($item->status, ['declined', 'cancelled'])])>{{ __('site.status_'.$item->status) }}</span>
+@if ($item->modified_at && $item->status === 'pending')<span class="badge-saffron">{{ __('site.request_modified_badge') }}</span>@endif</div></td>
                         <td>{{ $item->desired_date?->translatedFormat('d M Y') ?: '—' }}</td>
                         <td>
                             <div class="flex flex-wrap gap-2">
-                                <a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('demo.view') }}</a>
+                                <a href="{{ route('requests.show', $item) }}" class="btn-ghost btn-sm">{{ __('site.view') }}</a>
                                 @if (! $isTailor && $item->status === 'pending')
-                                    <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost btn-sm">{{ __('demo.edit_request') }}</a>
+                                    <a href="{{ route('requests.show', $item) }}#edit-request" class="btn-ghost btn-sm">{{ __('site.edit_request') }}</a>
                                     <form method="POST" action="{{ route('requests.cancel', $item) }}"
-                                          onsubmit="return confirm(@js(__('demo.cancel_confirm')))">
+                                          onsubmit="return confirm(@js(__('site.cancel_confirm')))">
                                         @csrf
-                                        <button class="btn-danger btn-sm">{{ __('demo.cancel_request') }}</button>
+                                        <button class="btn-danger btn-sm">{{ __('site.cancel_request') }}</button>
                                     </form>
                                 @endif
                                 @if (! $isTailor && $item->order)

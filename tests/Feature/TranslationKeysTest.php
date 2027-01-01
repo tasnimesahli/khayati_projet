@@ -64,14 +64,14 @@ class TranslationKeysTest extends TestCase
         $tailor = User::factory()->tailor()->create(['locale' => 'fr']);
         $account = User::factory()->create([
             'role' => 'client', 'locale' => 'fr',
-            'name' => 'Demo Client Nadia', 'email' => 'nadia@demo.khayati.test',
+            'name' => 'Nadia El Fassi', 'email' => 'nadia@khayati.ma',
         ]);
         $card = TailorClient::factory()->create([
             'tailor_id' => $tailor->id, 'linked_user_id' => $account->id,
         ]);
 
         $this->actingAs($tailor)->get(route('clients.show', $card))->assertOk()
-            ->assertSee('Compte lié : Demo Client Nadia (nadia@demo.khayati.test)')
+            ->assertSee('Compte lié : Nadia El Fassi (nadia@khayati.ma)')
             ->assertSee('Délier le compte')
             ->assertDontSee('workshop.')
             ->assertDontSee(':name')

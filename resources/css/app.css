@@ -5,7 +5,7 @@
 @source '../views/**/*.blade.php';
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
-    /* Maison Minimaliste — exact tokens from the approved interface demo. */
+    /* Maison Minimaliste — exact tokens from the approved interface. */
     --color-emerald-atelier: #0F3D3E;
     --color-emerald-deep: #0A2E2F;
     --color-saffron: #D99A2B;
@@ -15,7 +15,7 @@
     --color-ink: #17201E;
     --color-line: #E6E2D9;
     --color-muted: #6D7672;
-    /* Remap Tailwind stone scale onto demo tokens so every page matches. */
+    /* Remap Tailwind stone scale onto design tokens so every page matches. */
     --color-stone-50: #FAF8F4;
     --color-stone-100: #F5F3EF;
     --color-stone-200: #E6E2D9;
@@ -36,14 +36,14 @@ html[dir='rtl'] body { font-family: var(--font-arabic); letter-spacing: 0; }
 html[dir='rtl'] .font-display { font-family: var(--font-arabic); letter-spacing: 0; }
 h1, h2, h3 { letter-spacing: -0.025em; }
 html[dir='rtl'] h1, html[dir='rtl'] h2, html[dir='rtl'] h3 { letter-spacing: 0; }
-/* Demo radii: cards 14px, large panels 20px — never the old 24px everywhere. */
+/* Radii: cards 14px, large panels 20px — never the old 24px everywhere. */
 .rounded-3xl { border-radius: 20px; }
 .rounded-2xl { border-radius: 14px; }
 .stitch { background-image: linear-gradient(to right, var(--color-saffron) 55%, transparent 45%); background-size: 14px 2px; background-repeat: repeat-x; height: 2px; }
 input[type='number']::-webkit-outer-spin-button,
 input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
-/* Conic emerald/saffron avatar ring, as in the demo. */
+/* Conic emerald/saffron avatar ring, as approved. */
 .avatar-ring { padding: 2.5px; border-radius: 9999px; background: conic-gradient(from 210deg, #0F3D3E 0 55%, #D99A2B 55% 100%); display: inline-flex; }
 .avatar-ring > * { border: 2px solid #fff; }
 .dark .avatar-ring > * { border-color: #0E1B1A; }
@@ -92,7 +92,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Demo shell: 1120px container, dark tokens only on manual toggle. */
+/* Shell: 1120px container, dark tokens only on manual toggle. */
 .max-w-6xl { max-width: 1120px; }
 .dark body, body.dark { background: #0E1B1A; }
 .dark .card, .dark .table-wrap { background: #162624; border-color: #2E4A45; }
@@ -142,7 +142,7 @@ main { animation: kh-page .45s var(--ease); }
   .reveal { opacity:1; transform:none; }
   .hero-float { animation:none; }
 }
-/* Inner page headers match demo page-header scale. */
+/* Inner page headers match approved page-header scale. */
 h1.text-3xl, h1.text-4xl { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
 html[dir='rtl'] h1.text-3xl, html[dir='rtl'] h1.text-4xl { letter-spacing: 0; }
 

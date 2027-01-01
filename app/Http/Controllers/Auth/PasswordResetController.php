@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\View\View;
-/** Password reset via Laravel broker. Mailer is `log` in demo; this is an
+/** Password reset via Laravel broker. Mailer is `log` locally; this is an
  *  auth necessity, not an email-notification feature. */
 class PasswordResetController extends Controller
 {

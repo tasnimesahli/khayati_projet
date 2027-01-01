@@ -2,7 +2,7 @@
 
 Stage 8 completes the migration tooling for both legacy Khayati schemas. It
 was developed and tested with **synthetic fixtures only**. Tasnime's current
-decision remains demo data only: **no real customer data has been imported,
+decision remains initial data only: **no real customer data has been imported,
 and a real import still requires Tasnime to identify/approve the source data
 and the cutover window.** Database dumps, backups, password hashes from a
 real system, and sensitive data must never be committed to GitHub.
@@ -105,7 +105,7 @@ stop the import.
 - **Production is refused**, even with `--force`.
 - Actual import requires `--force`; dry-run writes nothing.
 - The target must be empty or contain only rows recorded in
-  `legacy_import_map`. Demo-seeded or otherwise unmapped application rows
+  `legacy_import_map`. Initial-seeded or otherwise unmapped application rows
   stop the import. This permits a repo import followed by a ZIP import into
   the same staging database without merging identities.
 - Analysis reports unknown tables/columns, missing required fields, duplicate
@@ -180,8 +180,8 @@ Do not run this section until Tasnime provides/approves the real source and
 explicitly approves staging import and, later, cutover.
 
 1. **Identify the source of truth.** Confirm whether repo, ZIP, both, or a
-   live MySQL database is authoritative. Do not treat either demo seed as real
-   customer data, and do not migrate documented demo accounts as production
+   live MySQL database is authoritative. Do not treat either initial seed as real
+   customer data, and do not migrate documented initial accounts as production
    logins.
 2. **Back up first.** Take a `mysqldump` of the legacy database and copy all
    upload/image directories. Record SHA-256 checksums, store the backup
@@ -190,7 +190,7 @@ explicitly approves staging import and, later, cutover.
    copy/export, and new Laravel staging database. Keep the original ZIP and
    legacy repository untouched.
 4. **Prepare staging.** Configure a non-production Laravel environment and an
-   empty MySQL/MariaDB database, run migrations, and do not run demo seeders.
+   empty MySQL/MariaDB database, run migrations, and do not run initial seeders.
 5. **Export JSON and assets** from the staging legacy copy into a restricted
    directory outside Git. Include all tables and preserve password hashes.
 6. **Dry-run** each source. Resolve every issue manually; do not edit source
@@ -222,7 +222,7 @@ explicitly approves staging import and, later, cutover.
 - `tests/Fixtures/legacy/zip.synthetic.json`
 
 The fixtures contain a `__SYNTHETIC_BCRYPT_HASH__` placeholder. Tests replace
-it at runtime with a hash of a synthetic test password, so no legacy demo
+it at runtime with a hash of a synthetic test password, so no legacy initial
 password, real hash, or customer data is committed. Coverage includes both
 schemas, French statuses, ID preservation/collision allocation, verbatim hash
 login, duplicate reviews, `ai_image_path`, image copying/missing assets,

@@ -3,7 +3,7 @@ import 'preline';
 // Dark mode: persisted for guests; account preference arrives via meta/script.
 const applyTheme = () => {
     const stored = localStorage.getItem('khayati-theme');
-    const dark = stored === 'dark'; // light by default, like the approved demo
+    const dark = stored === 'dark'; // light by default, as approved
     document.documentElement.classList.toggle('dark', dark);
 };
 applyTheme();

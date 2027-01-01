@@ -3,7 +3,7 @@ namespace App\Support;
 use Illuminate\Support\Facades\Storage;
 /**
  * Deletes only files this application itself stored on the public disk.
- * Legacy-imported or hand-edited paths (external URLs, bundled brand/demo
+ * Legacy-imported or hand-edited paths (external URLs, bundled brand
  * assets, traversal attempts) are never unlinked.
  */
 class PublicUploads

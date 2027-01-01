@@ -63,5 +63,4 @@ return [
     'request_tailor' => 'Vous êtes connecté comme tailleur. Les demandes clients sont réservées aux comptes clients.',
     'create_client_account' => 'Créer un compte client',
     'login' => 'Se connecter',
-    'demo_badge' => 'Données de démonstration',
 ];

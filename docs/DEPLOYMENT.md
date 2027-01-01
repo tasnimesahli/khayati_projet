@@ -39,7 +39,7 @@ Copy `.env.example` and set real values only on the server:
 | `LOG_LEVEL` | `warning` or `error` (not `debug`) |
 | `MAIL_*` | real SMTP/provider — required for password reset (see §6) |
 | `PREVIEW_GATE_ENABLED` | `false` **only** for an approved public launch; keep `true` for any protected staging/preview |
-| `DEMO_USER_PASSWORD` | leave empty in production |
+| `SEED_USER_PASSWORD` | leave empty in production |
 
 Never commit `.env`, database dumps, uploads, or credentials. `.gitignore`
 already excludes them; verify with `git status` before any push.
@@ -106,9 +106,9 @@ localized to the recipient's stored language.
   not a backup. Record restore time.
 - Before every migration/import: fresh backup + verified restore point.
 
-## 8. Data: demo seeder and legacy import prohibitions
+## 8. Data: initial seeder and legacy import prohibitions
 
-- `DemoSeeder` is **demo data only** and refuses to run in production.
+- `KhayatiSeeder` is **initial data only** and refuses to run in production.
   Never run it against production or migrated real data.
 - The legacy importer (`khayati:legacy-import`) refuses production and
   requires `--dry-run` review, then explicit `--force`, then

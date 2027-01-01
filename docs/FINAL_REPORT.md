@@ -6,10 +6,10 @@ production, or imported with real data.** Legacy files and the original ZIP
 are preserved untouched.
 
 > **Stage 11 update (2027-01-01):** the approved Maison Minimaliste design and
-> demo workflow (complete request form → automatic order + tracking
+> initial workflow (complete request form → automatic order + tracking
 > notification, pending edit/cancel, modification requests, contact sync,
 > verified reviews, settings toggles, dashboard tables) were applied to this
-> branch. See `docs/STAGE11_DEMO_WORKFLOW.md`. Suite: 101 tests / 1008
+> branch. See `docs/STAGE11_WORKFLOW.md`. Suite: 101 tests / 1008
 > assertions on SQLite and MariaDB. Still not merged/deployed; no real data.
 
 ## What Khayati is
@@ -65,7 +65,7 @@ Full SHAs and per-stage docs: `docs/STAGE*.md`,
 - Privacy: public pages never show email or raw phone; tracking never shows
   client name/contact/measurements; unknown tracking codes are generic and
   rate-limited; new tracking codes carry an unguessable suffix.
-- Demo data only; demo passwords are set locally via `DEMO_USER_PASSWORD`,
+- Initial data only; initial passwords are set locally via `SEED_USER_PASSWORD`,
   never committed. No secrets, `.env`, dumps, or binaries were pushed.
 - Legacy (`back_end/`, `front_end/`, `database/khayati.sql`) and `master`
   untouched; original ZIP untouched. Snapshot pushes were text-only.
@@ -83,7 +83,7 @@ Full SHAs and per-stage docs: `docs/STAGE*.md`,
 
 ## How to run locally
 
-See `README.md`. Demo tracking code: `TRK-1001-DEMO01`.
+See `README.md`. Initial tracking code: `TRK-1001-KHAY01`.
 
 ## Open approvals (Tasnime decides; nothing proceeds without them)
 
@@ -91,7 +91,7 @@ See `README.md`. Demo tracking code: `TRK-1001-DEMO01`.
 2. **Legacy removal**: fate of `back_end/`, `front_end/`,
    `database/khayati.sql` and the original ZIP backup.
 3. **Real data**: identify the authoritative source (live MySQL dump, repo
-   seed, ZIP seed, or stay demo-only), approve staging import, verification,
+   seed, ZIP seed, or stay initial-only), approve staging import, verification,
    and cutover per `docs/STAGE8_MIGRATION.md`.
 4. **Deployment**: staging and/or production hosting, domain, HTTPS,
    mail provider — per `docs/DEPLOYMENT.md`. No external hosting has been

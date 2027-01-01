@@ -592,7 +592,7 @@ class LegacyImporter
 
         // Target must be empty or contain only rows already recorded as
         // legacy imports. This permits repo-then-zip union imports and
-        // idempotent re-runs, but refuses demo/production-like data.
+        // idempotent re-runs, but refuses seeded/production-like data.
         foreach (self::ENTITY_TABLES as $entity => $table) {
             $mappedIds = DB::table('legacy_import_map')->where('entity', $entity)->whereNotNull('new_id')->pluck('new_id')->map(fn ($id) => (int) $id)->all();
             $unmapped = DB::table($table)->when($mappedIds !== [], fn ($q) => $q->whereNotIn('id', $mappedIds))->count();

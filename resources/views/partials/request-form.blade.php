@@ -12,50 +12,50 @@
     @if (($method ?? 'POST') !== 'POST') @method($method) @endif
     <div class="grid gap-4 sm:grid-cols-2">
         <div>
-            <label class="label" for="req-first-name">{{ __('demo.first_name') }}</label>
+            <label class="label" for="req-first-name">{{ __('site.first_name') }}</label>
             <input id="req-first-name" name="first_name" required maxlength="80" class="field"
                    value="{{ old('first_name', $req?->first_name ?? auth()->user()->first_name) }}">
             @error('first_name')<p class="error">{{ $message }}</p>@enderror
         </div>
         <div>
-            <label class="label" for="req-last-name">{{ __('demo.last_name') }}</label>
+            <label class="label" for="req-last-name">{{ __('site.last_name') }}</label>
             <input id="req-last-name" name="last_name" required maxlength="80" class="field"
                    value="{{ old('last_name', $req?->last_name ?? auth()->user()->last_name) }}">
             @error('last_name')<p class="error">{{ $message }}</p>@enderror
         </div>
-        <x-dropdown name="city" :label="__('demo.city')" :options="$cityOptions"
+        <x-dropdown name="city" :label="__('site.city')" :options="$cityOptions"
                     :selected="old('city', $req?->city ?? auth()->user()->city ?? 'Casablanca')" />
         <div>
-            <label class="label" for="req-phone">{{ __('demo.phone') }}</label>
+            <label class="label" for="req-phone">{{ __('site.phone') }}</label>
             <input id="req-phone" name="phone" required maxlength="30" inputmode="tel" class="field" dir="ltr"
                    value="{{ old('phone', $req?->phone ?? auth()->user()->phone) }}">
             @error('phone')<p class="error">{{ $message }}</p>@enderror
         </div>
         <div>
-            <label class="label" for="req-date">{{ __('demo.desired_date') }}</label>
+            <label class="label" for="req-date">{{ __('site.desired_date') }}</label>
             <input id="req-date" type="date" name="desired_date" class="field"
                    value="{{ old('desired_date', $req?->desired_date?->toDateString()) }}">
             @error('desired_date')<p class="error">{{ $message }}</p>@enderror
         </div>
-        <x-dropdown name="garment_type" :label="__('demo.garment_type')" :options="$garmentOptions"
+        <x-dropdown name="garment_type" :label="__('site.garment_type')" :options="$garmentOptions"
                     :selected="old('garment_type', $req?->garment_type ?? 'Caftan')" />
     </div>
     <div>
-        <label class="label" for="req-description">{{ __('demo.description') }}</label>
+        <label class="label" for="req-description">{{ __('site.description') }}</label>
         <textarea id="req-description" name="description" rows="4" required minlength="10" maxlength="2000"
                   placeholder="{{ __('marketplace.request_placeholder') }}" class="field">{{ old('description', $req?->description) }}</textarea>
         @error('description')<p class="error">{{ $message }}</p>@enderror
     </div>
     <div>
-        <label class="label" for="req-photo">{{ __('demo.inspiration_photo') }}</label>
+        <label class="label" for="req-photo">{{ __('site.inspiration_photo') }}</label>
         <input id="req-photo" type="file" name="inspiration_photo" accept="image/*" class="field">
         @error('inspiration_photo')<p class="error">{{ $message }}</p>@enderror
         @if ($req?->inspirationPhotoUrl())
-            <img src="{{ $req->inspirationPhotoUrl() }}" alt="{{ __('demo.inspiration') }}" class="mt-3 h-28 w-28 rounded-2xl object-cover">
+            <img src="{{ $req->inspirationPhotoUrl() }}" alt="{{ __('site.inspiration') }}" class="mt-3 h-28 w-28 rounded-2xl object-cover">
         @endif
     </div>
     <fieldset class="rounded-3xl border border-stone-200 p-4 dark:border-white/10">
-        <legend class="px-2 text-sm font-bold text-emerald-atelier dark:text-white">{{ __('demo.measurements_prefill') }}</legend>
+        <legend class="px-2 text-sm font-bold text-emerald-atelier dark:text-white">{{ __('site.measurements_prefill') }}</legend>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
             @foreach (\App\Models\TailoringRequest::MEASUREMENT_FIELDS as $field)
                 <div>

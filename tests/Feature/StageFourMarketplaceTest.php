@@ -165,7 +165,7 @@ class StageFourMarketplaceTest extends TestCase
         $this->actingAs($tailor)->post(route('portfolio.store'), [
             'image' => UploadedFile::fake()->image('caftan.jpg', 600, 800),
             'title' => 'Caftan Royal', 'caption' => 'Brodé main',
-            'description' => 'Pièce de démonstration.', 'sort_order' => 2,
+            'description' => 'Caftan brodé.', 'sort_order' => 2,
         ])->assertRedirect(route('portfolio.index'));
         $item = PortfolioItem::firstOrFail();
         $this->assertSame($tailor->id, $item->tailor_id);
@@ -199,9 +199,9 @@ class StageFourMarketplaceTest extends TestCase
         $this->assertDatabaseMissing('portfolio_items', ['id' => $item->id]);
         Storage::disk('public')->assertMissing($path);
 
-        // External demo item: row deletable, no disk deletion attempted.
+        // External initial item: row deletable, no disk deletion attempted.
         $external = PortfolioItem::factory()->create([
-            'tailor_id' => $tailor->id, 'image_path' => 'https://example.test/demo.jpg', 'title' => 'Externe',
+            'tailor_id' => $tailor->id, 'image_path' => 'https://example.ma/caftan.jpg', 'title' => 'Externe',
         ]);
         $this->actingAs($tailor)->delete(route('portfolio.destroy', $external))
             ->assertRedirect(route('portfolio.index'));
