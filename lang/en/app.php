@@ -7,7 +7,7 @@ return [
     'nav_track' => 'Track an order',
     'hero_title' => 'The Moroccan atelier, tailored to your measurements.',
     'hero_text' => 'Khayati connects clients with tailors and gives workshops their tools: profiles, requests, measurements, orders and tracking. Development preview with demo data.',
-    'stage' => 'Stage 4 — Marketplace',
+    'stage' => 'Stage 5 — Workshop / CRM',
     'stage_text' => 'Requests, reviews, portfolio and client measurements, plus discovery. French by default, Arabic RTL and English.',
     'demo' => 'Demo preview — no real data',
     'marketplace' => 'Marketplace',

@@ -46,14 +46,12 @@ class RegisteredUserController extends Controller
             $user->notify(new AccountWelcome(
                 params: ['name' => $user->name],
                 related: ['type' => 'user', 'id' => $user->id],
-                actionRoute: 'settings.index',
+                actionRoute: $user->isTailor() ? 'dashboard' : 'requests.index',
             ));
             return $user;
         });
         Auth::login($user);
         $request->session()->regenerate();
-        // Dashboard (Stage 5) / requests (Stage 4) do not exist yet; land on the
-        // functional account page instead of a placeholder.
-        return redirect()->route('settings.index')->with('status', __('auth.registered'));
+        return redirect()->route($user->isTailor() ? 'dashboard' : 'requests.index')->with('status', __('auth.registered'));
     }
 }

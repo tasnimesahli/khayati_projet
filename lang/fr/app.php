@@ -7,7 +7,7 @@ return [
     'nav_track' => 'Suivre une commande',
     'hero_title' => 'L\'atelier marocain, pensé pour vos mesures.',
     'hero_text' => 'Khayati relie les clients aux tailleurs et donne aux ateliers leurs outils : profils, demandes, mesures, commandes et suivi. Aperçu de développement avec données de démonstration.',
-    'stage' => 'Étape 4 — Marketplace',
+    'stage' => 'Étape 5 — Atelier / CRM',
     'stage_text' => 'Demandes, avis, portfolio et mesures clients, en plus de la découverte. Français par défaut, arabe RTL et anglais.',
     'demo' => 'Aperçu démo — aucune donnée réelle',
     'marketplace' => 'Marketplace',

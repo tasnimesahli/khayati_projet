@@ -7,7 +7,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TailoringRequestController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\TailorClientController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
@@ -53,6 +56,23 @@ Route::middleware('auth')->group(function () {
         ->middleware(['role:client', 'throttle:10,1'])->name('reviews.store');
 
     Route::middleware('role:tailor')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/clients', [TailorClientController::class, 'index'])->name('clients.index');
+        Route::get('/clients/create', [TailorClientController::class, 'create'])->name('clients.create');
+        Route::post('/clients', [TailorClientController::class, 'store'])->name('clients.store');
+        Route::get('/clients/{tailorClient}', [TailorClientController::class, 'show'])->name('clients.show');
+        Route::get('/clients/{tailorClient}/edit', [TailorClientController::class, 'edit'])->name('clients.edit');
+        Route::put('/clients/{tailorClient}', [TailorClientController::class, 'update'])->name('clients.update');
+        Route::delete('/clients/{tailorClient}', [TailorClientController::class, 'destroy'])->name('clients.destroy');
+        Route::post('/clients/{tailorClient}/link', [TailorClientController::class, 'link'])->name('clients.link');
+        Route::delete('/clients/{tailorClient}/link', [TailorClientController::class, 'unlink'])->name('clients.unlink');
+        Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+        Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+        Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::get('/orders/{order}/edit', [OrderController::class, 'edit'])->name('orders.edit');
+        Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
+        Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy');
         Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
         Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
         Route::put('/portfolio/{portfolioItem}', [PortfolioController::class, 'update'])->name('portfolio.update');
@@ -63,5 +83,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/my-profile', [ClientProfileController::class, 'show'])->name('client.profile');
         Route::put('/my-profile', [ClientProfileController::class, 'update'])->name('client.profile.update');
         Route::put('/my-profile/measurements', [ClientProfileController::class, 'updateMeasurements'])->name('measurements.update');
+        Route::get('/my-orders', [OrderController::class, 'clientIndex'])->name('client.orders.index');
+        Route::get('/my-orders/{order}', [OrderController::class, 'clientShow'])->name('client.orders.show');
     });
 });

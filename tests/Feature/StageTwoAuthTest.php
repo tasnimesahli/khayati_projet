@@ -29,7 +29,7 @@ class StageTwoAuthTest extends TestCase
     }
     public function test_register_client_creates_profile_welcome_notification_and_logs_in(): void
     {
-        $this->post('/register', $this->clientPayload())->assertRedirect(route('settings.index'));
+        $this->post('/register', $this->clientPayload())->assertRedirect(route('requests.index'));
         $this->assertAuthenticated();
         $user = User::where('email','nadia@test.example')->firstOrFail();
         $this->assertSame('client', $user->role);
@@ -40,7 +40,7 @@ class StageTwoAuthTest extends TestCase
     }
     public function test_register_tailor_creates_profile_with_slug(): void
     {
-        $this->post('/register', $this->tailorPayload())->assertRedirect(route('settings.index'));
+        $this->post('/register', $this->tailorPayload())->assertRedirect(route('dashboard'));
         $user = User::where('username','salma-test')->firstOrFail();
         $this->assertDatabaseHas('tailor_profiles', ['user_id'=>$user->id,'shop_name'=>'Atelier Test','city'=>'Casablanca']);
         $this->assertNotEmpty($user->tailorProfile->slug);
@@ -61,12 +61,12 @@ class StageTwoAuthTest extends TestCase
         $user = User::factory()->tailor()->create(['email'=>'login@test.example','username'=>'login-name',
             'password'=>Hash::make('password123')]);
         $this->post('/login', ['identifier'=>'login@test.example','password'=>'password123'])
-            ->assertRedirect(route('requests.index'));
+            ->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
         $this->post('/logout')->assertRedirect(route('home'));
         $this->assertGuest();
         $this->post('/login', ['identifier'=>'login-name','password'=>'password123','remember'=>'1'])
-            ->assertRedirect(route('requests.index'));
+            ->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
         $this->assertNotNull($user->fresh()->remember_token);
     }

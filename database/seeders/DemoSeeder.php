@@ -1,6 +1,7 @@
 <?php
 namespace Database\Seeders;
 
+use App\Models\CodeSequence;
 use App\Models\Measurement;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
@@ -113,6 +114,8 @@ class DemoSeeder extends Seeder
             ['from_status' => 'pending', 'changed_by_user_id' => $tailors[0]->id, 'created_at' => now()->subDay()]
         );
 
+        CodeSequence::updateOrCreate(['sequence_key' => 'order_code'], ['next_value' => 1002]);
+
         $request = TailoringRequest::firstOrCreate(
             ['client_id' => $clients[0]->id, 'tailor_id' => $tailors[0]->id, 'status' => 'pending'],
             ['description' => 'Je souhaite un caftan pour une cérémonie (démo).']
@@ -146,7 +149,7 @@ class DemoSeeder extends Seeder
             $tailors[0]->notify(new TailoringRequestReceived(
                 params: ['client_name' => $clients[0]->name],
                 related: ['type' => 'tailoring_request', 'id' => $request->id],
-                actionRoute: 'requests.received',
+                actionRoute: 'requests.index',
                 actorId: $clients[0]->id,
             ));
         }
