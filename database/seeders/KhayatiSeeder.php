@@ -29,21 +29,22 @@ class KhayatiSeeder extends Seeder
         }
 
         $tailors = collect([
-            ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@khayati.ma', 'password' => 'SalmaAtelier2027!', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'quartier' => 'Quartier Maârif', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
-            ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@khayati.ma', 'password' => 'Youssef2027!', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'quartier' => 'Quartier Agdal', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
-            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'password' => 'Khadija2027!', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
-            ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'password' => 'MehdiAtelier2027!', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
-            ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'password' => 'Sara2027!', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
-            ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'password' => 'OmarTailor2027!', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
-            ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'password' => 'Fatima2027!', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
-            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'password' => 'Hicham2027!', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
-            ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'password' => 'Meryem2027!', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
-            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'password' => 'Soukaina2027!', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
+            ['name' => 'Salma Bennani', 'username' => 'salma-atelier', 'email' => 'salma@khayati.ma', 'avatar' => 3984846, 'password' => 'SalmaAtelier2027!', 'shop' => 'Atelier Salma', 'city' => 'Casablanca', 'quartier' => 'Quartier Maârif', 'specialty' => 'Caftan & Takchita', 'slug' => 'atelier-salma-casablanca'],
+            ['name' => 'Youssef El Amrani', 'username' => 'youssef-tailor', 'email' => 'youssef@khayati.ma', 'avatar' => 6764944, 'password' => 'Youssef2027!', 'shop' => 'Maison El Amrani', 'city' => 'Rabat', 'quartier' => 'Quartier Agdal', 'specialty' => 'Djellaba & Costume', 'slug' => 'maison-el-amrani-rabat'],
+            ['name' => 'Khadija Rami', 'username' => 'khadija-rami', 'email' => 'khadija@khayati.ma', 'avatar' => 6461244, 'password' => 'Khadija2027!', 'shop' => 'Atelier Rami', 'city' => 'Agadir', 'quartier' => 'Quartier Founty', 'specialty' => 'Robe & Caftan', 'slug' => 'atelier-rami-agadir'],
+            ['name' => 'Mehdi Alaoui', 'username' => 'mehdi-alaoui', 'email' => 'mehdi@khayati.ma', 'avatar' => 3814539, 'password' => 'MehdiAtelier2027!', 'shop' => 'Atelier Alaoui', 'city' => 'Marrakech', 'quartier' => 'Quartier Guéliz', 'specialty' => 'Djellaba', 'slug' => 'atelier-alaoui-marrakech'],
+            ['name' => 'Sara Idrissi', 'username' => 'sara-idrissi', 'email' => 'sara@khayati.ma', 'avatar' => 7148018, 'password' => 'Sara2027!', 'shop' => 'Maison Idrissi', 'city' => 'Tanger', 'quartier' => 'Quartier Iberia', 'specialty' => 'Takchita', 'slug' => 'maison-idrissi-tanger'],
+            ['name' => 'Omar Benali', 'username' => 'omar-benali', 'email' => 'omar-tailor@khayati.ma', 'avatar' => 6766387, 'password' => 'OmarTailor2027!', 'shop' => 'Atelier Benali', 'city' => 'Fes', 'quartier' => 'Quartier Atlas', 'specialty' => 'Costume', 'slug' => 'atelier-benali-fes'],
+            ['name' => 'Fatima Zahra Berrada', 'username' => 'fatima-berrada', 'email' => 'fatima@khayati.ma', 'avatar' => 4622208, 'password' => 'Fatima2027!', 'shop' => 'Maison Berrada', 'city' => 'Meknes', 'quartier' => 'Quartier Hamria', 'specialty' => 'Caftan & Robe', 'slug' => 'maison-berrada-meknes'],
+            ['name' => 'Hicham El Fassi', 'username' => 'hicham-elfassi', 'email' => 'hicham@khayati.ma', 'avatar' => 33078824, 'password' => 'Hicham2027!', 'shop' => 'Atelier El Fassi', 'city' => 'Oujda', 'quartier' => 'Quartier Al Qods', 'specialty' => 'Djellaba & Retouches', 'slug' => 'atelier-el-fassi-oujda'],
+            ['name' => 'Meryem Chraibi', 'username' => 'meryem-chraibi', 'email' => 'meryem@khayati.ma', 'avatar' => 6461140, 'password' => 'Meryem2027!', 'shop' => 'Atelier Chraibi', 'city' => 'Kenitra', 'quartier' => 'Quartier Maamora', 'specialty' => 'Takchita & Caftan', 'slug' => 'atelier-chraibi-kenitra'],
+            ['name' => 'Soukaina Alaoui', 'username' => 'soukaina-alaoui', 'email' => 'soukaina@khayati.ma', 'avatar' => 6358781, 'password' => 'Soukaina2027!', 'shop' => 'Maison Alaoui', 'city' => 'Mohammedia', 'quartier' => 'Quartier Alia', 'specialty' => 'Robe & Retouches', 'slug' => 'maison-alaoui-mohammedia'],
         ])->values()->map(function (array $data, int $index) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
                 ['name' => $data['name'], 'username' => $data['username'], 'password' => Hash::make($data['password']),
-                 'phone' => '+2126000000'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT), 'role' => User::ROLE_TAILOR, 'locale' => 'fr']
+                 'phone' => '+2126000000'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT), 'role' => User::ROLE_TAILOR, 'locale' => 'fr',
+                 'avatar_path' => self::photoUrl($data['avatar'], 400, 400)]
             );
             $user->tailorProfile()->updateOrCreate([], [
                 'slug' => $data['slug'], 'shop_name' => $data['shop'], 'city' => $data['city'],
@@ -90,6 +91,27 @@ class KhayatiSeeder extends Seeder
             return $user;
         });
 
+
+        // Real photos (Pexels free license, see docs/PHOTO_SOURCES.md), grouped
+        // by garment so each post cover matches its title.
+        $photoPools = [
+            'caftan' => [30457746, 30457755, 33408992, 33743289, 14045669],
+            'takchita' => [30457755, 32102653, 28831539, 36387156, 36567521],
+            'robe' => [34326846, 33252032, 41771104, 30385813, 32102653],
+            'djellaba' => [30593208, 34033763, 30470079, 30327241, 30874770],
+            'costume' => [6764954, 6764931, 5264899, 6766300, 6765654],
+            'atelier' => [6461156, 5830696, 7147610, 30236998, 4614218, 18359544, 6461513, 10579084],
+        ];
+        $poolFor = function (string $title, string $specialty) use ($photoPools): array {
+            $text = mb_strtolower($title.' '.$specialty);
+            foreach (['takchita', 'caftan', 'djellaba', 'costume', 'robe'] as $key) {
+                if (str_contains($text, $key)) {
+                    return $photoPools[$key];
+                }
+            }
+            return $photoPools['atelier'];
+        };
+
         $pieces = [
             [['Caftan brodé doré', 'Caftan en velours brodé main, sfifa et aakad assortis.'], ['Takchita de cérémonie', 'Takchita deux pièces, ceinture mdamma et finitions perlées.']],
             [['Djellaba en laine fine', 'Djellaba traditionnelle, capuche travaillée et coutures main.'], ['Costume sur mesure', 'Costume trois pièces, coupe moderne et doublure satin.']],
@@ -111,19 +133,24 @@ class KhayatiSeeder extends Seeder
         foreach ($tailors as $i => $tailor) {
             foreach (range(1, 3 + ($i % 4)) as $piece) {
                 [$title, $description] = $piece <= 2 ? $pieces[$i][$piece - 1] : $extraPieces[$piece - 3];
+                $pool = $poolFor($title, $tailor->tailorProfile->specialty);
                 $item = PortfolioItem::updateOrCreate(
                     ['tailor_id' => $tailor->id, 'title' => $title],
-                    ['image_path' => 'images/portfolio-'.((($i + $piece - 1) % 3) + 1).'.svg',
+                    ['image_path' => self::photoUrl($pool[($i + $piece - 1) % count($pool)]),
                      'caption' => $tailor->tailorProfile->shop_name.' — '.$tailor->tailorProfile->specialty,
                      'description' => $description,
                      'sort_order' => $piece]
                 );
-                // Several posts carry 3-5 photos so the carousel shows at once.
+                // Several posts carry 3-5 photos so the carousel shows at once:
+                // garment photos first, then atelier detail shots.
                 $photoCount = [4, 3, 5, 2, 3, 1][($i + $piece) % 6];
                 for ($photo = 0; $photo < $photoCount; $photo++) {
+                    $photoId = $photo < 3
+                        ? $pool[($i + $piece - 1 + $photo) % count($pool)]
+                        : $photoPools['atelier'][($i + $piece + $photo) % count($photoPools['atelier'])];
                     $item->images()->updateOrCreate(
                         ['sort_order' => $photo],
-                        ['image_path' => 'images/portfolio-'.((($i + $piece - 1 + $photo) % 3) + 1).'.svg']
+                        ['image_path' => self::photoUrl($photoId)]
                     );
                 }
                 $item->images()->where('sort_order', '>=', $photoCount)->delete();
@@ -292,5 +319,11 @@ class KhayatiSeeder extends Seeder
                 actorId: $clients[0]->id,
             ));
         }
+    }
+    /** Stable Pexels CDN URL for a seeded photo (see docs/PHOTO_SOURCES.md). */
+    private static function photoUrl(int $pexelsId, int $width = 900, ?int $height = null): string
+    {
+        $url = "https://images.pexels.com/photos/{$pexelsId}/pexels-photo-{$pexelsId}.jpeg?auto=compress&cs=tinysrgb&w={$width}";
+        return $height ? $url."&h={$height}&fit=crop" : $url;
     }
 }

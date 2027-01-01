@@ -56,6 +56,32 @@ class ContentWordingTest extends TestCase
         $this->assertDatabaseHas('orders', ['tracking_code' => 'TRK-1001-KHAY01']);
     }
 
+    /** Seeded tailor avatars and post photos are real licensed photos. */
+    public function test_seeded_photos_are_licensed_external_photos(): void
+    {
+        $this->seed(KhayatiSeeder::class);
+
+        $tailors = \App\Models\User::where('role', \App\Models\User::ROLE_TAILOR)->get();
+        $this->assertCount(10, $tailors);
+        foreach ($tailors as $tailor) {
+            $this->assertStringStartsWith('https://images.pexels.com/photos/', (string) $tailor->avatar_path, $tailor->email);
+        }
+        $this->assertCount(10, $tailors->pluck('avatar_path')->unique());
+
+        $items = \App\Models\PortfolioItem::with('images')->get();
+        $this->assertNotEmpty($items);
+        $distinct = collect();
+        foreach ($items as $item) {
+            $this->assertStringStartsWith('https://images.pexels.com/photos/', $item->image_path, $item->title);
+            foreach ($item->images as $image) {
+                $this->assertStringStartsWith('https://images.pexels.com/photos/', $image->image_path, $item->title);
+                $distinct->push($image->image_path);
+            }
+        }
+        $this->assertGreaterThanOrEqual(20, $distinct->unique()->count());
+        $this->assertSame(0, \App\Models\PortfolioItem::where('image_path', 'like', '%.svg')->count());
+    }
+
     /** Every seeded account has its own distinct, working password. */
     public function test_seeded_accounts_have_distinct_working_passwords(): void
     {
