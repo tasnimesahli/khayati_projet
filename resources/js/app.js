@@ -1,11 +1,13 @@
 import 'preline';
-// Dark mode: persisted in localStorage for guests; user preference arrives with accounts (Stage 2).
+
+// Dark mode: persisted for guests; account preference arrives via meta/script.
 const applyTheme = () => {
     const stored = localStorage.getItem('khayati-theme');
     const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.classList.toggle('dark', dark);
 };
 applyTheme();
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -16,12 +18,145 @@ document.addEventListener('DOMContentLoaded', () => {
             if (meta && token) fetch(meta.content, {method:'POST', headers:{'X-CSRF-TOKEN':token.content,'Content-Type':'application/x-www-form-urlencoded'}, body:'theme='+(dark?'dark':'light')});
         });
     });
-});
 
-// Register role toggle: show tailor/client fields
-document.addEventListener('DOMContentLoaded', () => {
-  const radios = document.querySelectorAll('input[name="role"]');
-  const sync = () => { const v = document.querySelector('input[name="role"]:checked')?.value;
-    document.querySelectorAll('[data-role-fields]').forEach(el => el.classList.toggle('hidden', el.dataset.roleFields !== v)); };
-  radios.forEach(r => r.addEventListener('change', sync)); sync();
+    // Register role toggle
+    const radios = document.querySelectorAll('input[name="role"]');
+    const syncRole = () => { const v = document.querySelector('input[name="role"]:checked')?.value;
+        document.querySelectorAll('[data-role-fields]').forEach(el => el.classList.toggle('hidden', el.dataset.roleFields !== v)); };
+    radios.forEach(r => r.addEventListener('change', syncRole)); syncRole();
+
+    // Custom Tailwind dropdowns (never the native select list).
+    document.querySelectorAll('[data-dropdown]').forEach((root) => {
+        const button = root.querySelector('[data-dropdown-button]');
+        const menu = root.querySelector('[data-dropdown-menu]');
+        const input = root.querySelector('input[type="hidden"]');
+        const label = root.querySelector('[data-dropdown-label]');
+        if (!button || !menu) return;
+        const close = () => { menu.classList.add('hidden'); button.setAttribute('aria-expanded', 'false'); };
+        const open = () => {
+            document.querySelectorAll('[data-dropdown-menu]').forEach(m => m.classList.add('hidden'));
+            menu.classList.remove('hidden'); button.setAttribute('aria-expanded', 'true');
+        };
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            menu.classList.contains('hidden') ? open() : close();
+        });
+        menu.querySelectorAll('[data-dropdown-item]').forEach((item) => {
+            item.addEventListener('click', () => {
+                if (input) { input.value = item.dataset.value ?? ''; input.dispatchEvent(new Event('change', {bubbles: true})); }
+                if (label) label.textContent = item.dataset.label || item.textContent.trim();
+                menu.querySelectorAll('[data-dropdown-item]').forEach(i => {
+                    i.setAttribute('aria-selected', i === item ? 'true' : 'false');
+                    i.querySelector('[data-check]')?.classList.toggle('hidden', i !== item);
+                });
+                close();
+                root.dispatchEvent(new CustomEvent('dropdown:change', {bubbles: true, detail: {value: item.dataset.value}}));
+            });
+        });
+        document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); });
+        root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); button.focus(); } });
+    });
+
+    // Live filtering: cards carry data-city / data-specialty / data-search /
+    // data-rating / data-reviews / data-name; filters are [data-filter] inputs
+    // inside a [data-live-filter] container. No submit, no navigation.
+    document.querySelectorAll('[data-live-filter]').forEach((container) => {
+        const grid = container.querySelector('[data-filter-grid]');
+        if (!grid) return;
+        const cards = [...grid.querySelectorAll('[data-filter-card]')];
+        const countEl = container.querySelector('[data-filter-count]');
+        const emptyEl = container.querySelector('[data-filter-empty]');
+        const get = (name) => container.querySelector(`[data-filter="${name}"]`)?.value?.trim().toLowerCase() ?? '';
+        const apply = () => {
+            const q = get('q'), city = get('city'), specialty = get('specialty');
+            const minRating = parseFloat(get('min_rating') || '0') || 0;
+            const sort = get('sort') || 'rating';
+            let visible = cards.filter((card) => {
+                const d = card.dataset;
+                return (!q || (d.search || '').includes(q))
+                    && (!city || (d.city || '').toLowerCase() === city)
+                    && (!specialty || (d.specialty || '').toLowerCase().includes(specialty))
+                    && (parseFloat(d.rating || '0') >= minRating);
+            });
+            visible.sort((a, b) => sort === 'name'
+                ? (a.dataset.name || '').localeCompare(b.dataset.name || '')
+                : sort === 'reviews'
+                    ? (parseInt(b.dataset.reviews || '0') - parseInt(a.dataset.reviews || '0'))
+                    : (parseFloat(b.dataset.rating || '0') - parseFloat(a.dataset.rating || '0')));
+            cards.forEach(c => c.classList.add('hidden'));
+            visible.forEach(c => { c.classList.remove('hidden'); grid.appendChild(c); });
+            if (countEl) {
+                const tpl = countEl.dataset.template || ':count';
+                countEl.textContent = tpl.replace(':count', visible.length);
+            }
+            emptyEl?.classList.toggle('hidden', visible.length > 0);
+        };
+        container.querySelectorAll('[data-filter]').forEach((el) => {
+            el.addEventListener('input', apply);
+            el.addEventListener('change', apply);
+        });
+        container.addEventListener('dropdown:change', apply);
+        container.querySelectorAll('[data-filter-category]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const active = btn.getAttribute('aria-pressed') === 'true';
+                container.querySelectorAll('[data-filter-category]').forEach(b => {
+                    b.setAttribute('aria-pressed', 'false');
+                    b.classList.remove('!bg-emerald-atelier', '!text-white');
+                });
+                const input = container.querySelector('[data-filter="specialty"]');
+                if (input) input.value = active ? '' : btn.dataset.filterCategory;
+                if (!active) { btn.setAttribute('aria-pressed', 'true'); btn.classList.add('!bg-emerald-atelier', '!text-white'); }
+                apply();
+                grid.scrollIntoView({behavior: 'smooth', block: 'start'});
+            });
+        });
+        container.querySelectorAll('[data-filter-reset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                container.querySelectorAll('[data-filter]').forEach(el => { el.value = el.dataset.default || ''; });
+                container.querySelectorAll('[data-filter-category]').forEach(b => {
+                    b.setAttribute('aria-pressed', 'false'); b.classList.remove('!bg-emerald-atelier', '!text-white');
+                });
+                container.querySelectorAll('[data-dropdown]').forEach(root => {
+                    const first = root.querySelector('[data-dropdown-item]');
+                    const label = root.querySelector('[data-dropdown-label]');
+                    if (first && label) label.textContent = first.dataset.label || first.textContent.trim();
+                });
+                apply();
+            });
+        });
+        apply();
+    });
+
+    // Instagram-style tabs
+    document.querySelectorAll('[data-tabs]').forEach((root) => {
+        const buttons = root.querySelectorAll('[data-tab-button]');
+        const panels = root.querySelectorAll('[data-tab-panel]');
+        buttons.forEach((btn) => btn.addEventListener('click', () => {
+            buttons.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+            panels.forEach(p => p.classList.toggle('hidden', p.dataset.tabPanel !== btn.dataset.tabButton));
+        }));
+    });
+
+    // Post ⋯ menus + generic popovers
+    document.querySelectorAll('[data-menu]').forEach((root) => {
+        const button = root.querySelector('[data-menu-button]');
+        const menu = root.querySelector('[data-menu-panel]');
+        if (!button || !menu) return;
+        button.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            const wasHidden = menu.classList.contains('hidden');
+            document.querySelectorAll('[data-menu-panel]').forEach(m => m.classList.add('hidden'));
+            menu.classList.toggle('hidden', !wasHidden);
+        });
+        document.addEventListener('click', (e) => { if (!root.contains(e.target)) menu.classList.add('hidden'); });
+        root.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.classList.add('hidden'); });
+    });
+
+    // Mobile nav
+    const mobileBtn = document.querySelector('[data-mobile-nav-button]');
+    const mobileNav = document.querySelector('[data-mobile-nav]');
+    mobileBtn?.addEventListener('click', () => {
+        const hidden = mobileNav.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    });
 });

@@ -141,8 +141,8 @@ class I18nTest extends TestCase
     public function test_guest_pages_render_in_each_locale_with_correct_direction(): void
     {
         $pages = [
-            'home' => 'app.hero_title',
-            'tailors.index' => 'discovery.explore',
+            'home' => 'demo.hero_title',
+            'tailors.index' => 'demo.discover_tailors',
             'tracking.show' => 'tracking.title',
             'login' => 'auth.login',
             'register' => 'auth.register',
@@ -164,11 +164,11 @@ class I18nTest extends TestCase
     {
         $tailor = User::factory()->tailor()->create(['locale' => 'ar']);
         $tailorPages = [
-            'dashboard' => 'workshop.dashboard',
-            'clients.index' => 'workshop.clients',
-            'orders.index' => 'workshop.orders',
+            'dashboard' => 'demo.atelier',
+            'clients.index' => 'demo.dashboard_clients',
+            'orders.index' => 'demo.dashboard_orders',
             'notifications.index' => 'notifications.title',
-            'settings.index' => 'auth.settings',
+            'settings.index' => 'demo.settings',
         ];
         foreach ($tailorPages as $route => $headingKey) {
             $this->actingAs($tailor)->withSession(['locale' => 'ar'])
@@ -179,7 +179,7 @@ class I18nTest extends TestCase
         }
 
         $client = User::factory()->create(['locale' => 'ar']);
-        foreach (['requests.index' => 'marketplace.requests_sent', 'client.profile' => 'marketplace.client_profile'] as $route => $headingKey) {
+        foreach (['requests.index' => 'demo.my_requests', 'client.profile' => 'demo.my_orders'] as $route => $headingKey) {
             $this->actingAs($client)->withSession(['locale' => 'ar'])
                 ->get(route($route))
                 ->assertOk()
@@ -195,7 +195,7 @@ class I18nTest extends TestCase
             ->assertOk()
             ->assertSee('lang="fr"', false)
             ->assertSee('dir="ltr"', false)
-            ->assertSee(__('app.hero_title', [], 'fr'));
+            ->assertSee(__('demo.hero_title', [], 'fr'));
 
         // Guest switch persists in the session.
         $this->post(route('locale.update'), ['locale' => 'ar'])

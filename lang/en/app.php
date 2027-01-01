@@ -2,7 +2,7 @@
 return [
     'tagline' => 'Atelier · Morocco',
     'nav_home' => 'Home',
-    'nav_explore' => 'Explore',
+    'nav_explore' => 'Discover tailors',
     'nav_search' => 'Search',
     'nav_track' => 'Track an order',
     'hero_title' => 'The Moroccan atelier, tailored to your measurements.',

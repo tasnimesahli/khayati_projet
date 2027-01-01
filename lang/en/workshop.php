@@ -1,10 +1,10 @@
 <?php
 return [
-    'nav_dashboard' => 'Dashboard',
+    'nav_dashboard' => 'Atelier',
     'nav_clients' => 'Workshop clients',
     'nav_orders' => 'Orders',
     'nav_my_orders' => 'My orders',
-    'dashboard' => 'Workshop dashboard',
+    'dashboard' => 'Atelier',
     'dashboard_intro' => 'Your clients, orders, requests and balances at a glance.',
     'stat_clients' => 'Client cards',
     'stat_orders' => 'Orders',
@@ -104,7 +104,7 @@ return [
     'tracking_code' => 'Tracking code',
     'created_on' => 'Created on',
     'delivered_on' => 'Delivered on',
-    'status_pending' => 'Pending',
+    'status_pending' => 'To do',
     'status_in_progress' => 'In progress',
     'status_completed' => 'Ready',
     'status_delivered' => 'Delivered',

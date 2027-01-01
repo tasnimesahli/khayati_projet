@@ -46,7 +46,7 @@ class OrderController extends Controller
     public function show(Order $order): View
     {
         $this->authorize('view', $order);
-        $order->load(['tailorClient.linkedUser:id,name,email','tailor:id,name,phone','statusHistory.changedBy:id,name']);
+        $order->load(['tailorClient.linkedUser:id,name,email','tailor:id,name,phone','statusHistory.changedBy:id,name','modificationRequests.client:id,name']);
         return view('workshop.orders.show', compact('order'));
     }
     public function edit(Request $request, Order $order): View
@@ -79,7 +79,8 @@ class OrderController extends Controller
     public function clientShow(Order $order): View
     {
         $this->authorize('view', $order);
-        $order->load(['tailorClient','tailor:id,name,phone','tailor.tailorProfile','statusHistory']);
-        return view('workshop.client-orders.show', compact('order'));
+        $order->load(['tailorClient','tailor:id,name,phone','tailor.tailorProfile','statusHistory','modificationRequests']);
+        $ownReview = \App\Models\Review::where('client_id', auth()->id())->where('tailor_id', $order->tailor_id)->latest()->first();
+        return view('workshop.client-orders.show', compact('order', 'ownReview'));
     }
 }

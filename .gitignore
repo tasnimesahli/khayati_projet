@@ -39,3 +39,22 @@ cloudflared
 .DS_Store
 .idea/
 .vscode/
+
+# Additional local state / junk
+auth.json
+.envrc
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+Thumbs.db
+Desktop.ini
+.fleet/
+*.swp
+*~
+/coverage
+.phpunit.cache/
+storage/app/private/*
+!/storage/app/private/.gitkeep
+public/storage
+.hot

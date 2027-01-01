@@ -3,7 +3,7 @@ return [
     'meta_home' => 'Khayati relie les clients aux tailleurs marocains et donne aux ateliers leurs outils de gestion.',
     'meta_explore' => 'Découvrez des tailleurs marocains par ville, spécialité et avis.',
     'explore' => 'Découvrir les tailleurs',
-    'search' => 'Rechercher un tailleur',
+    'search' => 'Découvrir les tailleurs',
     'explore_intro' => 'Parcourez les ateliers, comparez leurs spécialités et leurs avis, puis ouvrez un profil pour voir leur travail.',
     'search_intro' => 'Filtrez par nom, atelier, spécialité, ville ou note minimale.',
     'featured' => 'Tailleur·es à la une',

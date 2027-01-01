@@ -14,7 +14,7 @@ use Illuminate\Notifications\Notifiable;
 use App\Notifications\ResetPasswordNotification;
 use InvalidArgumentException;
 
-#[Fillable(['name', 'username', 'email', 'password', 'phone', 'role', 'avatar_path', 'locale', 'theme'])]
+#[Fillable(['name', 'first_name', 'last_name', 'username', 'email', 'password', 'phone', 'city', 'role', 'avatar_path', 'locale', 'theme', 'notify_requests', 'notify_reviews', 'notify_orders', 'show_phone', 'show_whatsapp', 'show_call', 'show_city'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -24,6 +24,11 @@ class User extends Authenticatable
     public const ROLE_CLIENT = 'client';
     public const ROLE_TAILOR = 'tailor';
     public const LOCALES = ['ar', 'fr', 'en'];
+
+    protected $attributes = [
+        'notify_requests' => true, 'notify_reviews' => true, 'notify_orders' => true,
+        'show_phone' => false, 'show_whatsapp' => true, 'show_call' => true, 'show_city' => true,
+    ];
 
     protected static function booted(): void
     {
@@ -47,6 +52,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'notify_requests' => 'boolean', 'notify_reviews' => 'boolean', 'notify_orders' => 'boolean',
+            'show_phone' => 'boolean', 'show_whatsapp' => 'boolean', 'show_call' => 'boolean', 'show_city' => 'boolean',
         ];
     }
 
@@ -69,6 +76,13 @@ class User extends Authenticatable
         $this->notify(new ResetPasswordNotification($token));
     }
 
+    /** Keep the legacy single name in sync with nom + prénom. */
+    public function syncFullName(): void
+    {
+        if (! $this->isDirty(['first_name', 'last_name'])) { return; }
+        $full = trim(($this->first_name ?? '').' '.($this->last_name ?? ''));
+        if ($full !== '') { $this->name = $full; }
+    }
     public function isTailor(): bool { return $this->role === self::ROLE_TAILOR; }
     public function isClient(): bool { return $this->role === self::ROLE_CLIENT; }
 

@@ -1,45 +1,91 @@
 @extends('layouts.app')
 @section('title', $order->order_code)
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
- <a class="text-sm font-bold hover:text-clay" href="{{ route('client.orders.index') }}"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('workshop.back_my_orders') }}</a>
- <div class="flex flex-wrap items-end justify-between gap-4 mt-4"><div><h1 class="font-display text-4xl text-emerald-atelier dark:text-ivory">{{ $order->clothing_type }}</h1><div class="stitch w-32 my-5"></div>
- <p class="opacity-80">{{ __('workshop.atelier') }} : {{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}</p></div>
- <div class="flex gap-2">@if($order->tailor?->whatsappUrl())<a class="btn-primary" target="_blank" rel="noopener" href="{{ $order->tailor->whatsappUrl() }}">{{ __('workshop.whatsapp_atelier') }}</a>@endif
- @if($order->tailor?->callUrl())<a class="btn-ghost" href="{{ $order->tailor->callUrl() }}">{{ __('workshop.call_atelier') }}</a>@endif</div></div>
-<div class="grid lg:grid-cols-3 gap-6 mt-6">
- <div class="card lg:col-span-2">
-  <div class="flex flex-wrap items-center gap-3">@include('workshop.partials.status-badge',['status'=>$order->status])
-   <span class="text-sm opacity-70">{{ __('workshop.created_on') }} {{ $order->created_at->translatedFormat('d M Y') }}</span>
-   @if($order->delivered_at)<span class="text-sm opacity-70">{{ __('workshop.delivered_on') }} {{ $order->delivered_at->translatedFormat('d M Y') }}</span>@endif</div>
-  <dl class="grid sm:grid-cols-2 gap-4 mt-6 text-sm">
-   <div><dt class="font-bold">{{ __('workshop.order_code') }}</dt><dd>{{ $order->order_code }}</dd></div>
-   <div><dt class="font-bold">{{ __('workshop.tracking_code') }}</dt><dd>{{ $order->tracking_code }}</dd></div>
-   <div><dt class="font-bold">{{ __('workshop.client') }}</dt><dd>{{ $order->tailorClient?->name }}</dd></div>
-   <div><dt class="font-bold">{{ __('workshop.delivery_date') }}</dt><dd>{{ $order->delivery_date?->translatedFormat('d M Y') ?? '—' }}</dd></div>
-  </dl>
-  @if($order->description)<h2 class="font-display text-xl mt-6">{{ __('workshop.description') }}</h2><p class="mt-2 whitespace-pre-line">{{ $order->description }}</p>@endif
-  @if($order->client_comment)<h2 class="font-display text-xl mt-6">{{ __('workshop.client_comment') }}</h2><p class="mt-2 whitespace-pre-line">{{ $order->client_comment }}</p>@endif
-  <h2 class="font-display text-xl mt-6">{{ __('workshop.measurements_snapshot') }}</h2>
-  @if($order->measurements_snapshot)<pre class="mt-2 whitespace-pre-wrap text-sm font-sans">{{ $order->measurements_snapshot }}</pre>
-  @else<p class="opacity-75 mt-2">{{ __('workshop.no_snapshot') }}</p>@endif
- </div>
- <div class="space-y-6">
-  <div class="card"><h2 class="font-display text-2xl">{{ __('workshop.money') }}</h2>
-   <dl class="mt-4 space-y-2 text-sm">
-    <div class="flex justify-between"><dt>{{ __('workshop.price') }}</dt><dd class="font-bold">{{ \App\Support\Format::money($order->price) }}</dd></div>
-    <div class="flex justify-between"><dt>{{ __('workshop.advance') }}</dt><dd class="font-bold">{{ \App\Support\Format::money($order->advance_payment) }}</dd></div>
-    <div class="flex justify-between border-t border-emerald-atelier/10 pt-2"><dt>{{ __('workshop.balance') }}</dt><dd class="font-bold text-clay">{{ \App\Support\Format::money($order->balance) }}</dd></div>
-   </dl></div>
-  <div class="card"><h2 class="font-display text-2xl">{{ __('workshop.status_history') }}</h2>
-   <ol class="mt-4 space-y-3">
-    @foreach ($order->statusHistory as $history)<li class="flex gap-3 text-sm">
-     <span class="mt-1 h-2.5 w-2.5 rounded-full bg-saffron shrink-0"></span>
-     <span><strong>{{ __('workshop.status_'.$history->to_status) }}</strong>
-     @if($history->from_status)<span class="opacity-60"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('workshop.status_'.$history->from_status) }}</span>@endif
-     <span class="block opacity-60">{{ $history->created_at?->translatedFormat('d M Y H:i') }}</span></span></li>@endforeach
-   </ol></div>
- </div>
-</div>
+<section class="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <a href="{{ route('client.orders.index') }}" class="text-sm font-semibold text-emerald-atelier hover:underline dark:text-saffron"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {{ __('demo.my_orders') }}</a>
+    <div class="card mt-6">
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="font-display text-3xl font-bold text-emerald-atelier dark:text-white">{{ $order->clothing_type }}</h1>
+            @include('workshop.partials.status-badge', ['status' => $order->status])
+        </div>
+        <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-2">
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.atelier') }}</dt>
+                <dd class="mt-1">{{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}</dd></div>
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.order_code') }}</dt>
+                <dd class="mt-1" dir="ltr">{{ $order->order_code }}</dd></div>
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.tracking_code') }}</dt>
+                <dd class="mt-1 font-bold" dir="ltr">{{ $order->tracking_code }}</dd></div>
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.delivery') }}</dt>
+                <dd class="mt-1">{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</dd></div>
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.price') }}</dt>
+                <dd class="mt-1" dir="ltr">{{ \App\Support\Format::money($order->price) }}</dd></div>
+            <div><dt class="font-bold text-stone-500 dark:text-stone-400">{{ __('demo.advance') }} / {{ __('demo.balance') }}</dt>
+                <dd class="mt-1" dir="ltr">{{ \App\Support\Format::money($order->advance_payment) }} / {{ \App\Support\Format::money($order->balance) }}</dd></div>
+        </dl>
+        @if ($order->description)
+            <h2 class="mt-6 text-lg font-bold">{{ __('demo.description') }}</h2>
+            <p class="mt-2 whitespace-pre-line text-stone-700 dark:text-stone-200">{{ $order->description }}</p>
+        @endif
+        @if ($order->measurements_snapshot)
+            <h2 class="mt-6 text-lg font-bold">{{ __('demo.my_measurements') }}</h2>
+            <p class="mt-2 whitespace-pre-line text-sm text-stone-600 dark:text-stone-300">{{ $order->measurements_snapshot }}</p>
+        @endif
+        <div class="mt-6 flex flex-wrap gap-3">
+            <a href="{{ route('tracking.show', ['code' => $order->tracking_code]) }}" class="btn-ghost">{{ __('demo.track_order') }}</a>
+            @if ($order->tailor?->tailorProfile)
+                <a href="{{ route('tailors.show', $order->tailor->tailorProfile->slug) }}" class="btn-ghost">{{ __('tracking.view_profile') }}</a>
+            @endif
+        </div>
+    </div>
+
+    @if ($order->statusHistory->isNotEmpty())
+        <h2 class="mt-8 text-xl font-bold">{{ __('demo.history') }}</h2>
+        <ol class="mt-4 space-y-2">
+            @foreach ($order->statusHistory as $history)
+                <li class="flex flex-wrap gap-3 text-sm">
+                    <time class="text-stone-500 dark:text-stone-400">{{ $history->created_at->translatedFormat('d M Y H:i') }}</time>
+                    <span>@if ($history->from_status){{ __('demo.order_status_'.$history->from_status) }} → @endif<strong>{{ __('demo.order_status_'.$history->to_status) }}</strong></span>
+                </li>
+            @endforeach
+        </ol>
+    @endif
+
+    @if ($order->modificationRequests->isNotEmpty())
+        <h2 class="mt-8 text-xl font-bold">{{ __('demo.modification_requests') }}</h2>
+        <div class="mt-4 space-y-3">
+            @foreach ($order->modificationRequests as $modification)
+                <article class="card !p-5">
+                    <p class="font-bold">{{ __('demo.status_'.$modification->status) }}
+                        <time class="ms-2 text-xs font-normal text-stone-400">{{ $modification->created_at->translatedFormat('d M Y') }}</time></p>
+                    <p class="mt-1 text-sm text-stone-600 dark:text-stone-300">{{ $modification->message }}
+                        @if ($modification->requested_date) · {{ $modification->requested_date->translatedFormat('d M Y') }}@endif</p>
+                </article>
+            @endforeach
+        </div>
+    @endif
+
+    @if ($order->isInProgress())
+        <details class="card mt-8" @if ($errors->any()) open @endif>
+            <summary class="cursor-pointer list-none font-bold text-emerald-atelier dark:text-white">{{ __('demo.request_modification') }}</summary>
+            <form method="POST" action="{{ route('orders.modification.store', $order) }}" class="mt-5 space-y-4">
+                @csrf
+                <div><label class="label" for="mod-message">{{ __('demo.modification_message') }}</label>
+                    <textarea id="mod-message" name="message" rows="3" required maxlength="2000" class="field">{{ old('message') }}</textarea>
+                    @error('message')<p class="error">{{ $message }}</p>@enderror</div>
+                <div class="max-w-xs"><label class="label" for="mod-date">{{ __('demo.modification_date') }}</label>
+                    <input id="mod-date" type="date" name="requested_date" class="field" value="{{ old('requested_date') }}"></div>
+                <button class="btn-primary">{{ __('demo.send') }}</button>
+            </form>
+        </details>
+    @endif
+
+    @if ($order->status === 'delivered' && $order->tailor?->tailorProfile)
+        <div class="card mt-8">
+            <h2 class="text-lg font-bold">{{ $ownReview ? __('demo.edit_review') : __('demo.leave_review') }}</h2>
+            <div class="mt-4">
+                @include('partials.review-form', ['slug' => $order->tailor->tailorProfile->slug, 'ownReview' => $ownReview])
+            </div>
+        </div>
+    @endif
 </section>
 @endsection

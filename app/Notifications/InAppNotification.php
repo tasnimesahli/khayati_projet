@@ -26,9 +26,25 @@ abstract class InAppNotification extends Notification
         public ?int $actorId = null,
     ) {}
 
+    /** Preference column gating this event, if any (settings toggles). */
+    public function preferenceColumn(): ?string
+    {
+        return match (true) {
+            str_starts_with(static::EVENT, 'request.') => 'notify_requests',
+            str_starts_with(static::EVENT, 'client.') => 'notify_requests',
+            str_starts_with(static::EVENT, 'review.') => 'notify_reviews',
+            str_starts_with(static::EVENT, 'order.') => 'notify_orders',
+            default => null,
+        };
+    }
+
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
+        $column = $this->preferenceColumn();
+        if ($column && isset($notifiable->{$column}) && ! $notifiable->{$column}) {
+            return [];
+        }
         return ['database'];
     }
 

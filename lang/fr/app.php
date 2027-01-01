@@ -2,8 +2,8 @@
 return [
     'tagline' => 'Atelier · Maroc',
     'nav_home' => 'Accueil',
-    'nav_explore' => 'Découvrir',
-    'nav_search' => 'Rechercher',
+    'nav_explore' => 'Découvrir les tailleurs',
+    'nav_search' => 'Découvrir',
     'nav_track' => 'Suivre une commande',
     'hero_title' => 'L\'atelier marocain, pensé pour vos mesures.',
     'hero_text' => 'Khayati relie les clients aux tailleurs et donne aux ateliers leurs outils : profils, demandes, mesures, commandes et suivi.',

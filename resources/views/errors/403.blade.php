@@ -21,10 +21,10 @@
     <meta name="robots" content="noindex, nofollow">
     <title>{{ __('app.error_403_title', [], $locale) }} — Khayati</title>
     <style>
-        body { margin:0; min-height:100vh; display:grid; place-items:center; background:#FAF6EF; color:#1E2423; font-family:system-ui,sans-serif; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; background:#FAF6EF; color:#1E2423; font-family:system-ui,sans-sans-serif; }
         main { text-align:center; padding:2rem; max-width:32rem; }
         .code { font-size:4rem; font-weight:700; color:#0F3D3E; margin:0; }
-        .stitch { height:2px; width:8rem; margin:1.25rem auto; background-image:linear-gradient(to right,#D99A2B 55%,transparent 45%); background-size:14px 2px; background-repeat:repeat-x; }
+        .stitch { height:2px; width:8rem; margin:1.25rem auto; background:#D99A2B; border-radius:999px; }
         a { display:inline-block; margin-top:1.5rem; padding:.65rem 1.4rem; border-radius:999px; background:#0F3D3E; color:#FAF6EF; text-decoration:none; font-weight:700; }
         a:hover { background:#D99A2B; color:#1E2423; }
     </style>

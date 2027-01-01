@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ReviewService;
 use App\Services\TailorDiscoveryService;
 use App\Support\Cities;
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ class TailorController extends Controller
         return $this->listing($request, 'search');
     }
 
-    public function show(string $slug): View
+    public function show(string $slug, ReviewService $reviewsService): View
     {
         $tailor = $this->discovery->findBySlug($slug);
         $portfolio = $tailor->portfolioItems()
@@ -41,7 +42,13 @@ class TailorController extends Controller
             ? $tailor->receivedRequests()->where('client_id', auth()->id())->where('status', 'pending')->exists()
             : false;
 
-        return view('tailors.show', compact('tailor', 'portfolio', 'reviews', 'ownReview', 'hasPendingRequest'));
+        $canReview = auth()->user()?->isClient()
+            ? $reviewsService->deliveredOrder(auth()->user(), $tailor) !== null
+            : false;
+        $clientMeasurements = auth()->user()?->isClient() ? auth()->user()->measurements : null;
+
+        return view('tailors.show', compact('tailor', 'portfolio', 'reviews', 'ownReview', 'hasPendingRequest', 'canReview', 'clientMeasurements')
+            + ['cities' => Cities::ALL]);
     }
 
     private function listing(Request $request, string $mode): View

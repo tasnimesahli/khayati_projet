@@ -1,10 +1,10 @@
 <?php
 return [
-    'nav_dashboard' => 'لوحة التحكم',
+    'nav_dashboard' => 'الورشة',
     'nav_clients' => 'زبناء الورشة',
     'nav_orders' => 'الطلبات الخاصة',
     'nav_my_orders' => 'طلباتي',
-    'dashboard' => 'لوحة تحكم الورشة',
+    'dashboard' => 'الورشة',
     'dashboard_intro' => 'زبناؤك وطلباتك والطلبات الواردة والأرصدة في نظرة واحدة.',
     'stat_clients' => 'بطاقات الزبناء',
     'stat_orders' => 'الطلبات الخاصة',
@@ -104,7 +104,7 @@ return [
     'tracking_code' => 'رمز التتبع',
     'created_on' => 'أُنشئ في',
     'delivered_on' => 'سُلّم في',
-    'status_pending' => 'في الانتظار',
+    'status_pending' => 'للإنجاز',
     'status_in_progress' => 'قيد الإنجاز',
     'status_completed' => 'جاهز',
     'status_delivered' => 'تم التسليم',

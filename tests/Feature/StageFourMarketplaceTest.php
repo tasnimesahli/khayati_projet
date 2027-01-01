@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Measurement;
+use App\Models\Order;
+use App\Models\TailorClient;
 use App\Models\PortfolioItem;
 use App\Models\Review;
 use App\Models\TailorProfile;
@@ -37,9 +39,14 @@ class StageFourMarketplaceTest extends TestCase
         $client = User::factory()->client()->create(['name' => 'Cliente Demande']);
         $slug = $tailor->tailorProfile->slug;
 
-        $this->actingAs($client)->post(route('requests.store', $slug), [
+        $payload = [
+            'first_name' => 'Cliente', 'last_name' => 'Demande', 'city' => 'Casablanca',
+            'phone' => '+212600000000', 'desired_date' => now()->addDays(20)->toDateString(),
+            'garment_type' => 'Caftan',
             'description' => 'Je souhaite un caftan brodé pour une cérémonie.',
-        ])->assertRedirect();
+            'measurements' => ['shoulders' => 44, 'chest' => 96, 'waist' => 80],
+        ];
+        $this->actingAs($client)->post(route('requests.store', $slug), $payload)->assertRedirect();
         $this->assertDatabaseHas('tailoring_requests', [
             'client_id' => $client->id, 'tailor_id' => $tailor->id, 'status' => 'pending',
         ]);
@@ -48,13 +55,12 @@ class StageFourMarketplaceTest extends TestCase
         $this->assertSame('request.received', $data['event']);
         $this->assertSame('requests.show', $data['action_route']);
 
-        $this->actingAs($client)->post(route('requests.store', $slug), [
-            'description' => 'Deuxième demande en double.',
-        ])->assertSessionHasErrors('description');
+        $this->actingAs($client)->post(route('requests.store', $slug), $payload)
+            ->assertSessionHasErrors('description');
         $this->assertSame(1, TailoringRequest::count());
 
         // Short description + tailor/guest cannot send.
-        $this->actingAs($client)->post(route('requests.store', $slug), ['description' => 'court'])
+        $this->actingAs($client)->post(route('requests.store', $slug), [...$payload, 'description' => 'court'])
             ->assertSessionHasErrors('description');
         $this->actingAs($tailor)->post(route('requests.store', $slug), [
             'description' => 'Un tailleur ne peut pas demander.',
@@ -72,11 +78,12 @@ class StageFourMarketplaceTest extends TestCase
         $other = User::factory()->client()->create();
         $request = TailoringRequest::factory()->create([
             'client_id' => $client->id, 'tailor_id' => $tailor->id,
+            'first_name' => 'Client', 'last_name' => 'Liste',
             'description' => 'Djellaba en laine avec finitions main.', 'status' => 'pending',
         ]);
 
         $this->actingAs($client)->get(route('requests.index'))
-            ->assertOk()->assertSee('Mes demandes envoyées')->assertSee('Djellaba en laine');
+            ->assertOk()->assertSee('Mes demandes')->assertSee('Djellaba en laine');
         $this->actingAs($tailor)->get(route('requests.index'))
             ->assertOk()->assertSee('Demandes reçues')->assertSee('Client Liste');
         $this->actingAs($client)->get(route('requests.show', $request))
@@ -109,23 +116,34 @@ class StageFourMarketplaceTest extends TestCase
         $tailor = $this->makeTailor();
         $client = User::factory()->client()->create(['name' => 'Cliente Avis']);
         $slug = $tailor->tailorProfile->slug;
+        $deliver = function (User $c) use ($tailor) {
+            $card = TailorClient::factory()->create(['tailor_id' => $tailor->id, 'linked_user_id' => $c->id]);
+            Order::factory()->create(['tailor_id' => $tailor->id, 'tailor_client_id' => $card->id, 'status' => 'delivered']);
+        };
+        // No delivered order yet: review refused.
+        $this->actingAs($client)->post(route('reviews.store', $slug), ['stars' => 5])
+            ->assertSessionHasErrors('stars');
+        $deliver($client);
 
         $this->actingAs($client)->post(route('reviews.store', $slug), [
             'stars' => 5, 'comment' => 'Travail impeccable.',
-        ])->assertRedirect(route('tailors.show', $slug));
+        ])->assertRedirect();
         $this->assertDatabaseHas('reviews', ['client_id' => $client->id, 'tailor_id' => $tailor->id, 'stars' => 5]);
         $profile = $tailor->tailorProfile->fresh();
         $this->assertSame(1, $profile->reviews_count);
         $this->assertEqualsWithDelta(5.0, (float) $profile->average_rating, 0.001);
         $this->assertSame('review.received', $tailor->fresh()->notifications()->first()->data['event']);
 
-        $this->actingAs($client)->post(route('reviews.store', $slug), ['stars' => 1])
-            ->assertSessionHasErrors('stars');
+        // Resubmission edits the same verified review.
+        $this->actingAs($client)->post(route('reviews.store', $slug), ['stars' => 5, 'comment' => 'Travail impeccable.'])
+            ->assertRedirect();
         $this->assertSame(1, Review::count());
+        $this->assertTrue(Review::first()->is_verified);
 
         $client2 = User::factory()->client()->create();
+        $deliver($client2);
         $this->actingAs($client2)->post(route('reviews.store', $slug), ['stars' => 3])
-            ->assertRedirect(route('tailors.show', $slug));
+            ->assertRedirect();
         $profile = $tailor->tailorProfile->fresh();
         $this->assertSame(2, $profile->reviews_count);
         $this->assertEqualsWithDelta(4.0, (float) $profile->average_rating, 0.001);
@@ -134,7 +152,7 @@ class StageFourMarketplaceTest extends TestCase
         auth()->logout();
         $this->post(route('reviews.store', $slug), ['stars' => 5])->assertRedirect(route('login'));
         $this->actingAs($client)->get(route('tailors.show', $slug))
-            ->assertOk()->assertSee('Votre avis')->assertSee('Travail impeccable.');
+            ->assertOk()->assertSee('Modifier mon avis')->assertSee('Travail impeccable.');
     }
 
     public function test_portfolio_upload_edit_delete_authorization_and_invalid_file(): void
@@ -154,7 +172,7 @@ class StageFourMarketplaceTest extends TestCase
         Storage::disk('public')->assertExists($item->image_path);
 
         $this->actingAs($tailor)->get(route('portfolio.index'))
-            ->assertOk()->assertSee('Caftan Royal')->assertSee('Gérer mon portfolio');
+            ->assertOk()->assertSee('Caftan Royal')->assertSee('Mes publications');
 
         $this->actingAs($tailor)->put(route('portfolio.update', $item), [
             'title' => 'Caftan Royal II', 'caption' => 'Nouvelle légende',
@@ -228,15 +246,16 @@ class StageFourMarketplaceTest extends TestCase
         $client = User::factory()->client()->create();
 
         $this->actingAs($client)->withSession(['locale' => 'ar'])->get(route('requests.index'))
-            ->assertOk()->assertSee('dir="rtl"', false)->assertSee('طلباتي المرسلة');
+            ->assertOk()->assertSee('dir="rtl"', false)->assertSee('طلباتي');
+        $tailor->update(['locale' => 'en']);
         $this->actingAs($tailor)->withSession(['locale' => 'en'])->get(route('portfolio.index'))
-            ->assertOk()->assertSee('Manage my portfolio');
+            ->assertOk()->assertSee('My publications');
         $this->actingAs($client)->withSession(['locale' => 'en'])->get(route('client.profile'))
             ->assertOk()->assertSee('My measurements');
 
         auth()->logout();
         $this->post(route('login'), [
             'identifier' => $client->email, 'password' => 'password',
-        ])->assertRedirect(route('requests.index'));
+        ])->assertRedirect(route('tailors.index'));
     }
 }

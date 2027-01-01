@@ -14,7 +14,7 @@ class ReviewController extends Controller
     public function store(StoreReviewRequest $request, string $slug): RedirectResponse
     {
         $tailor = $this->discovery->findBySlug($slug);
-        $this->service->create($request->user(), $tailor, (int) $request->validated('stars'), $request->validated('comment'));
-        return redirect()->route('tailors.show', $slug)->with('status', __('marketplace.review_saved'));
+        $this->service->createOrUpdate($request->user(), $tailor, (int) $request->validated('stars'), $request->validated('comment'));
+        return back()->with('status', __('marketplace.review_saved'));
     }
 }

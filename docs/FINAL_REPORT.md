@@ -5,6 +5,13 @@ Yassir's review. **Nothing has been merged into `master`, deployed to
 production, or imported with real data.** Legacy files and the original ZIP
 are preserved untouched.
 
+> **Stage 11 update (2027-01-01):** the approved Maison Minimaliste design and
+> demo workflow (complete request form → automatic order + tracking
+> notification, pending edit/cancel, modification requests, contact sync,
+> verified reviews, settings toggles, dashboard tables) were applied to this
+> branch. See `docs/STAGE11_DEMO_WORKFLOW.md`. Suite: 101 tests / 1008
+> assertions on SQLite and MariaDB. Still not merged/deployed; no real data.
+
 ## What Khayati is
 
 A Moroccan platform connecting clients with tailors, rebuilt as the approved

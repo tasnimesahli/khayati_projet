@@ -11,6 +11,7 @@ class StoreTailorClientRequest extends FormRequest
             'name' => ['required','string','max:120'],
             'phone' => ['nullable','string','max:30'],
             'email' => ['nullable','email','max:255'],
+            'city' => ['nullable','string','max:100'],
             'address' => ['nullable','string','max:255'],
             'gender' => ['nullable', Rule::in(['female','male','other','prefer_not_say'])],
             'shoulders' => ['nullable','string','max:50'],

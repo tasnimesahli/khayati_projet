@@ -9,6 +9,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TailoringRequestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OrderModificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\TailorClientController;
 use App\Http\Controllers\PasswordController;
@@ -50,8 +51,16 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/requests', [TailoringRequestController::class, 'index'])->name('requests.index');
     Route::get('/requests/{tailoringRequest}', [TailoringRequestController::class, 'show'])->name('requests.show');
-    Route::patch('/requests/{tailoringRequest}/status', [TailoringRequestController::class, 'update'])
+    Route::patch('/requests/{tailoringRequest}/status', [TailoringRequestController::class, 'respond'])
         ->middleware('role:tailor')->name('requests.update');
+    Route::put('/requests/{tailoringRequest}', [TailoringRequestController::class, 'update'])
+        ->middleware('role:client')->name('requests.edit.update');
+    Route::post('/requests/{tailoringRequest}/cancel', [TailoringRequestController::class, 'cancel'])
+        ->middleware('role:client')->name('requests.cancel');
+    Route::post('/my-orders/{order}/modification', [OrderModificationController::class, 'store'])
+        ->middleware(['role:client', 'throttle:10,1'])->name('orders.modification.store');
+    Route::patch('/order-modifications/{modification}', [OrderModificationController::class, 'respond'])
+        ->middleware('role:tailor')->name('orders.modification.respond');
     Route::post('/tailors/{slug}/requests', [TailoringRequestController::class, 'store'])
         ->middleware(['role:client', 'throttle:10,1'])->name('requests.store');
     Route::post('/tailors/{slug}/reviews', [ReviewController::class, 'store'])

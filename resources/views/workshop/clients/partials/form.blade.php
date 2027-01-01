@@ -1,19 +1,32 @@
 @php $client = $client ?? null; @endphp
-<div class="grid sm:grid-cols-2 gap-4">
- <div><label class="label" for="name">{{ __('workshop.name') }} *</label><input id="name" name="name" class="field" required maxlength="120" value="{{ old('name',$client?->name) }}">@error('name')<p class="error">{{ $message }}</p>@enderror</div>
- <div><label class="label" for="phone">{{ __('workshop.phone') }}</label><input id="phone" name="phone" class="field" maxlength="30" value="{{ old('phone',$client?->phone) }}">@error('phone')<p class="error">{{ $message }}</p>@enderror</div>
- <div><label class="label" for="email">{{ __('workshop.email') }}</label><input id="email" type="email" name="email" class="field" value="{{ old('email',$client?->email) }}">@error('email')<p class="error">{{ $message }}</p>@enderror</div>
- <div><label class="label" for="gender">{{ __('workshop.gender') }}</label><select id="gender" name="gender" class="field"><option value="">—</option>
-  @foreach (['female','male','other','prefer_not_say'] as $g)<option value="{{ $g }}" @selected(old('gender',$client?->gender)===$g)>{{ __('workshop.gender_'.$g) }}</option>@endforeach</select></div>
- <div class="sm:col-span-2"><label class="label" for="address">{{ __('workshop.address') }}</label><input id="address" name="address" class="field" maxlength="255" value="{{ old('address',$client?->address) }}"></div>
+<div class="grid gap-4 sm:grid-cols-2">
+    <div><label class="label" for="name">{{ __('demo.full_name') }} *</label>
+        <input id="name" name="name" required maxlength="120" class="field" value="{{ old('name', $client?->name) }}">
+        @error('name')<p class="error">{{ $message }}</p>@enderror</div>
+    <div><label class="label" for="phone">{{ __('demo.phone') }}</label>
+        <input id="phone" name="phone" maxlength="30" class="field" dir="ltr" value="{{ old('phone', $client?->phone) }}"></div>
+    <div><label class="label" for="email">{{ __('demo.email') }}</label>
+        <input id="email" type="email" name="email" class="field" dir="ltr" value="{{ old('email', $client?->email) }}"></div>
+    <x-dropdown name="city" :label="__('demo.city')"
+                :options="array_merge([['value' => '', 'label' => '—']], collect(\App\Support\Cities::ALL)->map(fn ($c) => ['value' => $c, 'label' => \App\Support\Cities::label($c)])->all())"
+                :selected="old('city', $client?->city ?? '')" />
+    <x-dropdown name="gender" :label="__('demo.gender')"
+                :options="array_merge([['value' => '', 'label' => '—']], collect(['female','male','other','prefer_not_say'])->map(fn ($g) => ['value' => $g, 'label' => __('auth.'.$g)])->all())"
+                :selected="old('gender', $client?->gender ?? '')" />
+    <div><label class="label" for="address">{{ __('demo.address') }}</label>
+        <input id="address" name="address" maxlength="255" class="field" value="{{ old('address', $client?->address) }}"></div>
 </div>
-<h2 class="font-display text-2xl mt-8">{{ __('workshop.measurements_text') }}</h2>
-<p class="text-sm opacity-75 mt-1">{{ __('workshop.measurements_hint') }}</p>
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
- @foreach (['shoulders','chest','waist','hips','sleeves','neck','total_length'] as $field)
-  <div><label class="label" for="{{ $field }}">{{ __('workshop.measure_'.$field) }}</label>
-  <input id="{{ $field }}" name="{{ $field }}" class="field" maxlength="50" value="{{ old($field,$client?->{$field}) }}"></div>
- @endforeach
+<h2 class="mt-8 text-xl font-bold">{{ __('demo.my_measurements') }}</h2>
+<p class="mt-1 text-sm text-stone-500 dark:text-stone-400">{{ __('workshop.measurements_hint') }}</p>
+<div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    @foreach (['shoulders','chest','waist','hips','sleeves','neck','total_length'] as $field)
+        <div><label class="label" for="{{ $field }}">{{ __('workshop.measure_'.$field) }}</label>
+            <input id="{{ $field }}" name="{{ $field }}" maxlength="50" class="field" value="{{ old($field, $client?->{$field}) }}"></div>
+    @endforeach
 </div>
-<div class="mt-4"><label class="label" for="notes">{{ __('workshop.notes') }}</label><textarea id="notes" name="notes" rows="3" class="field" maxlength="2000">{{ old('notes',$client?->notes) }}</textarea></div>
-<div class="flex gap-3 mt-6"><button class="btn-primary">{{ __('workshop.save') }}</button><a class="btn-ghost" href="{{ $client ? route('clients.show',$client) : route('clients.index') }}">{{ __('workshop.cancel') }}</a></div>
+<div class="mt-4"><label class="label" for="notes">{{ __('workshop.notes') }}</label>
+    <textarea id="notes" name="notes" rows="3" maxlength="2000" class="field">{{ old('notes', $client?->notes) }}</textarea></div>
+<div class="mt-6 flex gap-3">
+    <button class="btn-primary">{{ __('demo.save') }}</button>
+    <a class="btn-ghost" href="{{ $client ? route('clients.show', $client) : route('clients.index') }}">{{ __('demo.cancel') }}</a>
+</div>

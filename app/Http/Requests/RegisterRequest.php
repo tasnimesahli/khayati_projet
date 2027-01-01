@@ -13,7 +13,9 @@ class RegisterRequest extends FormRequest
         $tailor = $this->input('role') === User::ROLE_TAILOR;
         return [
             'role' => ['required', Rule::in([User::ROLE_CLIENT, User::ROLE_TAILOR])],
-            'name' => ['required','string','max:120'],
+            'name' => ['nullable','string','max:120'],
+            'first_name' => ['nullable','string','max:80'],
+            'last_name' => ['nullable','string','max:80'],
             'email' => ['required','email','max:255','unique:users,email'],
             'phone' => ['nullable','string','max:30'],
             'password' => ['required','confirmed', Password::min(8)],

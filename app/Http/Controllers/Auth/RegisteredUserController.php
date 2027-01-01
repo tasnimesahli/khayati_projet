@@ -21,8 +21,12 @@ class RegisteredUserController extends Controller
     {
         $data = $request->validated();
         $user = DB::transaction(function () use ($data, $request) {
+            $fullName = trim(($data['first_name'] ?? '').' '.($data['last_name'] ?? '')) ?: ($data['name'] ?? '');
             $user = User::create([
-                'name' => $data['name'],
+                'name' => $fullName,
+                'first_name' => $data['first_name'] ?? null,
+                'last_name' => $data['last_name'] ?? null,
+                'city' => $data['city'] ?? null,
                 'username' => $data['role'] === User::ROLE_TAILOR ? $data['username'] : null,
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
@@ -46,12 +50,12 @@ class RegisteredUserController extends Controller
             $user->notify(new AccountWelcome(
                 params: ['name' => $user->name],
                 related: ['type' => 'user', 'id' => $user->id],
-                actionRoute: $user->isTailor() ? 'dashboard' : 'requests.index',
+                actionRoute: $user->isTailor() ? 'dashboard' : 'tailors.index',
             ));
             return $user;
         });
         Auth::login($user);
         $request->session()->regenerate();
-        return redirect()->route($user->isTailor() ? 'dashboard' : 'requests.index')->with('status', __('auth.registered'));
+        return redirect()->route($user->isTailor() ? 'dashboard' : 'tailors.index')->with('status', __('auth.registered'));
     }
 }

@@ -50,6 +50,8 @@ class DemoSeeder extends Seeder
                 'slug' => $data['slug'], 'shop_name' => $data['shop'], 'city' => $data['city'],
                 'specialty' => $data['specialty'],
                 'bio' => 'Atelier de démonstration Khayati à '.$data['city'].' — '.$data['specialty'].'. Pièces sur mesure, finitions soignées et rendez-vous de mesures.',
+                'address' => 'Quartier de démonstration, '.$data['city'],
+                'highlights' => collect(explode('&', $data['specialty']))->map(fn ($h) => trim($h))->all(),
             ]);
 
             return $user;
@@ -63,7 +65,7 @@ class DemoSeeder extends Seeder
         ])->map(function (array $data) use ($password) {
             $user = User::updateOrCreate(
                 ['email' => $data['email']],
-                ['name' => $data['name'], 'password' => $password, 'phone' => '+212611111111',
+                ['name' => $data['name'], 'first_name' => explode(' ', $data['name'])[2] ?? $data['name'], 'last_name' => 'Démo', 'city' => 'Casablanca', 'password' => $password, 'phone' => '+212611111111',
                  'role' => User::ROLE_CLIENT, 'locale' => 'fr']
             );
             $user->clientProfile()->updateOrCreate([], ['address' => 'Adresse de démonstration', 'gender' => 'prefer_not_say']);
@@ -114,11 +116,37 @@ class DemoSeeder extends Seeder
             ['from_status' => 'pending', 'changed_by_user_id' => $tailors[0]->id, 'created_at' => now()->subDay()]
         );
 
-        CodeSequence::updateOrCreate(['sequence_key' => 'order_code'], ['next_value' => 1002]);
+        // Delivered demo order so the demo client can leave a verified review.
+        $delivered = Order::updateOrCreate(
+            ['order_code' => 'KHY-1002'],
+            ['tailor_id' => $tailors[0]->id, 'tailor_client_id' => $crmClient->id,
+             'tracking_code' => 'TRK-1002-DEMO02', 'clothing_type' => 'Takchita',
+             'description' => 'Commande livrée de démonstration.',
+             'measurements_snapshot' => $crmClient->measurementsSnapshot(),
+             'status' => 'delivered', 'price' => 2400, 'advance_payment' => 2400, 'currency' => 'MAD',
+             'delivery_date' => now()->subDays(2)->toDateString(), 'delivered_at' => now()->subDays(2)]
+        );
+        OrderStatusHistory::firstOrCreate(
+            ['order_id' => $delivered->id, 'to_status' => 'delivered'],
+            ['from_status' => 'completed', 'changed_by_user_id' => $tailors[0]->id, 'created_at' => now()->subDays(2)]
+        );
+        // Manual CRM client (no linked account) for the badge.
+        TailorClient::updateOrCreate(
+            ['tailor_id' => $tailors[0]->id, 'email' => 'manuel-demo@demo.khayati.test'],
+            ['name' => 'Client Manuel Démo', 'phone' => '+212633333333', 'city' => 'Rabat',
+             'gender' => 'male', 'shoulders' => '46', 'chest' => '100', 'waist' => '86',
+             'linked_user_id' => null]
+        );
+        CodeSequence::updateOrCreate(['sequence_key' => 'order_code'], ['next_value' => 1003]);
 
         $request = TailoringRequest::firstOrCreate(
             ['client_id' => $clients[0]->id, 'tailor_id' => $tailors[0]->id, 'status' => 'pending'],
-            ['description' => 'Je souhaite un caftan pour une cérémonie (démo).']
+            ['first_name' => 'Nadia', 'last_name' => 'Démo', 'city' => 'Casablanca',
+             'phone' => '+212611111111', 'desired_date' => now()->addDays(30)->toDateString(),
+             'garment_type' => 'Caftan',
+             'description' => 'Je souhaite un caftan pour une cérémonie (démo).',
+             'measurements' => ['shoulders' => 44, 'chest' => 96, 'waist' => 80, 'hips' => 100,
+                 'sleeve' => 62, 'neck' => 38, 'length' => 140, 'notes' => null]]
         );
 
         $demoReviews = [

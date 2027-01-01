@@ -23,6 +23,12 @@ class DashboardController extends Controller
             'recentOrders' => $tailor->orders()->with('tailorClient:id,name')->latest()->limit(5)->get(),
             'upcoming' => $tailor->orders()->with('tailorClient:id,name')->active()
                 ->whereNotNull('delivery_date')->orderBy('delivery_date')->limit(5)->get(),
+            'ordersTable' => $tailor->orders()->with('tailorClient:id,name,phone,linked_user_id')->latest()->limit(10)->get(),
+            'clientsTable' => $tailor->tailorClients()->withCount('orders')->latest()->limit(10)->get(),
+            'requestsTable' => $tailor->receivedRequests()->with('client:id,name,avatar_path,phone')->latest()->limit(10)->get(),
+            'pendingModifications' => \App\Models\OrderModificationRequest::where('status', 'pending')
+                ->whereHas('order', fn ($q) => $q->where('tailor_id', $tailor->id))
+                ->with(['order:id,order_code,tailor_id', 'client:id,name'])->latest()->get(),
         ]);
     }
 }

@@ -44,7 +44,7 @@ class TrackingService
                 'delivered_at', 'created_at', 'updated_at',
             ])
             ->with([
-                'tailor:id,name,phone,role',
+                'tailor:id,name,phone,role,show_whatsapp,show_call,show_city',
                 'tailor.tailorProfile:id,user_id,slug,shop_name,city,specialty',
                 'statusHistory:id,order_id,from_status,to_status,created_at',
             ])

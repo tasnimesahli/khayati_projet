@@ -1,18 +1,33 @@
 @extends('layouts.app')
-@section('title', __('workshop.my_orders'))
+@section('title', __('demo.my_orders'))
 @section('content')
 <section class="mx-auto max-w-5xl px-4 py-10 sm:py-14">
- <h1 class="font-display text-4xl text-emerald-atelier dark:text-ivory">{{ __('workshop.my_orders') }}</h1><div class="stitch w-32 my-5"></div>
- <p class="opacity-80">{{ __('workshop.my_orders_intro') }}</p>
- @if ($orders->isEmpty())<p class="card mt-8 opacity-80">{{ __('workshop.my_orders_empty') }}</p>
- @else<div class="mt-8 grid gap-4">
-  @foreach ($orders as $order)<article class="card !p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-   <div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-3"><strong>{{ $order->order_code }} · {{ $order->clothing_type }}</strong>
-   @include('workshop.partials.status-badge',['status'=>$order->status])</div>
-   <p class="text-sm opacity-75 mt-1">{{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}
-   @if($order->delivery_date)· {{ __('workshop.delivery_date') }} {{ $order->delivery_date->translatedFormat('d M Y') }}@endif</p></div>
-   <span class="text-sm"><span class="opacity-60">{{ __('workshop.balance') }}</span> <strong>{{ \App\Support\Format::money($order->balance) }}</strong></span>
-   <a class="btn-ghost shrink-0" href="{{ route('client.orders.show',$order) }}">{{ __('workshop.view') }}</a>
-  </article>@endforeach</div><nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $orders->links() }}</nav>@endif
+    <h1 class="section-title">{{ __('demo.my_orders') }}</h1>
+    @if ($orders->isEmpty())
+        <p class="card mt-8 text-stone-500 dark:text-stone-400">{{ __('demo.empty_orders') }}</p>
+    @else
+        <div class="table-wrap mt-8">
+            <table class="table">
+                <thead><tr>
+                    <th>{{ __('demo.code') }}</th><th>{{ __('demo.atelier') }}</th><th>{{ __('demo.garment') }}</th>
+                    <th>{{ __('demo.tracking_code') }}</th><th>{{ __('demo.status') }}</th><th>{{ __('demo.delivery') }}</th><th>{{ __('demo.actions') }}</th>
+                </tr></thead>
+                <tbody>
+                @foreach ($orders as $order)
+                    <tr>
+                        <td class="font-bold" dir="ltr">{{ $order->order_code }}</td>
+                        <td>{{ $order->tailor?->tailorProfile?->shop_name ?: $order->tailor?->name }}</td>
+                        <td>{{ $order->clothing_type }}</td>
+                        <td dir="ltr">{{ $order->tracking_code }}</td>
+                        <td>@include('workshop.partials.status-badge', ['status' => $order->status])</td>
+                        <td>{{ $order->delivery_date?->translatedFormat('d M Y') ?: '—' }}</td>
+                        <td><a href="{{ route('client.orders.show', $order) }}" class="btn-ghost !px-3 !py-1.5">{{ __('demo.view') }}</a></td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+        <nav class="mt-6" aria-label="{{ __('app.pagination') }}">{{ $orders->links() }}</nav>
+    @endif
 </section>
 @endsection

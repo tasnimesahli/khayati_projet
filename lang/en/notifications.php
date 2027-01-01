@@ -12,12 +12,21 @@ return [
         ],
         'accepted' => [
             'title' => 'Request accepted',
-            'body' => ':tailor_name accepted your request.',
+            'body' => ':tailor_name accepted your request. Order :order_code — tracking code: :tracking_code.',
         ],
         'declined' => [
             'title' => 'Request declined',
             'body' => ':tailor_name declined your request.',
         ],
+        'modified' => [
+            'title' => 'Request modified',
+            'body' => ':client_name modified their pending request.',
+        ],
+        'cancelled' => [
+            'title' => 'Request cancelled',
+            'body' => ':client_name cancelled their request.',
+        ],
+
     ],
     'review' => [
         'received' => [
@@ -38,11 +47,30 @@ return [
             'title' => 'Order ready',
             'body' => 'Your order :order_code is ready.',
         ],
+        'modification_requested' => [
+            'title' => 'Change requested',
+            'body' => ':client_name requested a change to order :order_code.',
+        ],
+        'modification_accepted' => [
+            'title' => 'Change accepted',
+            'body' => 'Your change to order :order_code was accepted.',
+        ],
+        'modification_declined' => [
+            'title' => 'Change declined',
+            'body' => 'Your change to order :order_code was declined.',
+        ],
+
     ],
     'account' => [
         'welcome' => [
             'title' => 'Welcome to Khayati',
             'body' => 'Hello :name, your account is ready.',
+        ],
+    ],
+    'client' => [
+        'info_updated' => [
+            'title' => 'Client information updated',
+            'body' => ':client_name updated: :fields.',
         ],
     ],
 ];

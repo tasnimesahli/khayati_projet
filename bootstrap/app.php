@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [PreviewGate::class, SecurityHeaders::class, SetLocale::class]);
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn (Request $request) => route($request->user()?->isTailor() ? 'dashboard' : 'requests.index'));
+        $middleware->redirectUsersTo(fn (Request $request) => route($request->user()?->isTailor() ? 'dashboard' : 'tailors.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

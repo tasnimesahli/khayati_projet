@@ -2,7 +2,7 @@
 return [
     'tagline' => 'أتيليه · المغرب',
     'nav_home' => 'الرئيسية',
-    'nav_explore' => 'اكتشف',
+    'nav_explore' => 'اكتشف الخياطين',
     'nav_search' => 'ابحث',
     'nav_track' => 'تتبع طلب',
     'hero_title' => 'الأتيليه المغربي، مصمم على مقاسك.',

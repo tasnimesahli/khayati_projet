@@ -91,7 +91,7 @@ class StageSixTrackingTest extends TestCase
             ->assertSee('Broderie dorée sur velours.')
             ->assertSee('La coupe est terminée.')
             ->assertSee('En cours')
-            ->assertSee('En attente')
+            ->assertSee('À faire')
             ->assertSee('Historique des statuts')
             ->assertSee('1.800,00')
             ->assertSee('600,00')

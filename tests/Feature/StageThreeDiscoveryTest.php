@@ -56,7 +56,7 @@ class StageThreeDiscoveryTest extends TestCase
 
         $this->get(route('tailors.index'))
             ->assertOk()
-            ->assertSee('11 tailleurs trouvés')
+            ->assertSee('11 ateliers trouvés')
             ->assertDontSee('secret1@example.test')
             ->assertSee('page=2', false);
 
@@ -131,10 +131,10 @@ class StageThreeDiscoveryTest extends TestCase
         $tailor = $this->makeTailor();
         $url = route('tailors.show', $tailor->tailorProfile->slug);
 
-        $this->get($url)->assertOk()->assertSee('Créer un compte client');
+        $this->get($url)->assertOk()->assertSee('Envoyer une demande');
         $this->actingAs($tailor)->get($url)
             ->assertOk()
-            ->assertSee('Modifier mon profil')
+            ->assertSee('Modifier le profil')
             ->assertSee(route('settings.index'), false);
     }
 
@@ -145,9 +145,9 @@ class StageThreeDiscoveryTest extends TestCase
         $this->withSession(['locale' => 'ar'])->get(route('tailors.index'))
             ->assertOk()->assertSee('dir="rtl"', false)->assertSee('اكتشف الخياطين');
         $this->withSession(['locale' => 'en'])->get(route('tailors.show', $tailor->tailorProfile->slug))
-            ->assertOk()->assertSee('dir="ltr"', false)->assertSee('Client reviews');
+            ->assertOk()->assertSee('dir="ltr"', false)->assertSee('Reviews');
         $this->withSession(['locale' => 'fr'])->get(route('tailors.search'))
-            ->assertOk()->assertSee('Rechercher un tailleur');
+            ->assertOk()->assertSee('Découvrir les tailleurs')->assertDontSee('Rechercher');
     }
 
     public function test_demo_seeder_is_idempotent_and_enriches_discovery(): void

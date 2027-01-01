@@ -23,7 +23,19 @@ class SettingsController extends Controller
         $data = $request->validate([
             'locale' => ['required', Rule::in(['fr','ar','en'])],
             'theme' => ['required', Rule::in(['system','light','dark'])],
+            'notify_requests' => ['nullable', 'boolean'],
+            'notify_reviews' => ['nullable', 'boolean'],
+            'notify_orders' => ['nullable', 'boolean'],
+            'show_phone' => ['nullable', 'boolean'],
+            'show_whatsapp' => ['nullable', 'boolean'],
+            'show_call' => ['nullable', 'boolean'],
+            'show_city' => ['nullable', 'boolean'],
         ]);
+        foreach (['notify_requests','notify_reviews','notify_orders','show_phone','show_whatsapp','show_call','show_city'] as $toggle) {
+            if ($request->has($toggle) || $request->boolean('preferences_form')) {
+                $data[$toggle] = $request->boolean($toggle);
+            }
+        }
         $request->user()->update($data);
         $request->session()->put('locale', $data['locale']);
         return back()->with('status', __('auth.preferences_saved'));

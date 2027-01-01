@@ -12,12 +12,21 @@ return [
         ],
         'accepted' => [
             'title' => 'Demande acceptée',
-            'body' => ':tailor_name a accepté votre demande.',
+            'body' => ':tailor_name a accepté votre demande. Commande :order_code — code de suivi : :tracking_code.',
         ],
         'declined' => [
             'title' => 'Demande refusée',
             'body' => ':tailor_name a refusé votre demande.',
         ],
+        'modified' => [
+            'title' => 'Demande modifiée',
+            'body' => ':client_name a modifié sa demande en attente.',
+        ],
+        'cancelled' => [
+            'title' => 'Demande annulée',
+            'body' => ':client_name a annulé sa demande.',
+        ],
+
     ],
     'review' => [
         'received' => [
@@ -38,11 +47,30 @@ return [
             'title' => 'Commande prête',
             'body' => 'Votre commande :order_code est prête.',
         ],
+        'modification_requested' => [
+            'title' => 'Modification demandée',
+            'body' => ':client_name demande une modification de la commande :order_code.',
+        ],
+        'modification_accepted' => [
+            'title' => 'Modification acceptée',
+            'body' => 'Votre modification de la commande :order_code a été acceptée.',
+        ],
+        'modification_declined' => [
+            'title' => 'Modification refusée',
+            'body' => 'Votre modification de la commande :order_code a été refusée.',
+        ],
+
     ],
     'account' => [
         'welcome' => [
             'title' => 'Bienvenue chez Khayati',
             'body' => 'Bonjour :name, votre compte est prêt.',
+        ],
+    ],
+    'client' => [
+        'info_updated' => [
+            'title' => 'Informations client mises à jour',
+            'body' => ':client_name a mis à jour : :fields.',
         ],
     ],
 ];

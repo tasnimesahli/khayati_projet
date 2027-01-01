@@ -31,13 +31,13 @@ class StageFiveWorkshopTest extends TestCase
         Order::factory()->create(['tailor_id' => $tailor->id, 'tailor_client_id' => $card->id, 'status' => 'completed', 'price' => 2000, 'advance_payment' => 2000]);
         TailoringRequest::factory()->create(['tailor_id' => $tailor->id, 'status' => 'pending']);
         $this->actingAs($tailor)->get(route('dashboard'))->assertOk()
-            ->assertSee('Tableau de bord')->assertSee('3.000,00')->assertSee('750,00');
+            ->assertSee('Atelier')->assertSee('3.000,00')->assertSee('750,00');
         $this->actingAs($this->client())->get(route('dashboard'))->assertForbidden();
         $this->actingAs($this->client())->get(route('clients.index'))->assertForbidden();
         $this->actingAs($this->client())->get(route('orders.index'))->assertForbidden();
     }
 
-    public function test_login_lands_tailor_on_dashboard_and_client_on_requests(): void
+    public function test_login_lands_tailor_on_dashboard_and_client_on_discover(): void
     {
         $tailor = User::factory()->tailor()->create(['email' => 't5@test.example', 'password' => bcrypt('password123')]);
         $this->post('/login', ['identifier' => 't5@test.example', 'password' => 'password123'])
@@ -45,7 +45,7 @@ class StageFiveWorkshopTest extends TestCase
         $this->post('/logout');
         $client = User::factory()->create(['role' => 'client', 'email' => 'c5@test.example', 'password' => bcrypt('password123')]);
         $this->post('/login', ['identifier' => 'c5@test.example', 'password' => 'password123'])
-            ->assertRedirect(route('requests.index'));
+            ->assertRedirect(route('tailors.index'));
     }
 
     public function test_crm_crud_search_ownership_and_delete_cascade(): void
@@ -189,10 +189,10 @@ class StageFiveWorkshopTest extends TestCase
         $card = TailorClient::factory()->create(['tailor_id' => $tailor->id]);
         Order::factory()->create(['tailor_id' => $tailor->id, 'tailor_client_id' => $card->id]);
         $this->actingAs($tailor)->withSession(['locale' => 'ar'])->get(route('dashboard'))
-            ->assertOk()->assertSee('dir="rtl"', false)->assertSee('لوحة تحكم الورشة');
+            ->assertOk()->assertSee('dir="rtl"', false)->assertSee('الورشة');
         $this->actingAs($tailor)->withSession(['locale' => 'ar'])->get(route('orders.index'))
-            ->assertOk()->assertSee('الطلبات الخاصة');
+            ->assertOk()->assertSee('الطلبات');
         $this->actingAs($tailor)->withSession(['locale' => 'en'])->get(route('clients.index'))
-            ->assertOk()->assertSee('Client cards');
+            ->assertOk()->assertSee('Clients');
     }
 }

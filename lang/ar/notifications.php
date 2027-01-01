@@ -12,12 +12,21 @@ return [
         ],
         'accepted' => [
             'title' => 'تم قبول الطلب',
-            'body' => 'قبل :tailor_name طلبك.',
+            'body' => 'قبل :tailor_name طلبك. الطلب :order_code — رمز التتبع: :tracking_code.',
         ],
         'declined' => [
             'title' => 'تم رفض الطلب',
             'body' => 'رفض :tailor_name طلبك.',
         ],
+        'modified' => [
+            'title' => 'تم تعديل الطلب',
+            'body' => 'عدّل :client_name طلبه قيد الانتظار.',
+        ],
+        'cancelled' => [
+            'title' => 'تم إلغاء الطلب',
+            'body' => 'ألغى :client_name طلبه.',
+        ],
+
     ],
     'review' => [
         'received' => [
@@ -38,11 +47,30 @@ return [
             'title' => 'الطلب جاهز',
             'body' => 'طلبك :order_code جاهز.',
         ],
+        'modification_requested' => [
+            'title' => 'طلب تعديل',
+            'body' => 'طلب :client_name تعديل الطلب :order_code.',
+        ],
+        'modification_accepted' => [
+            'title' => 'تم قبول التعديل',
+            'body' => 'تم قبول تعديلك للطلب :order_code.',
+        ],
+        'modification_declined' => [
+            'title' => 'تم رفض التعديل',
+            'body' => 'تم رفض تعديلك للطلب :order_code.',
+        ],
+
     ],
     'account' => [
         'welcome' => [
             'title' => 'مرحباً بك في خياطي',
             'body' => 'مرحباً :name، حسابك جاهز.',
+        ],
+    ],
+    'client' => [
+        'info_updated' => [
+            'title' => 'تم تحديث معلومات العميل',
+            'body' => 'حدّث :client_name: :fields.',
         ],
     ],
 ];

@@ -2,81 +2,104 @@
 @section('title', __('app.nav_home'))
 @section('meta_description', __('discovery.meta_home'))
 @section('content')
-<section class="mx-auto max-w-6xl px-4 py-14 sm:py-20 grid gap-10 lg:grid-cols-2 items-center">
-    <div>
-        <p class="inline-block rounded-full bg-saffron/20 text-emerald-atelier dark:text-saffron px-3 py-1 text-xs font-bold tracking-wide uppercase">{{ __('app.demo') }}</p>
-        <h1 class="font-display mt-5 text-4xl sm:text-5xl font-semibold leading-tight text-emerald-atelier dark:text-ivory">{{ __('app.hero_title') }}</h1>
-        <div class="stitch w-40 my-6" aria-hidden="true"></div>
-        <p class="text-base sm:text-lg opacity-80 max-w-xl">{{ __('app.hero_text') }}</p>
-        <div class="mt-7 flex flex-wrap gap-3">
-            <a href="{{ route('tailors.index') }}" class="btn-primary">{{ __('discovery.explore') }}</a>
-            <a href="{{ route('tailors.search') }}" class="btn-ghost">{{ __('discovery.search') }}</a>
-        </div>
-        <p class="mt-6 text-sm font-semibold tracking-wide">{{ __('app.languages') }}</p>
+<div data-live-filter>
+<section class="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:pt-20">
+    <h1 class="font-display max-w-3xl text-4xl font-bold leading-tight text-emerald-atelier dark:text-white sm:text-5xl">{{ __('demo.hero_title') }}</h1>
+    <p class="mt-4 max-w-2xl text-base text-stone-600 dark:text-stone-300 sm:text-lg">{{ __('demo.hero_text') }}</p>
+
+    <div class="mt-8 grid max-w-3xl gap-3 rounded-3xl border border-stone-200 bg-stone-soft/60 p-4 dark:border-white/10 dark:bg-white/5 sm:grid-cols-2">
+        <x-dropdown name="city" filter="city" :label="__('demo.city')"
+                    :options="array_merge([['value' => '', 'label' => __('demo.all_cities')]], collect($cities)->map(fn ($c) => ['value' => $c, 'label' => \App\Support\Cities::label($c)])->all())"
+                    selected="" />
+        <x-dropdown name="specialty" filter="specialty" :label="__('demo.specialty')"
+                    :options="array_merge([['value' => '', 'label' => __('demo.all_specialties')]], collect($categories)->map(fn ($c) => ['value' => $c, 'label' => $c])->all())"
+                    selected="" />
     </div>
-    <div class="rounded-t-[10rem] rounded-b-3xl bg-emerald-atelier text-ivory p-8 sm:p-10 shadow-xl">
-        <img src="{{ asset('images/khayati-logo-dark.svg') }}" alt="Khayati" class="w-full max-w-sm mx-auto">
-        <h2 class="font-display text-2xl mt-8">{{ __('app.stage') }}</h2>
-        <p class="mt-2 opacity-85">{{ __('app.stage_text') }}</p>
+
+    <div class="mt-6 flex flex-wrap gap-2" aria-label="{{ __('demo.categories') }}">
+        @foreach ($categories as $category)
+            <button type="button" data-filter-category="{{ $category }}" aria-pressed="false"
+                    class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-emerald-atelier transition hover:border-emerald-atelier dark:border-white/20 dark:bg-transparent dark:text-stone-100">{{ $category }}</button>
+        @endforeach
     </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="featured-title">
+<section class="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="recommended-title">
     <div class="flex flex-wrap items-end gap-4">
-        <div>
-            <h2 id="featured-title" class="font-display text-3xl sm:text-4xl text-emerald-atelier dark:text-ivory">{{ __('discovery.featured') }}</h2>
-            <p class="mt-2 opacity-75">{{ __('discovery.featured_intro') }}</p>
-        </div>
-        <a href="{{ route('tailors.index') }}" class="btn-ghost sm:ms-auto">{{ __('discovery.view_all') }}</a>
+        <h2 id="recommended-title" class="section-title">{{ __('demo.recommended') }}</h2>
+        <p class="text-sm font-semibold text-stone-500 dark:text-stone-400" role="status"
+           data-filter-count data-template="{{ trans_choice('demo.results_count', 2, ['count' => ':count']) }}">{{ trans_choice('demo.results_count', $featuredTailors->count(), ['count' => $featuredTailors->count()]) }}</p>
+        <a href="{{ route('tailors.index') }}" class="btn-ghost ms-auto">{{ __('discovery.view_all') }}</a>
     </div>
-    <div class="stitch w-40 my-6" aria-hidden="true"></div>
-    @if ($featuredTailors->isEmpty())
-        <p class="card opacity-80">{{ __('discovery.empty_text') }}</p>
-    @else
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($featuredTailors as $tailor)
-                <x-tailor-card :tailor="$tailor" />
-            @endforeach
-        </div>
-    @endif
+    <div data-filter-grid class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach ($featuredTailors as $tailor)
+            <x-tailor-card :tailor="$tailor" />
+        @endforeach
+    </div>
+    <div data-filter-empty class="card mt-6 hidden text-center">
+        <p class="font-semibold">{{ __('demo.no_results') }}</p>
+        <button type="button" data-filter-reset class="btn-ghost mt-4">{{ __('demo.reset_filters') }}</button>
+    </div>
 </section>
+</div>
 
-<section class="bg-emerald-atelier text-ivory" aria-labelledby="how-title">
+<section class="border-y border-stone-200 bg-stone-soft/60 dark:border-white/10 dark:bg-white/5" aria-labelledby="how-title">
     <div class="mx-auto max-w-6xl px-4 py-14">
-        <h2 id="how-title" class="font-display text-3xl sm:text-4xl">{{ __('discovery.how_title') }}</h2>
+        <h2 id="how-title" class="section-title">{{ __('discovery.how_title') }}</h2>
         <div class="mt-8 grid gap-5 md:grid-cols-3">
             @foreach ([1, 2, 3] as $step)
-                <article class="rounded-3xl border border-ivory/15 bg-white/5 p-7">
-                    <p class="font-display text-4xl text-saffron">0{{ $step }}</p>
-                    <h3 class="font-display mt-3 text-2xl">{{ __('discovery.how_'.$step.'_title') }}</h3>
-                    <p class="mt-2 opacity-85">{{ __('discovery.how_'.$step.'_text') }}</p>
+                <article class="card">
+                    <p class="font-display text-4xl font-bold text-saffron">0{{ $step }}</p>
+                    <h3 class="mt-3 text-xl font-bold text-emerald-atelier dark:text-white">{{ __('demo.how_'.$step.'_title') }}</h3>
+                    <p class="mt-2 text-stone-600 dark:text-stone-300">{{ __('demo.how_'.$step.'_text') }}</p>
                 </article>
             @endforeach
         </div>
+        <div class="card mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div>
+                <h3 class="text-xl font-bold text-emerald-atelier dark:text-white">{{ __('demo.tracking_title') }}</h3>
+                <p class="mt-1 text-stone-600 dark:text-stone-300">{{ __('demo.tracking_text') }}</p>
+            </div>
+            <form method="GET" action="{{ route('tracking.show') }}" class="flex w-full gap-2 sm:ms-auto sm:w-auto" role="search">
+                <label class="sr-only" for="home-tracking-code">{{ __('tracking.code') }}</label>
+                <input id="home-tracking-code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       placeholder="{{ __('tracking.code_placeholder') }}" class="field uppercase tracking-widest" dir="ltr">
+                <button type="submit" class="btn-primary shrink-0">{{ __('tracking.submit') }}</button>
+            </form>
+        </div>
     </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="why-title">
-    <h2 id="why-title" class="font-display text-3xl sm:text-4xl text-emerald-atelier dark:text-ivory">{{ __('discovery.why_title') }}</h2>
-    <div class="stitch w-40 my-6" aria-hidden="true"></div>
-    <div class="grid gap-5 md:grid-cols-3">
-        @foreach ([1, 2, 3] as $item)
+@if ($latestReviews->isNotEmpty())
+<section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" class="section-title">{{ __('demo.client_reviews') }}</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+        @foreach ($latestReviews as $review)
             <article class="card">
-                <h3 class="font-display text-2xl text-emerald-atelier dark:text-saffron">{{ __('discovery.why_'.$item.'_title') }}</h3>
-                <p class="mt-2 opacity-80">{{ __('discovery.why_'.$item.'_text') }}</p>
+                <div class="flex items-center gap-3">
+                    <x-user-avatar :user="$review->client" size="h-10 w-10 text-xs" />
+                    <div>
+                        <p class="font-bold">{{ $review->client?->name }}</p>
+                        <p class="text-saffron" aria-label="{{ __('discovery.rating_out_of', ['rating' => $review->stars]) }}">{{ str_repeat('★', $review->stars) }}{{ str_repeat('☆', 5 - $review->stars) }}</p>
+                    </div>
+                    @if ($review->is_verified)<span class="badge-saffron ms-auto">{{ __('demo.verified_order') }}</span>@endif
+                </div>
+                @if ($review->comment)<p class="mt-3 text-stone-600 dark:text-stone-300">{{ $review->comment }}</p>@endif
+                @if ($review->tailor?->tailorProfile)
+                    <a href="{{ route('tailors.show', $review->tailor->tailorProfile->slug) }}" class="mt-3 inline-block text-sm font-semibold text-emerald-atelier hover:underline dark:text-saffron">{{ $review->tailor->tailorProfile->shop_name ?: $review->tailor->name }}</a>
+                @endif
             </article>
         @endforeach
     </div>
-    <div class="card mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
-        <div>
-            <h3 class="font-display text-2xl">{{ __('discovery.tracking_title') }}</h3>
-            <p class="mt-1 opacity-80">{{ __('discovery.tracking_text') }}</p>
-        </div>
-        <form method="GET" action="{{ route('tracking.show') }}" class="flex w-full gap-2 sm:ms-auto sm:w-auto" role="search">
-            <label class="sr-only" for="home-tracking-code">{{ __('tracking.code') }}</label>
-            <input id="home-tracking-code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ __('tracking.code_placeholder') }}" class="field uppercase tracking-widest" dir="ltr">
-            <button type="submit" class="btn-primary shrink-0">{{ __('tracking.submit') }}</button>
-        </form>
+</section>
+@endif
+
+<section class="mx-auto max-w-6xl px-4 pb-16">
+    <div class="rounded-3xl bg-emerald-atelier px-6 py-12 text-center text-white sm:px-12">
+        <img src="{{ asset('images/khayati-mark-dark.svg') }}" alt="" class="mx-auto h-14 w-14">
+        <h2 class="font-display mt-4 text-3xl font-bold sm:text-4xl">{{ __('demo.tailor_cta_title') }}</h2>
+        <p class="mx-auto mt-3 max-w-xl text-white/85">{{ __('demo.tailor_cta_text') }}</p>
+        <a href="{{ route('register') }}" class="btn-saffron mt-6">{{ __('demo.tailor_cta_button') }}</a>
     </div>
 </section>
 @endsection

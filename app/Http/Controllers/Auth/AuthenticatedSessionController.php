@@ -33,7 +33,7 @@ class AuthenticatedSessionController extends Controller
         Auth::login($user, (bool) ($data['remember'] ?? false));
         $request->session()->regenerate();
         $request->session()->put('locale', $user->locale ?? 'fr');
-        return redirect()->intended(route($user->isTailor() ? 'dashboard' : 'requests.index'))->with('status', __('auth.welcome_back', ['name' => $user->name]));
+        return redirect()->intended(route($user->isTailor() ? 'dashboard' : 'tailors.index'))->with('status', __('auth.welcome_back', ['name' => $user->name]));
     }
     public function destroy(Request $request): RedirectResponse
     {

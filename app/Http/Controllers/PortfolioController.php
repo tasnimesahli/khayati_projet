@@ -23,20 +23,20 @@ class PortfolioController extends Controller
     public function store(StorePortfolioItemRequest $request): RedirectResponse
     {
         $this->service->create($request->user(), $request->file('image'), $request->validated());
-        return redirect()->route('portfolio.index')->with('status', __('marketplace.portfolio_saved'));
+        return back(fallback: route('portfolio.index'))->with('status', __('marketplace.portfolio_saved'));
     }
 
     public function update(UpdatePortfolioItemRequest $request, PortfolioItem $portfolioItem): RedirectResponse
     {
         $this->authorize('update', $portfolioItem);
         $this->service->update($portfolioItem, $request->validated(), $request->file('image'));
-        return redirect()->route('portfolio.index')->with('status', __('marketplace.portfolio_updated'));
+        return back(fallback: route('portfolio.index'))->with('status', __('marketplace.portfolio_updated'));
     }
 
     public function destroy(Request $request, PortfolioItem $portfolioItem): RedirectResponse
     {
         $this->authorize('delete', $portfolioItem);
         $this->service->delete($portfolioItem);
-        return redirect()->route('portfolio.index')->with('status', __('marketplace.portfolio_deleted'));
+        return back(fallback: route('portfolio.index'))->with('status', __('marketplace.portfolio_deleted'));
     }
 }

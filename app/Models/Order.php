@@ -16,9 +16,10 @@ class Order extends Model
 
     // balance is a database-generated column and is never mass-assigned.
     protected $fillable = [
-        'tailor_id', 'tailor_client_id', 'order_code', 'tracking_code', 'clothing_type',
+        'tailor_id', 'tailor_client_id', 'tailoring_request_id', 'order_code', 'tracking_code', 'clothing_type',
         'description', 'measurements_snapshot', 'status', 'client_comment', 'price',
-        'advance_payment', 'currency', 'delivery_date', 'delivered_at',
+        'advance_payment', 'currency', 'delivery_date', 'desired_date', 'client_city',
+        'client_phone', 'inspiration_photo_path', 'delivered_at',
     ];
 
     protected function casts(): array
@@ -28,6 +29,7 @@ class Order extends Model
             'advance_payment' => 'decimal:2',
             'balance' => 'decimal:2',
             'delivery_date' => 'date',
+            'desired_date' => 'date',
             'delivered_at' => 'datetime',
         ];
     }
@@ -50,6 +52,9 @@ class Order extends Model
         });
     }
 
+    public function tailoringRequest(): BelongsTo { return $this->belongsTo(TailoringRequest::class, 'tailoring_request_id'); }
+    public function modificationRequests(): HasMany { return $this->hasMany(OrderModificationRequest::class)->latest(); }
+    public function isInProgress(): bool { return in_array($this->status, ['pending', 'in_progress', 'completed'], true); }
     public function tailor(): BelongsTo { return $this->belongsTo(User::class, 'tailor_id'); }
     public function tailorClient(): BelongsTo { return $this->belongsTo(TailorClient::class, 'tailor_client_id'); }
     public function statusHistory(): HasMany { return $this->hasMany(OrderStatusHistory::class)->orderBy('created_at'); }

@@ -1,5 +1,5 @@
-<span @class(['rounded-full px-3 py-1 text-xs font-bold',
- 'bg-saffron/25 text-ink dark:text-saffron' => $status === 'pending',
- 'bg-clay/20 text-clay' => $status === 'in_progress',
- 'bg-emerald-atelier text-ivory' => $status === 'completed',
- 'bg-emerald-atelier/15 text-emerald-atelier dark:text-ivory' => $status === 'delivered'])>{{ __('workshop.status_'.$status) }}</span>
+<span @class(['badge',
+    '!bg-saffron/25' => $status === 'pending',
+    '!bg-clay/15 !text-clay' => $status === 'in_progress',
+    '!bg-emerald-atelier !text-white' => $status === 'completed',
+    '!bg-emerald-atelier/10' => $status === 'delivered'])>{{ __('demo.order_status_'.$status) }}</span>

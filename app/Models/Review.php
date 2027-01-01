@@ -8,8 +8,8 @@ use InvalidArgumentException;
 class Review extends Model
 {
     use HasFactory;
-    protected $fillable = ['client_id', 'tailor_id', 'stars', 'comment'];
-    protected function casts(): array { return ['stars' => 'integer']; }
+    protected $fillable = ['client_id', 'tailor_id', 'order_id', 'stars', 'comment', 'is_verified'];
+    protected function casts(): array { return ['stars' => 'integer', 'is_verified' => 'boolean']; }
 
     protected static function booted(): void
     {
@@ -20,6 +20,7 @@ class Review extends Model
         });
     }
 
+    public function order(): BelongsTo { return $this->belongsTo(Order::class); }
     public function client(): BelongsTo { return $this->belongsTo(User::class, 'client_id'); }
     public function tailor(): BelongsTo { return $this->belongsTo(User::class, 'tailor_id'); }
 }

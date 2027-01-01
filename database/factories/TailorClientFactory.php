@@ -13,7 +13,7 @@ class TailorClientFactory extends Factory
         return [
             'tailor_id' => User::factory()->tailor(), 'linked_user_id' => null,
             'name' => fake()->name(), 'phone' => fake()->phoneNumber(), 'email' => fake()->safeEmail(),
-            'address' => fake()->address(), 'gender' => fake()->randomElement(['female','male']),
+            'city' => 'Casablanca', 'address' => fake()->address(), 'gender' => fake()->randomElement(['female','male']),
             'shoulders' => '44', 'chest' => '96', 'waist' => '80', 'hips' => '100',
             'sleeves' => '62', 'neck' => '38', 'total_length' => '140', 'notes' => null,
         ];

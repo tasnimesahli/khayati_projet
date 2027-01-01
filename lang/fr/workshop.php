@@ -1,10 +1,10 @@
 <?php
 return [
-    'nav_dashboard' => 'Tableau de bord',
+    'nav_dashboard' => 'Atelier',
     'nav_clients' => 'Clients atelier',
     'nav_orders' => 'Commandes',
     'nav_my_orders' => 'Mes commandes',
-    'dashboard' => 'Tableau de bord de l’atelier',
+    'dashboard' => 'Atelier',
     'dashboard_intro' => 'Vos clients, commandes, demandes et soldes en un coup d’œil.',
     'stat_clients' => 'Cartes clients',
     'stat_orders' => 'Commandes',
@@ -104,7 +104,7 @@ return [
     'tracking_code' => 'Code de suivi',
     'created_on' => 'Créée le',
     'delivered_on' => 'Livrée le',
-    'status_pending' => 'En attente',
+    'status_pending' => 'À faire',
     'status_in_progress' => 'En cours',
     'status_completed' => 'Prête',
     'status_delivered' => 'Livrée',

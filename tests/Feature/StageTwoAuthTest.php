@@ -29,7 +29,7 @@ class StageTwoAuthTest extends TestCase
     }
     public function test_register_client_creates_profile_welcome_notification_and_logs_in(): void
     {
-        $this->post('/register', $this->clientPayload())->assertRedirect(route('requests.index'));
+        $this->post('/register', $this->clientPayload())->assertRedirect(route('tailors.index'));
         $this->assertAuthenticated();
         $user = User::where('email','nadia@test.example')->firstOrFail();
         $this->assertSame('client', $user->role);
@@ -166,6 +166,6 @@ class StageTwoAuthTest extends TestCase
         $this->get('/settings')->assertRedirect(route('login'));
         $this->get('/notifications')->assertRedirect(route('login'));
         $client = User::factory()->create(['role'=>'client']);
-        $this->actingAs($client)->get('/login')->assertRedirect(route('requests.index'));
+        $this->actingAs($client)->get('/login')->assertRedirect(route('tailors.index'));
     }
 }
