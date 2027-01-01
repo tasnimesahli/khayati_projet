@@ -58,6 +58,21 @@ class TranslationKeysTest extends TestCase
         $this->assertSame([], array_values(array_unique($missing)), 'Missing translation keys: '.implode('; ', array_unique($missing)));
     }
 
+    /** Regression: dashboard stats showed raw site.active_orders / site.revenue and "+ +" buttons. */
+    public function test_dashboard_stat_labels_translated_and_single_plus_buttons(): void
+    {
+        $tailor = User::factory()->tailor()->create(['locale' => 'fr']);
+
+        $this->actingAs($tailor)->get(route('dashboard'))->assertOk()
+            ->assertSee('Commandes actives')
+            ->assertSee('Chiffre des commandes')
+            ->assertSee('+ Ajouter une commande')
+            ->assertSee('+ Ajouter un client')
+            ->assertDontSee('site.active_orders')
+            ->assertDontSee('site.revenue')
+            ->assertDontSee('+ +');
+    }
+
     /** Regression: linked CRM card showed raw placeholders and the raw workshop.unlink key. */
     public function test_linked_client_card_shows_substituted_text_and_unlink_label(): void
     {
