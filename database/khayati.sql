@@ -91,21 +91,25 @@ CREATE TABLE IF NOT EXISTS portfolio_images (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- ================================================================
--- INSERT DEMO DATA FOR PFE PRESENTATION
+-- INSERT EXAMPLE DATA (sanitized placeholders)
+-- All names, emails, phone numbers and addresses below are fictional
+-- placeholders (example.com / 06 00 00 00 0x). Password values are
+-- clearly invalid placeholders, not real hashes: set a real bcrypt
+-- hash before using any of these accounts.
 -- ================================================================
 
--- Tailors (Passwords are "123456" hashed with BCRYPT)
+-- Tailors
 INSERT INTO tailors (id, username, password, fullname, city, specialty, email, phone, shop, description, avatar)
 VALUES
-(1, 'amina_couture', '$2y$10$R9l6l5oXvG8v6nNqVlyyOu58PpxpWj1bB8oN371a5c4d6e7f8g9h1', 'Amina El Mansouri', 'Fez', 'Caftan & Takchita Haute Couture', 'amina.couture@gmail.com', '+212 661-234567', 'Maison du Caftan Fassi', 'Professional tailor specializing in traditional Fez Caftans and wedding Takchitas, hand-embroidered with gold thread.', 'back_end/uploads/avatars/demo_amina.jpg'),
-(2, 'youssef_beldi', '$2y$10$R9l6l5oXvG8v6nNqVlyyOu58PpxpWj1bB8oN371a5c4d6e7f8g9h1', 'Youssef Alami', 'Marrakech', 'Djellaba & Jabador Traditionnel', 'youssef.beldi@gmail.com', '+212 662-987654', 'Atelier Alami El Bahja', 'Master artisan creating modern and traditional Djellabas and Jabadors in the Marrakech Medina.', 'back_end/uploads/avatars/demo_youssef.jpg');
+(1, 'tailor_one', 'INVALID_PLACEHOLDER_NOT_A_REAL_HASH', 'Tailor One', 'Fez', 'Caftan & Takchita Haute Couture', 'tailor.one@example.com', '06 00 00 00 01', 'Atelier Example One', 'Professional tailor specializing in traditional Fez Caftans and wedding Takchitas, hand-embroidered with gold thread.', 'back_end/uploads/avatars/placeholder.jpg'),
+(2, 'tailor_two', 'INVALID_PLACEHOLDER_NOT_A_REAL_HASH', 'Tailor Two', 'Marrakech', 'Djellaba & Jabador Traditionnel', 'tailor.two@example.com', '06 00 00 00 02', 'Atelier Example Two', 'Master artisan creating modern and traditional Djellabas and Jabadors in the Marrakech Medina.', 'back_end/uploads/avatars/placeholder.jpg');
 
 -- Clients
 INSERT INTO clients (id, tailor_id, name, phone, email, address, gender, shoulders, chest, waist, hips, sleeves, neck, total_length)
 VALUES
-(1, 1, 'Laila Benjelloun', '+212 670-112233', 'laila.benj@gmail.com', 'Avenue Hassan II, Fez', 'F', '40cm', '92cm', '76cm', '100cm', '60cm', '36cm', '145cm'),
-(2, 1, 'Meriem El Ouali', '+212 675-445566', 'meriem.ouali@hotmail.com', 'Route d\'Imouzzer, Fez', 'F', '38cm', '88cm', '72cm', '96cm', '58cm', '35cm', '140cm'),
-(3, 2, 'Karim Bennani', '+212 660-889900', 'karim.bennani@outlook.com', 'Gueliz, Marrakech', 'M', '45cm', '105cm', '95cm', '110cm', '62cm', '42cm', '150cm');
+(1, 1, 'Client One', '06 00 00 00 03', 'client.one@example.com', 'Example Street, Fez', 'F', '40cm', '92cm', '76cm', '100cm', '60cm', '36cm', '145cm'),
+(2, 1, 'Client Two', '06 00 00 00 04', 'client.two@example.com', 'Example Avenue, Fez', 'F', '38cm', '88cm', '72cm', '96cm', '58cm', '35cm', '140cm'),
+(3, 2, 'Client Three', '06 00 00 00 05', 'client.three@example.com', 'Example District, Marrakech', 'M', '45cm', '105cm', '95cm', '110cm', '62cm', '42cm', '150cm');
 
 -- Commandes
 INSERT INTO commandes (id, tailor_id, client_id, order_code, tracking_code, clothing_type, description, measurements, status, comment, price, advance_payment, delivery_date)
@@ -117,6 +121,6 @@ VALUES
 -- Portfolio Images
 INSERT INTO portfolio_images (id, tailor_id, image_path, caption)
 VALUES
-(1, 1, 'back_end/uploads/portfolio/demo_caftan1.jpg', 'Modern green caftan with luxury embroidery.'),
-(2, 1, 'back_end/uploads/portfolio/demo_takchita1.jpg', 'White wedding takchita design.'),
-(3, 2, 'back_end/uploads/portfolio/demo_djellaba1.jpg', 'Traditional handmade Moroccan djellaba.');
+(1, 1, 'back_end/uploads/portfolio/placeholder_caftan.jpg', 'Modern green caftan with luxury embroidery.'),
+(2, 1, 'back_end/uploads/portfolio/placeholder_takchita.jpg', 'White wedding takchita design.'),
+(3, 2, 'back_end/uploads/portfolio/placeholder_djellaba.jpg', 'Traditional handmade Moroccan djellaba.');
